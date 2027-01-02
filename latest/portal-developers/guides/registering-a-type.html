@@ -316,7 +316,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tbody>
 <tr class="row-even"><td><p>Form</p></td>
 <td><p>Django forms and crispy-forms</p></td>
-<td><p>The page that adds a sample to a dataset, and the <strong>Edit details</strong> page of a record</p></td>
+<td><p>The page that adds a sample or a measurement, and the <strong>Edit details</strong> page of a record</p></td>
 </tr>
 <tr class="row-odd"><td><p>Table</p></td>
 <td><p>django-tables2</p></td>
@@ -343,10 +343,11 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p>API endpoints at <code class="docutils literal notranslate"><span class="pre">/api/v1/samples/sediment-samples/</span></code>, named after the model’s <code class="docutils literal notranslate"><span class="pre">verbose_name_plural</span></code></p></li>
 <li><p>an administration page in the group named after the app</p></li>
 <li><p>a page on each dataset for adding one sediment sample, with the form the registration builds and the dataset already set</p></li>
+<li><p>a page on each dataset and each sample for adding one measurement of a measurement type, with the form the registration builds</p></li>
 <li><p>a page on each dataset for importing a file of sediment samples, and the columns that file holds</p></li>
 <li><p>a row in the list of types on the landing page, with the number of records a visitor can see</p></li>
 </ul>
-<p>A listing shows only records in published datasets, to everyone alike. A portal with a registered type and no published dataset has an empty listing, and signing in changes nothing. A sample is added on its dataset’s page, through the administration pages, through the API or by a file imported into a dataset. A measurement is added through the administration pages, the API or a file.</p>
+<p>A listing shows only records in published datasets, to everyone alike. A portal with a registered type and no published dataset has an empty listing, and signing in changes nothing. A sample is added on its dataset’s page, through the administration pages, through the API or by a file imported into a dataset. A measurement is added on its dataset’s Measurements tab or its sample’s page, through the administration pages, through the API or by a file.</p>
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>The plural name is an address</p>
 <p>The API address is built from <code class="docutils literal notranslate"><span class="pre">verbose_name_plural</span></code>, and nothing redirects from an old address. Renaming the plural breaks every script that reads the type’s API, unless you <a class="reference internal" href="the-api.html#the-types-address"><span class="std std-ref">change the address on purpose</span></a>.</p>

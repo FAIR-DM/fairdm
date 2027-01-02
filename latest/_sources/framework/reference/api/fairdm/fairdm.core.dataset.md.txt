@@ -13,14 +13,14 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.core.dataset.receivers
-fairdm.core.dataset.managers
-fairdm.core.dataset.views
-fairdm.core.dataset.filters
-fairdm.core.dataset.admin
-fairdm.core.dataset.apps
-fairdm.core.dataset.forms
-fairdm.core.dataset.plugins
 fairdm.core.dataset.models
 fairdm.core.dataset.urls
+fairdm.core.dataset.managers
+fairdm.core.dataset.admin
+fairdm.core.dataset.receivers
+fairdm.core.dataset.forms
+fairdm.core.dataset.plugins
+fairdm.core.dataset.filters
+fairdm.core.dataset.apps
+fairdm.core.dataset.views
 ```

@@ -1,0 +1,319 @@
+# {py:mod}`fairdm.core.measurement.adding`
+
+```{py:module} fairdm.core.measurement.adding
+```
+
+```{autodoc2-docstring} fairdm.core.measurement.adding
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`AddingPage <fairdm.core.measurement.adding.AddingPage>`
+  - ```{autodoc2-docstring} fairdm.core.measurement.adding.AddingPage
+    :summary:
+    ```
+* - {py:obj}`ChooseMeasurementType <fairdm.core.measurement.adding.ChooseMeasurementType>`
+  - ```{autodoc2-docstring} fairdm.core.measurement.adding.ChooseMeasurementType
+    :summary:
+    ```
+* - {py:obj}`AddMeasurement <fairdm.core.measurement.adding.AddMeasurement>`
+  - ```{autodoc2-docstring} fairdm.core.measurement.adding.AddMeasurement
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`registered_types <fairdm.core.measurement.adding.registered_types>`
+  - ```{autodoc2-docstring} fairdm.core.measurement.adding.registered_types
+    :summary:
+    ```
+* - {py:obj}`open_datasets <fairdm.core.measurement.adding.open_datasets>`
+  - ```{autodoc2-docstring} fairdm.core.measurement.adding.open_datasets
+    :summary:
+    ```
+* - {py:obj}`add_measurement_url <fairdm.core.measurement.adding.add_measurement_url>`
+  - ```{autodoc2-docstring} fairdm.core.measurement.adding.add_measurement_url
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} registered_types()
+:canonical: fairdm.core.measurement.adding.registered_types
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.registered_types
+```
+````
+
+````{py:function} open_datasets(user)
+:canonical: fairdm.core.measurement.adding.open_datasets
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.open_datasets
+```
+````
+
+````{py:function} add_measurement_url(request, record)
+:canonical: fairdm.core.measurement.adding.add_measurement_url
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.add_measurement_url
+```
+````
+
+`````{py:class} AddingPage(**kwargs)
+:canonical: fairdm.core.measurement.adding.AddingPage
+
+Bases: {py:obj}`fairdm.core.editing.RecordEditingPage`
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddingPage
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddingPage.__init__
+```
+
+````{py:attribute} access
+:canonical: fairdm.core.measurement.adding.AddingPage.access
+:type: typing.ClassVar[str]
+:value: >
+   'change'
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddingPage.access
+```
+
+````
+
+````{py:attribute} part
+:canonical: fairdm.core.measurement.adding.AddingPage.part
+:type: typing.ClassVar[str]
+:value: >
+   'add-measurement'
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddingPage.part
+```
+
+````
+
+````{py:method} verdict(request, record, may_see=None)
+:canonical: fairdm.core.measurement.adding.AddingPage.verdict
+:classmethod:
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddingPage.verdict
+```
+
+````
+
+````{py:property} sample
+:canonical: fairdm.core.measurement.adding.AddingPage.sample
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddingPage.sample
+```
+
+````
+
+````{py:method} get_page_lead()
+:canonical: fairdm.core.measurement.adding.AddingPage.get_page_lead
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddingPage.get_page_lead
+```
+
+````
+
+`````
+
+`````{py:class} ChooseMeasurementType(**kwargs)
+:canonical: fairdm.core.measurement.adding.ChooseMeasurementType
+
+Bases: {py:obj}`fairdm.core.measurement.adding.AddingPage`, {py:obj}`fairdm.views.FairDMTemplateView`
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.ChooseMeasurementType
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.ChooseMeasurementType.__init__
+```
+
+````{py:attribute} name
+:canonical: fairdm.core.measurement.adding.ChooseMeasurementType.name
+:value: >
+   'add-measurement'
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.ChooseMeasurementType.name
+```
+
+````
+
+````{py:attribute} url_path
+:canonical: fairdm.core.measurement.adding.ChooseMeasurementType.url_path
+:value: >
+   'add-measurement'
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.ChooseMeasurementType.url_path
+```
+
+````
+
+````{py:attribute} page_title
+:canonical: fairdm.core.measurement.adding.ChooseMeasurementType.page_title
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.ChooseMeasurementType.page_title
+```
+
+````
+
+````{py:attribute} template_name
+:canonical: fairdm.core.measurement.adding.ChooseMeasurementType.template_name
+:value: >
+   'measurement/add_measurement_types.html'
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.ChooseMeasurementType.template_name
+```
+
+````
+
+````{py:method} type_entries()
+:canonical: fairdm.core.measurement.adding.ChooseMeasurementType.type_entries
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.ChooseMeasurementType.type_entries
+```
+
+````
+
+````{py:method} get(request, *args, **kwargs)
+:canonical: fairdm.core.measurement.adding.ChooseMeasurementType.get
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.ChooseMeasurementType.get
+```
+
+````
+
+````{py:method} get_context_data(**kwargs)
+:canonical: fairdm.core.measurement.adding.ChooseMeasurementType.get_context_data
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.ChooseMeasurementType.get_context_data
+```
+
+````
+
+`````
+
+`````{py:class} AddMeasurement(**kwargs)
+:canonical: fairdm.core.measurement.adding.AddMeasurement
+
+Bases: {py:obj}`fairdm.core.measurement.adding.AddingPage`, {py:obj}`fairdm.views.FairDMCreateView`
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddMeasurement
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddMeasurement.__init__
+```
+
+````{py:attribute} name
+:canonical: fairdm.core.measurement.adding.AddMeasurement.name
+:value: >
+   'add-measurement-type'
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddMeasurement.name
+```
+
+````
+
+````{py:attribute} url_path
+:canonical: fairdm.core.measurement.adding.AddMeasurement.url_path
+:value: >
+   'add-measurement/<slug:type>'
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddMeasurement.url_path
+```
+
+````
+
+````{py:attribute} page_title
+:canonical: fairdm.core.measurement.adding.AddMeasurement.page_title
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddMeasurement.page_title
+```
+
+````
+
+````{py:method} dispatch(request, *args, **kwargs)
+:canonical: fairdm.core.measurement.adding.AddMeasurement.dispatch
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddMeasurement.dispatch
+```
+
+````
+
+````{py:method} find_type(slug)
+:canonical: fairdm.core.measurement.adding.AddMeasurement.find_type
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddMeasurement.find_type
+```
+
+````
+
+````{py:method} get_form_class()
+:canonical: fairdm.core.measurement.adding.AddMeasurement.get_form_class
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddMeasurement.get_form_class
+```
+
+````
+
+````{py:method} get_form_kwargs()
+:canonical: fairdm.core.measurement.adding.AddMeasurement.get_form_kwargs
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddMeasurement.get_form_kwargs
+```
+
+````
+
+````{py:method} get_form(form_class=None)
+:canonical: fairdm.core.measurement.adding.AddMeasurement.get_form
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddMeasurement.get_form
+```
+
+````
+
+````{py:method} get_success_message(cleaned_data)
+:canonical: fairdm.core.measurement.adding.AddMeasurement.get_success_message
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddMeasurement.get_success_message
+```
+
+````
+
+````{py:method} get_success_url()
+:canonical: fairdm.core.measurement.adding.AddMeasurement.get_success_url
+
+```{autodoc2-docstring} fairdm.core.measurement.adding.AddMeasurement.get_success_url
+```
+
+````
+
+`````

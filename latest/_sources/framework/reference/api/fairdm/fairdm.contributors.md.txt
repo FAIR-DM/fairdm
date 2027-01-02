@@ -13,12 +13,12 @@
 :titlesonly:
 :maxdepth: 3
 
+fairdm.contributors.services
+fairdm.contributors.forms
 fairdm.contributors.views
 fairdm.contributors.plugins
-fairdm.contributors.forms
 fairdm.contributors.utils
 fairdm.contributors.templatetags
-fairdm.contributors.services
 ```
 
 ## Submodules
@@ -27,20 +27,20 @@ fairdm.contributors.services
 :titlesonly:
 :maxdepth: 1
 
-fairdm.contributors.receivers
-fairdm.contributors.access
-fairdm.contributors.managers
-fairdm.contributors.filters
-fairdm.contributors.resources
-fairdm.contributors.adapters
-fairdm.contributors.tasks
-fairdm.contributors.exceptions
-fairdm.contributors.admin
-fairdm.contributors.choices
 fairdm.contributors.profiles
+fairdm.contributors.models
+fairdm.contributors.adapters
+fairdm.contributors.urls
+fairdm.contributors.choices
+fairdm.contributors.managers
+fairdm.contributors.admin
+fairdm.contributors.validators
+fairdm.contributors.receivers
+fairdm.contributors.exceptions
+fairdm.contributors.filters
 fairdm.contributors.signals
 fairdm.contributors.apps
-fairdm.contributors.validators
-fairdm.contributors.models
-fairdm.contributors.urls
+fairdm.contributors.resources
+fairdm.contributors.tasks
+fairdm.contributors.access
 ```

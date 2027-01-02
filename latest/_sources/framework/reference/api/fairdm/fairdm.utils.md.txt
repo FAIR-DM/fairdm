@@ -13,12 +13,12 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.utils.context_processors
-fairdm.utils.brand
-fairdm.utils.choices
-fairdm.utils.inspection
-fairdm.utils.markdown
-fairdm.utils.units
 fairdm.utils.models
 fairdm.utils.utils
+fairdm.utils.choices
+fairdm.utils.units
+fairdm.utils.inspection
+fairdm.utils.markdown
+fairdm.utils.context_processors
+fairdm.utils.brand
 ```

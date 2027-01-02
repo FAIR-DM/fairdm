@@ -87,6 +87,16 @@ Bases: {py:obj}`fairdm.views.FairDMListView`
 
 ````
 
+````{py:attribute} ordering
+:canonical: fairdm.contributors.views.person.PersonListView.ordering
+:value: >
+   ['name', 'pk']
+
+```{autodoc2-docstring} fairdm.contributors.views.person.PersonListView.ordering
+```
+
+````
+
 ````{py:attribute} list_item_template
 :canonical: fairdm.contributors.views.person.PersonListView.list_item_template
 :value: >

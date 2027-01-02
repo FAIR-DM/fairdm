@@ -13,16 +13,16 @@
 :titlesonly:
 :maxdepth: 1
 
-fairdm.contributors.plugins.shared
-fairdm.contributors.plugins.person
-fairdm.contributors.plugins.tab_people
-fairdm.contributors.plugins.overview
-fairdm.contributors.plugins.tab_organizations
-fairdm.contributors.plugins.ror_sync
 fairdm.contributors.plugins.tab_credits
-fairdm.contributors.plugins.address
-fairdm.contributors.plugins.organisation
-fairdm.contributors.plugins.update
 fairdm.contributors.plugins.tab
+fairdm.contributors.plugins.address
+fairdm.contributors.plugins.ror_sync
+fairdm.contributors.plugins.shared
+fairdm.contributors.plugins.overview
 fairdm.contributors.plugins.tab_base
+fairdm.contributors.plugins.tab_organizations
+fairdm.contributors.plugins.organisation
+fairdm.contributors.plugins.person
+fairdm.contributors.plugins.update
+fairdm.contributors.plugins.tab_people
 ```
