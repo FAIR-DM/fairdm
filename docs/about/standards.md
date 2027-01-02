@@ -26,9 +26,9 @@ become complete enough to hand to a data publisher unaided *[planned]*.
 Search engines read a different vocabulary. Schema.org is a shared vocabulary for structured data
 in web pages, created by the major search engines {cite:p}`guha2016schemaorg`, and dataset
 search services find datasets through the schema.org metadata embedded in the pages that
-describe them {cite:p}`brickley2019datasetsearch`. FairDM already describes people and
-organisations in schema.org JSON-LD. Every record's page will carry the same kind of metadata,
-so that a portal's datasets can be found through dataset search services *[planned]*.
+describe them {cite:p}`brickley2019datasetsearch`. Every record's page carries schema.org
+JSON-LD, as the pages of people and organisations do, so that a portal's datasets can be found
+through dataset search services.
 
 ## Persistent identifiers
 

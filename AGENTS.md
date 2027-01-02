@@ -12,12 +12,11 @@ datasets, samples, measurements, contributors) plus a demo application in `demo`
 - **Stack:** Python 3.13, Django 6.0+, uv-managed, PostgreSQL in production
 - **Install:** `uv sync --group docs`
 - **Test:** `uv run pytest` (or `uv run invoke test` for coverage)
-- **Lint:** `uv run pre-commit run --all-files` — this is the gate CI enforces.
-  Raw `uv run ruff check .` covers a wider file set and is not the gate.
+- **Lint and type-check:** `uv run pre-commit run --all-files` — this is the gate CI
+  enforces. Raw `uv run ruff check .` covers a wider file set and is not the gate.
 - **Format:** `uv run invoke format`
-- **Type-check:** `uv run pre-commit run --hook-stage manual mypy`. Staged manually
-  rather than on every commit: the package currently reports 214 errors across 44 files,
-  so making it blocking would hold every pull request red until a dedicated typing pass.
+- **Type-check:** mypy runs as one of the pre-commit hooks, so the lint command above
+  runs it, as CI does.
 - **Build:** `uv build`
 
 Development tooling comes from the `mvp-shared[dev,test]` bundle pinned in `pyproject.toml`,
@@ -54,7 +53,7 @@ Required status checks (exact names, as they report on a pull request):
 The build and test checks are this repository's own workflows: `.github/workflows/build.yml`
 runs `build-checks.yml` and `.github/workflows/tests.yml` runs `test-suite.yml`. The Security Scan
 fails on a dependency with a known vulnerability that has a published fix. The release workflows
-call the shared workflows in `django-mvp/shared`, pinned to `v0.6.0`. Releases run through
+call the shared workflows in `django-mvp/shared`, pinned to the tag the workflow files name. Releases run through
 `prepare-release.yml` → `tag-release.yml` → `publish.yml`: a merged release pull request creates
 the `v*` tag and the GitHub release, and the published release uploads the package to PyPI.
 

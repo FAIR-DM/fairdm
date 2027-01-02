@@ -297,7 +297,8 @@ A unit of behaviour attached to a model's detail view, registered against one or
 public API is what `fairdm/plugins/__init__.py` exports: `Plugin`, `register`, `registry`,
 `is_instance_of`, `reverse` and `slugify`.
 
-Plugin groups and tabs were removed from this system. Do not reintroduce either term.
+A plugin is shown as a tab on its record's page. Plugin groups were removed from this system. Do
+not reintroduce the term.
 
 ### Metadata format
 
@@ -315,6 +316,12 @@ Not to be confused with an Export, which is a table's rows as a file.
 `Sample` and `Measurement` use django-polymorphic. Subtypes share one table and are distinguished
 by `polymorphic_ctype`; queries return instances of the correct subtype without the caller asking.
 
+### Released
+
+A sample or measurement is released to everyone once its own dataset is public and published.
+A project or dataset is released when it is public. `released()` on each kind's queryset returns
+what is released, and each kind's default manager holds only that.
+
 ### Visibility
 
 `Visibility` is a two-value choice, `PRIVATE` (0) and `PUBLIC` (1), defined in
@@ -325,12 +332,9 @@ measurements follow their own dataset: they are released to everyone once it is 
 published. Publishing a dataset makes it public, and a published dataset cannot be made private.
 Each kind's default manager (`objects`) holds only what everyone may see; `all_objects` holds every
 row, and `all_objects.visible_to(user)` what one person may see. A
-contributor's page goes further and names only public projects and public datasets, for every
-viewer. A person who holds a level on a record opens it whatever the visibility of the records
+contributor's page names only public projects and public datasets, for every viewer, and the
+samples and measurements the viewer may see. A person who holds a level on a record opens it whatever the visibility of the records
 above it, and gains nothing over those records from it.
-
-Some docstrings in the dataset layer still refer to an `INTERNAL` visibility. No such value
-exists; treat those mentions as stale.
 
 ### Portal template
 
