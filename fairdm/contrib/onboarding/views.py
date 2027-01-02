@@ -114,6 +114,12 @@ class StepView(LoginRequiredMixin, TemplateView):
         keys = [step.key for step in STEPS]
         return keys.index(self.step_key) if self.step_key in keys else None
 
+    @property
+    def step(self):
+        """The view's entry in `STEPS`, or None when it is not one of the steps."""
+        index = self.position()
+        return None if index is None else STEPS[index]
+
     def back_url(self):
         """Return the address of the step before this one.
 
@@ -167,6 +173,7 @@ class StepView(LoginRequiredMixin, TemplateView):
         context.update(
             {
                 "record": record,
+                "step": self.step,
                 "run": record.run_of_steps(self.step_key),
                 "number": None if index is None else index + 1,
                 "total": len(STEPS),
@@ -646,7 +653,7 @@ class IdentifiersStepView(IdentityContext, StepView):
         Returns:
             A redirect, or the page again when a row is refused.
         """
-        if request.POST.get("action") == "skip":
+        if request.POST.get("action") == "skip" and self.step.skippable:
             self.record.mark(IDENTIFIERS_KEY, skipped=True)
             return redirect(self.next_url())
         ids = identifier_formset(request.user, request.POST)
@@ -805,7 +812,7 @@ class AboutStepView(StepView):
 
     def post(self, request, *args, **kwargs):
         """Store the answers and go on, skip the step, or show it with the errors."""
-        if request.POST.get("action") == "skip":
+        if request.POST.get("action") == "skip" and self.step.skippable:
             self.record.mark(ABOUT_KEY, skipped=True)
             return redirect(self.next_url())
         form = AboutForm(request.POST, request.FILES, instance=request.user)

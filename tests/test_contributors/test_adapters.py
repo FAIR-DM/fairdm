@@ -290,6 +290,35 @@ class TestSignUp:
                 },
             )
 
+    def invited(self, client, email="invited@example.com"):
+        session = client.session
+        session["account_verified_email"] = email
+        session.save()
+
+    def test_an_invited_sign_up_with_another_address_is_refused_on_the_form(
+        self, client, db, settings
+    ):
+        settings.FAIRDM_INVITATION_ONLY_SIGNUP = True
+        PersonFactory(email="taken@example.com")
+        self.invited(client)
+
+        response = self.submit_signup(client, email="taken@example.com")
+
+        assert response.status_code == 200
+        assert "invited@example.com" in str(response.context["form"].errors["email"])
+        assert Person.objects.filter(email="taken@example.com").count() == 1
+
+    def test_an_invited_sign_up_with_the_invited_address_closes_sign_up_after_it(
+        self, client, db, settings
+    ):
+        settings.FAIRDM_INVITATION_ONLY_SIGNUP = True
+        self.invited(client)
+
+        self.submit_signup(client, email="invited@example.com")
+
+        assert Person.objects.filter(email="invited@example.com").exists()
+        assert not client.session.get("account_verified_email")
+
     def test_a_person_who_signs_up_is_claimed_from_the_start(
         self, client, db, settings
     ):

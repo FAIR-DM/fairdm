@@ -497,6 +497,38 @@ class TestAboutStepSkip:
         assert "about" not in stored.skipped
 
 
+class TestSkipFollowsTheStep:
+    """Skip is offered, and taken, only on a step whose flag lets it be skipped."""
+
+    @pytest.fixture
+    def about_not_skippable(self, monkeypatch):
+        from dataclasses import replace
+
+        from fairdm.contrib.onboarding import views
+
+        steps = tuple(
+            replace(step, skippable=False) if step.key == "about" else step
+            for step in views.STEPS
+        )
+        monkeypatch.setattr(views, "STEPS", steps)
+
+    def test_a_skippable_step_offers_skip(self, client, named):
+        page = BeautifulSoup(client.get(reverse(ABOUT_URL)).content, "html.parser")
+
+        assert page.select_one('button[name="action"][value="skip"]') is not None
+        assert "can be skipped" in page.select_one(".ob-eyebrow").get_text()
+
+    def test_a_step_that_cannot_be_skipped_offers_no_skip_and_refuses_one(
+        self, client, named, about_not_skippable
+    ):
+        page = BeautifulSoup(client.get(reverse(ABOUT_URL)).content, "html.parser")
+        client.post(reverse(ABOUT_URL), about_post(action="skip"))
+
+        assert page.select_one('button[name="action"][value="skip"]') is None
+        assert "can be skipped" not in page.select_one(".ob-eyebrow").get_text()
+        assert "about" not in Onboarding.objects.get(pk=named.pk).skipped
+
+
 class TestAboutStepFields:
     """What the about page's fields carry for the person."""
 

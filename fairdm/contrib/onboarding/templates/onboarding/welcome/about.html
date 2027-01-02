@@ -3,7 +3,7 @@
 {% block step_title %}{% trans "About you" %}{% endblock %}
 {% block step %}
   <div class="ob-heading">
-    <span class="ob-eyebrow">{% blocktrans %}Step {{ number }} of {{ total }} · can be skipped{% endblocktrans %}</span>
+    <span class="ob-eyebrow">{% if step.skippable %}{% blocktrans %}Step {{ number }} of {{ total }} · can be skipped{% endblocktrans %}{% else %}{% blocktrans %}Step {{ number }} of {{ total }}{% endblocktrans %}{% endif %}</span>
     <h1>{% trans "About you" %}</h1>
     <p>{% trans "For your public profile, so people who find your data know who you are. Everything here is optional." %}</p>
   </div>
@@ -26,7 +26,9 @@
         <a class="btn btn-ghost" href="{{ back_url }}"><c-icon name="chevron-left" aria-hidden="true" /> {% trans "Back" %}</a>
       {% endif %}
       <span class="ob-spacer"></span>
-      <button type="submit" name="action" value="skip" class="btn btn-ghost" formnovalidate>{% trans "Skip for now" %}</button>
+      {% if step.skippable %}
+        <button type="submit" name="action" value="skip" class="btn btn-ghost" formnovalidate>{% trans "Skip for now" %}</button>
+      {% endif %}
       <button type="submit" class="btn btn-primary">{% trans "Continue" %} <c-icon name="arrow-right" aria-hidden="true" /></button>
     </div>
   </form>
