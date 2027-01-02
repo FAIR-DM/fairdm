@@ -76,7 +76,7 @@ def sample_hierarchy_chain(db, dataset):
 
 @pytest.fixture
 def person_at(db):
-    """Make a person who can sign in, credited on a record at a level (none for no credit)."""
+    """Make a person who can sign in, credited on a record at a level, or on none."""
     from fairdm.factories import ContributionFactory
 
     def make(record=None, level=None):

@@ -1,7 +1,7 @@
 """Tests for the pages that add a sample to a dataset from the portal.
 
-Each page is requested through the test client against the demo portal's registered sample
-types, so a registered type is what is tested.
+Each page is requested through the test client against the demo portal's registered
+sample types, so a registered type is what is tested.
 """
 
 import pytest

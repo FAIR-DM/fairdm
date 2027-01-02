@@ -534,11 +534,11 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
         return context
 
     def get_add_sample_url(self):
-        """Give the address that adds a sample to the dataset, for a person who may add one.
+        """Give the address that adds a sample, for a person who may add one.
 
         Returns:
-            The address, or None on a page that is not a dataset's Samples tab or to a person
-            who may not add a sample to the dataset.
+            The address, or None on a page that is not a dataset's Samples tab or
+            for a person who may not add a sample to the dataset.
         """
         if self.holder != "dataset" or self.base_model is not Sample:
             return None

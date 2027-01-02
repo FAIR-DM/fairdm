@@ -1,12 +1,12 @@
 """The pages that add a sample to a dataset from the portal.
 
 ``add-sample/`` under a dataset asks which registered sample type to add, and
-``add-sample/<type>/`` is the form of one type, with the dataset already set. The pages are
-offered on the dataset's page and its Samples tab to whoever may change the dataset, and a
-published dataset takes no new sample, as it takes no import.
+``add-sample/<type>/`` is the form of one type, with the dataset already set. The pages
+are offered on the dataset's page and its Samples tab to whoever may change the dataset,
+and a published dataset takes no new sample, as it takes no import.
 """
 
-from typing import ClassVar
+from typing import ClassVar, cast
 
 from django.http import Http404
 from django.shortcuts import redirect
@@ -41,8 +41,8 @@ def add_sample_url(request, dataset):
         dataset: The dataset, or None when no record has been resolved.
 
     Returns:
-        The address of the page that asks which type to add, or None when the viewer may not add
-        a sample to the dataset or the portal registers no sample type.
+        The address of the page that asks which type to add, or None when the viewer
+        may not add a sample to the dataset or the portal registers no sample type.
     """
     if dataset is None or not registered_types():
         return None
@@ -52,10 +52,10 @@ def add_sample_url(request, dataset):
 
 
 class AddingPage(RecordEditingPage):
-    """What both pages share: the right to change the dataset, and the dataset being open to it.
+    """What both pages share: the right to change the dataset, and it being unpublished.
 
-    A published dataset is refused to everyone, so a person who may change it is offered no
-    way to add to it.
+    A published dataset is refused to everyone, so a person who may change it is
+    offered no way to add to it.
     """
 
     access: ClassVar[str] = "change"
@@ -72,7 +72,7 @@ class AddingPage(RecordEditingPage):
     @property
     def dataset(self) -> Dataset:
         """The dataset the sample is added to."""
-        return self.base_object
+        return cast(Dataset, self.base_object)
 
 
 @plugin_registry.register(Dataset, menu=False)
@@ -95,13 +95,13 @@ class ChooseSampleType(AddingPage, FairDMTemplateView):
             config = registry.get_for_model(model)
             name = config.get_display_name()
             description = config.get_description()
+            # A type described by nothing but its name says it once.
+            if description.lower() == name.lower():
+                description = ""
             entries.append(
                 {
                     "name": name,
-                    # A type that describes itself with nothing but its name says it once.
-                    "description": ""
-                    if description.lower() == name.lower()
-                    else description,
+                    "description": description,
                     "url": reverse(
                         self.dataset, "add-sample-type", type=config.get_slug()
                     ),
@@ -127,7 +127,7 @@ class ChooseSampleType(AddingPage, FairDMTemplateView):
 
 @plugin_registry.register(Dataset, menu=False)
 class AddSample(AddingPage, FairDMCreateView):
-    """Add a sample of one registered type to the dataset, with the form its type creates records with."""
+    """Add a sample of one registered type, with the form its registration builds."""
 
     name = "add-sample-type"
     url_path = "add-sample/<slug:type>"
@@ -169,7 +169,7 @@ class AddSample(AddingPage, FairDMCreateView):
         return kwargs
 
     def get_form(self, form_class=None):
-        """Drop the choice of dataset and the form tag and buttons the page draws itself."""
+        """Drop the choice of dataset and the form tag the page draws itself."""
         form = super().get_form(form_class)
         form.fields.pop("dataset", None)
         return self.without_form_tag(form)

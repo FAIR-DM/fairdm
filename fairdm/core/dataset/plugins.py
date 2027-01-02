@@ -124,7 +124,7 @@ class Overview(PrivateRecordNotFoundMixin, RecordOverviewPlugin):
 
     def get_context_data(self, **kwargs):
         """Add the dataset and everything the overview page draws."""
-        # Read when asked: the sample's adding pages import the editing pages, which import this module.
+        # Read when asked: the adding pages import the editing pages, which import this.
         from fairdm.core.sample.adding import add_sample_url
 
         context = super().get_context_data(**kwargs)

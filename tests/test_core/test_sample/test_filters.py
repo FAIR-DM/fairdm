@@ -289,9 +289,7 @@ class TestSampleSearchFirstPageTime:
             # What autovacuum does on a portal that has held the records a while.
             cursor.execute("ANALYZE")
 
-        answers = {
-            term: self.fastest_first_page(client, term) for term in TIMED_TERMS
-        }
+        answers = {term: self.fastest_first_page(client, term) for term in TIMED_TERMS}
 
         too_slow = {
             term: f"{seconds:.2f} s"

@@ -240,3 +240,40 @@ The comparison behind every date rule is `a.relation_to(b) is Relation.BEFORE`. 
 A record that cannot be deleted names what stands in the way and offers no way to confirm. A project with a published dataset lists those datasets, and a sample or measurement of a published dataset names the dataset that protects it. A sample with measurements made on it, and a dataset whose samples another dataset measures, list the measurements, and a measurement the viewer may not see is counted in `protected_unlisted` and never named. The protection is checked again when the deletion is confirmed. If the record became protected after the page opened, nothing is deleted and the page is drawn again in its protected state.
 
 After a deletion a sample or a measurement leads to its dataset, or to the dataset list when the person may not open that dataset. A dataset leads to the dataset list and a project to the project list.
+
+## Adding a sample
+
+A sample is added to a dataset from the dataset's page and its Samples tab, through two pages in `fairdm/core/sample/adding.py` registered on the dataset with `menu=False`. Researchers learn to use them from [the user guide on samples](../../users/guides/samples.md#add-samples).
+
+| Class | Plugin name | Address of a dataset |
+|---|---|---|
+| {py:class}`~fairdm.core.sample.adding.ChooseSampleType` | `add-sample` | `/datasets/<uuid>/add-sample/` |
+| {py:class}`~fairdm.core.sample.adding.AddSample` | `add-sample-type` | `/datasets/<uuid>/add-sample/<type>/` |
+
+`<type>` is the registered type's address name, which is its `get_slug()`. Both pages inherit {py:class}`~fairdm.core.sample.adding.AddingPage`, a `RecordEditingPage` with `access = "change"` and `part = "add-sample"`. It adds one rule to `verdict`: a published dataset answers `REFUSED` to everyone, as it takes no import.
+
+### {py:class}`~fairdm.core.sample.adding.ChooseSampleType`
+
+- **What it does**: Lists the registered sample types with the address of each one's form. It goes straight to the form when the portal registers one type, and answers 404 when it registers none.
+- **Context**: `types`, a list of dicts with `name`, `description` and `url`.
+
+### {py:class}`~fairdm.core.sample.adding.AddSample`
+
+- **What it does**: Adds a sample of the type the address names, with the form the type's registration builds (`ModelConfiguration.get_form_class`), less the `dataset` field. The form is built on a sample already in the dataset, so the model's own checks run against it. A refused value saves nothing and the form keeps what was entered. A valid sample is saved, its page opens and the message `Added <name>.` is shown.
+- **Answers**: 404 for an address name that is not a registered sample type, and for a person who may not see the dataset.
+
+### {py:func}`~fairdm.core.sample.adding.add_sample_url`
+
+- **Signature**: `add_sample_url(request, dataset)`
+- **What it does**: Gives the address a dataset's page and its Samples tab draw as **Add a sample**.
+- **Returns**: The address of `ChooseSampleType`, or `None` when the viewer may not add a sample to the dataset or the portal registers no sample type.
+
+### {py:func}`~fairdm.core.sample.adding.registered_types`
+
+- **Signature**: `registered_types()`
+- **Returns**: The registered sample model classes, ordered by their display names.
+
+### {py:func}`~fairdm.core.editing.takes_request`
+
+- **Signature**: `takes_request(form_class)`
+- **Returns**: `True` when the form's constructor names `request` or takes keyword arguments, so a page passes the request only to a form that accepts it. `EditDetails` and `AddSample` use it.
