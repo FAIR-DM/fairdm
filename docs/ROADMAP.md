@@ -1,10 +1,10 @@
 # Roadmap — FairDM
 
-**Date:** 2026-08-12
+**Date:** 2027-01-02, checked against v0.12.0
 
 This document was designed against [GOALS.md](https://github.com/FAIR-DM/fairdm/blob/main/GOALS.md). See also [CONTEXT.md](https://github.com/FAIR-DM/fairdm/blob/main/CONTEXT.md) for domain terminology and [CONSTITUTION.md](https://github.com/FAIR-DM/fairdm/blob/main/CONSTITUTION.md) for project standards.
 
-The first thirteen items are already built. They are carried here so the sequence reads whole, from an empty repository to where the framework stands today.
+R1 to R13 are the framework as first built. They are carried here so the sequence reads whole, from an empty repository to where the framework stands today. Each item's tag says whether it is delivered and where.
 
 ## Versioning
 
@@ -12,9 +12,7 @@ Releases are gated on how important a goal is, not on how many features have lan
 
 | Version | What it means |
 |---------|---------------|
-| `0.0.x` | Building toward the Essential goals. Pre-viable, expect churn, install from a git pin rather than an index. |
-| `0.1.0` | Every Essential goal delivered. The minimum usable release and the first publish. |
-| `0.1.x` → `0.x` | The Expected goals, at whatever granularity the work takes. Patch releases are fixes. |
+| `0.x` | The Essential goals are delivered and the Expected goals are being built, at whatever granularity the work takes. A release can still change how a portal is built. Releases are published on PyPI, and patch releases are fixes. |
 | `1.0.0` | Every Expected goal delivered. The complete, dependable release. |
 | `1.x` | Stable line. Fixes and additive features only. |
 | `2.0` | The next major, where breaking changes go. |
@@ -133,15 +131,15 @@ An ORCID or ROR identifier recorded against a person or organisation is resolved
 
 Serves G15.
 
-## Essential goals: v0.1.0
+## Essential goals
 
-Everything needed to reach a minimum usable release.
+Everything needed for a minimum usable release. Every item here is delivered.
 
 ### R14 — Access rules hold on every surface
 
 *delivered in [#275](https://github.com/FAIR-DM/fairdm/issues/275), [#279](https://github.com/FAIR-DM/fairdm/issues/279) · advances G8, G12*
 
-Visibility is decided per record and is enforced in some places and not others. A private dataset is readable by anyone who has its address, and the collection tables that list samples and measurements across the portal show rows belonging to private datasets. Until one rule governs every surface, no portal can hold embargoed data, and every capability built on top of visibility inherits the same hole. This comes first because it is the only item on the roadmap whose absence loses a research group its data.
+Visibility was decided per record and enforced in some places and not others. A private dataset was readable by anyone who had its address, and the collection tables that list samples and measurements across the portal showed rows belonging to private datasets. Until one rule governed every surface, no portal could hold embargoed data, and every capability built on top of visibility inherited the same hole. This came first because it was the only item on the roadmap whose absence loses a research group its data.
 
 **Deliverables:**
 
@@ -173,7 +171,7 @@ Serves G8. Out of scope: enforcement of visibility, which is R14.
 
 *delivered in [#315](https://github.com/FAIR-DM/fairdm/issues/315) · advances G6, G2*
 
-Registering a sample or measurement type produces its components but not its pages. Samples have no create, list or delete pages at all, and a measurement has only a placeholder. A portal author who registers a domain model still cannot let a researcher enter data through the portal, which leaves the Django admin as the only route and defeats the point of registration.
+Registering a sample or measurement type produced its components but not its pages. Samples had no create, list or delete pages at all, and a measurement had only a placeholder. A portal author who registered a domain model could not let a researcher enter data through the portal, which left the Django admin as the only route and defeated the point of registration.
 
 **Deliverables:**
 
@@ -187,9 +185,9 @@ Serves G6 and G2. Out of scope: bulk entry through file import, which is R21.
 
 ### R17 — Records can be found, sorted and filtered
 
-*feature · advances G9*
+*delivered in [#1014](https://github.com/FAIR-DM/fairdm/issues/1014), [#1017](https://github.com/FAIR-DM/fairdm/issues/1017), [#985](https://github.com/FAIR-DM/fairdm/issues/985), [#1088](https://github.com/FAIR-DM/fairdm/issues/1088) · advances G9*
 
-Filtering is generated from a registered model and works. Search is not: it matches a typed phrase against a handful of fields as plain substrings, with no ranking and no index behind it, so it degrades as soon as a portal holds real data. Sorting is inconsistent between one list and the next. A portal whose records cannot be found is a portal nobody uses, and this becomes visible the moment R16 gives every registered type a list of its own.
+Filtering was generated from a registered model and worked. Search did not: it matched a typed phrase against a handful of fields as plain substrings, with no ranking and no index behind it, so it degraded as soon as a portal held real data. Sorting was inconsistent between one list and the next. A portal whose records cannot be found is a portal nobody uses, and this became visible the moment R16 gave every registered type a list of its own.
 
 **Deliverables:**
 
@@ -233,9 +231,9 @@ Serves G4. Out of scope: sending credit to an external publisher, which belongs 
 
 ### R20 — Retire the code that never runs
 
-*feature · advances G3, G18*
+*delivered in [#1055](https://github.com/FAIR-DM/fairdm/issues/1055) · advances G3, G18*
 
-Several modules are shipped but unreachable: the import and export views, the geographic location helpers that import modules which do not exist, a second component-generation system that nothing calls, a second declarative configuration system with one remaining consumer, and a data manager whose surrounding documentation still describes it as active. Their presence is worse than their absence, because each one reads as a working feature to anyone extending the framework, and one of them has already misled its own tests. The core cannot stay small while it carries a second version of itself.
+Several modules were shipped but unreachable: the import and export views, the geographic location helpers that imported modules which did not exist, a second component-generation system that nothing called, a second declarative configuration system with one remaining consumer, and a data manager whose surrounding documentation still described it as active. Their presence was worse than their absence, because each one read as a working feature to anyone extending the framework, and one of them had already misled its own tests. The core cannot stay small while it carries a second version of itself. The location code now lives in `fairdm.location`.
 
 **Deliverables:**
 
@@ -255,7 +253,7 @@ The capabilities a complete, dependable version of the framework is expected to 
 
 *delivered in [#695](https://github.com/FAIR-DM/fairdm/issues/695), [#696](https://github.com/FAIR-DM/fairdm/issues/696) · advances G11*
 
-Import and export is written but nobody can reach it. The pages are not routed, one of the templates does not exist, and the work runs in the request rather than in the background. A research group's existing data arrives as spreadsheets, so this is the capability that decides whether a portal can be populated at all.
+Import and export was written but nobody could reach it. The pages were not routed, one of the templates did not exist, and the work ran in the request rather than in the background. A research group's existing data arrives as spreadsheets, so this is the capability that decides whether a portal can be populated at all.
 
 **Deliverables:**
 
@@ -271,7 +269,7 @@ Serves G11. Out of scope: import across several related tables in one pass, whic
 
 *feature · advances G13*
 
-Visibility is a switch anyone with rights can flip. There is no point at which a dataset is checked for completeness before the rest of the portal sees it, which is what a portal administrator is being asked to guarantee.
+A dataset has one published flag, set in the Django admin. Marking it published makes the dataset public and shows its records to everyone, and a published dataset cannot be made private. Nothing checks a dataset for completeness, and no one is asked to review it, before the rest of the portal sees it, which is what a portal administrator is being asked to guarantee.
 
 **Deliverables:**
 
@@ -300,9 +298,9 @@ Serves G19. Out of scope: minting a separate identifier per version with an exte
 
 ### R24 — Dataset metadata is complete enough to hand to a publisher
 
-*feature · advances G14*
+*delivered in [#864](https://github.com/FAIR-DM/fairdm/issues/864), [#866](https://github.com/FAIR-DM/fairdm/issues/866), [#868](https://github.com/FAIR-DM/fairdm/issues/868), [#1026](https://github.com/FAIR-DM/fairdm/issues/1026) · advances G14*
 
-The record model carries most of what a publisher needs, but the publication-shaped output of a dataset refers to fields the dataset does not have and omits the identifier entirely, so it renders mostly empty. An addon that submits a dataset for formal publication cannot work until the metadata a dataset exposes is both complete and correct.
+The record model carried most of what a publisher needs, but the publication-shaped output of a dataset referred to fields the dataset does not have and omitted the identifier entirely, so it rendered mostly empty. An addon that submits a dataset for formal publication cannot work until the metadata a dataset exposes is both complete and correct.
 
 **Deliverables:**
 
@@ -315,7 +313,7 @@ Serves G14. Out of scope: minting identifiers or talking to a registration agenc
 
 ### R25 — Records are machine-readable where machines look
 
-*feature · advances G10*
+*delivered in [#866](https://github.com/FAIR-DM/fairdm/issues/866), [#868](https://github.com/FAIR-DM/fairdm/issues/868), [#1024](https://github.com/FAIR-DM/fairdm/issues/1024) · advances G10*
 
 The API is the deliberate machine route, but discovery services do not use it. Comparable repositories publish structured metadata in the page itself and offer a listing that a crawler can walk. Without those, a portal's records stay invisible to dataset search engines however good its API is, and findable is the first thing FAIR asks for.
 
@@ -330,9 +328,9 @@ Serves G10. Out of scope: harvesting protocols for portal-to-portal exchange, wh
 
 ### R26 — A research group can deploy the shipped stack
 
-*delivered in [#520](https://github.com/FAIR-DM/fairdm/issues/520), [#601](https://github.com/FAIR-DM/fairdm/issues/601), [#661](https://github.com/FAIR-DM/fairdm/issues/661) · advances G16*
+*delivered in [#520](https://github.com/FAIR-DM/fairdm/issues/520), [#601](https://github.com/FAIR-DM/fairdm/issues/601), [#661](https://github.com/FAIR-DM/fairdm/issues/661), [#973](https://github.com/FAIR-DM/fairdm/issues/973) · advances G16*
 
-The deployment story does not run. The container stack builds from a directory that is not in the repository, points at an environment file that is not there, and the production configuration described in the documentation does not exist. A group with no operations staff has nothing to follow.
+The deployment story did not run. The container stack built from a directory that was not in the repository, pointed at an environment file that was not there, and the production configuration described in the documentation did not exist. A group with no operations staff had nothing to follow. Portals now start from the portal template, which ships a production stack.
 
 **Deliverables:**
 
@@ -346,9 +344,9 @@ Serves G16. Out of scope: hosting choices and managed services, which are the de
 
 ### R27 — Installing a schema package is all a portal needs
 
-*feature · advances G17, G18*
+*delivered in [#1031](https://github.com/FAIR-DM/fairdm/issues/1031) · advances G17, G18*
 
-A community can package a domain schema today, but the receiving portal has to name it in configuration for anything to happen, and the contract an addon is written against is described in prose rather than checked. Adoption across communities depends on installation being uneventful.
+A community could package a domain schema, but the receiving portal had to name it in configuration for anything to happen, and the contract an addon is written against was described in prose rather than checked. Adoption across communities depends on installation being uneventful.
 
 **Deliverables:**
 
@@ -361,9 +359,9 @@ Serves G17 and G18. Out of scope: a registry or index of published schemas.
 
 ### R28 — Identifiers stay meaningful
 
-*resolve · advances G15*
+*delivered in [#1025](https://github.com/FAIR-DM/fairdm/issues/1025) · advances G15*
 
-Identifiers are recorded against people and organisations and resolved for two schemes. Samples and datasets accept identifiers with no validation, so a mistyped one is stored as readily as a real one, and nothing distinguishes them later.
+Identifiers were recorded against people and organisations and resolved for two schemes. Samples and datasets accepted identifiers with no validation, so a mistyped one was stored as readily as a real one, and nothing distinguished them later.
 
 **Deliverables:**
 
@@ -395,7 +393,7 @@ Serves G21.
 
 ### R31 — Contributors work in their own language
 
-*feature · advances G22*
+*German catalogue delivered in [#1029](https://github.com/FAIR-DM/fairdm/issues/1029) · advances G22*
 
 Translation is prepared for throughout the framework, and FairDM ships a German catalogue (machine-drafted, awaiting a native speaker's read) that a portal's own `project/locale/` can override. Other languages are not yet shipped, and regional conventions for dates and numbers do not yet follow the chosen language everywhere.
 
