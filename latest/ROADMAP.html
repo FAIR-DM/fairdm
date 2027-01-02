@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="ROADMAP.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Date: 2026-08-12 This document was designed against GOALS.md. See also CONTEXT.md for domain terminology and CONSTITUTION.md for project standards. The first thirteen items are already built. They ..." />
-<meta name="description" content="Date: 2026-08-12 This document was designed against GOALS.md. See also CONTEXT.md for domain terminology and CONSTITUTION.md for project standards. The first thirteen items are already built. They ..." />
+<meta property="og:description" content="Date: 2027-01-02, checked against v0.12.0 This document was designed against GOALS.md. See also CONTEXT.md for domain terminology and CONSTITUTION.md for project standards. R1 to R13 are the framew..." />
+<meta name="description" content="Date: 2027-01-02, checked against v0.12.0 This document was designed against GOALS.md. See also CONTEXT.md for domain terminology and CONSTITUTION.md for project standards. R1 to R13 are the framew..." />
 
     <title>Roadmap — FairDM &#8212; fairdm 0.12.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -427,7 +427,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#r13-identifier-synchronisation">R13 — Identifier synchronisation</a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#essential-goals-v0-1-0">Essential goals: v0.1.0</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#essential-goals">Essential goals</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#r14-access-rules-hold-on-every-surface">R14 — Access rules hold on every surface</a></li>
 <li><a class="daisy-toc-link reference internal" href="#r15-portal-roles-ship-with-the-framework">R15 — Portal roles ship with the framework</a></li>
 <li><a class="daisy-toc-link reference internal" href="#r16-every-core-record-type-can-be-created-and-edited-in-the-portal">R16 — Every core record type can be created and edited in the portal</a></li>
@@ -460,9 +460,9 @@ commentsRunWhenDOMLoaded(addUtterances);
         <article class="daisy-sphinx-content">
           <section id="roadmap-fairdm">
 <span id="roadmap--fairdm"></span><h1>Roadmap — FairDM<a class="headerlink" aria-label="Link to this heading: Roadmap — FairDM" href="#roadmap-fairdm" title="Link to this heading">¶</a></h1>
-<p><strong>Date:</strong> 2026-08-12</p>
+<p><strong>Date:</strong> 2027-01-02, checked against v0.12.0</p>
 <p>This document was designed against <a class="reference external" href="https://github.com/FAIR-DM/fairdm/blob/main/GOALS.md">GOALS.md</a>. See also <a class="reference external" href="https://github.com/FAIR-DM/fairdm/blob/main/CONTEXT.md">CONTEXT.md</a> for domain terminology and <a class="reference external" href="https://github.com/FAIR-DM/fairdm/blob/main/CONSTITUTION.md">CONSTITUTION.md</a> for project standards.</p>
-<p>The first thirteen items are already built. They are carried here so the sequence reads whole, from an empty repository to where the framework stands today.</p>
+<p>R1 to R13 are the framework as first built. They are carried here so the sequence reads whole, from an empty repository to where the framework stands today. Each item’s tag says whether it is delivered and where.</p>
 <section id="versioning">
 <h2>Versioning<a class="headerlink" aria-label="Link to this heading: Versioning" href="#versioning" title="Link to this heading">¶</a></h2>
 <p>Releases are gated on how important a goal is, not on how many features have landed.</p>
@@ -473,14 +473,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0.0.x</span></code></p></td>
-<td><p>Building toward the Essential goals. Pre-viable, expect churn, install from a git pin rather than an index.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">0.1.0</span></code></p></td>
-<td><p>Every Essential goal delivered. The minimum usable release and the first publish.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0.1.x</span></code> → <code class="docutils literal notranslate"><span class="pre">0.x</span></code></p></td>
-<td><p>The Expected goals, at whatever granularity the work takes. Patch releases are fixes.</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">0.x</span></code></p></td>
+<td><p>The Essential goals are delivered and the Expected goals are being built, at whatever granularity the work takes. A release can still change how a portal is built. Releases are published on PyPI, and patch releases are fixes.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">1.0.0</span></code></p></td>
 <td><p>Every Expected goal delivered. The complete, dependable release.</p></td>
@@ -580,13 +574,13 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>Serves G15.</p>
 </section>
 </section>
-<section id="essential-goals-v0-1-0">
-<span id="essential-goals-v010"></span><h2>Essential goals: v0.1.0<a class="headerlink" aria-label="Link to this heading: Essential goals: v0.1.0" href="#essential-goals-v0-1-0" title="Link to this heading">¶</a></h2>
-<p>Everything needed to reach a minimum usable release.</p>
+<section id="essential-goals">
+<h2>Essential goals<a class="headerlink" aria-label="Link to this heading: Essential goals" href="#essential-goals" title="Link to this heading">¶</a></h2>
+<p>Everything needed for a minimum usable release. Every item here is delivered.</p>
 <section id="r14-access-rules-hold-on-every-surface">
 <span id="r14--access-rules-hold-on-every-surface"></span><h3>R14 — Access rules hold on every surface<a class="headerlink" aria-label="Link to this heading: R14 — Access rules hold on every surface" href="#r14-access-rules-hold-on-every-surface" title="Link to this heading">¶</a></h3>
 <p><em>delivered in <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/275">#275</a>, <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/279">#279</a> · advances G8, G12</em></p>
-<p>Visibility is decided per record and is enforced in some places and not others. A private dataset is readable by anyone who has its address, and the collection tables that list samples and measurements across the portal show rows belonging to private datasets. Until one rule governs every surface, no portal can hold embargoed data, and every capability built on top of visibility inherits the same hole. This comes first because it is the only item on the roadmap whose absence loses a research group its data.</p>
+<p>Visibility was decided per record and enforced in some places and not others. A private dataset was readable by anyone who had its address, and the collection tables that list samples and measurements across the portal showed rows belonging to private datasets. Until one rule governed every surface, no portal could hold embargoed data, and every capability built on top of visibility inherited the same hole. This came first because it was the only item on the roadmap whose absence loses a research group its data.</p>
 <p><strong>Deliverables:</strong></p>
 <ul class="simple">
 <li><p>One access rule per record type, applied by every page, table, feed and API endpoint that can return that record.</p></li>
@@ -614,7 +608,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="r16-every-core-record-type-can-be-created-and-edited-in-the-portal">
 <span id="r16--every-core-record-type-can-be-created-and-edited-in-the-portal"></span><h3>R16 — Every core record type can be created and edited in the portal<a class="headerlink" aria-label="Link to this heading: R16 — Every core record type can be created and edited in the portal" href="#r16-every-core-record-type-can-be-created-and-edited-in-the-portal" title="Link to this heading">¶</a></h3>
 <p><em>delivered in <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/315">#315</a> · advances G6, G2</em></p>
-<p>Registering a sample or measurement type produces its components but not its pages. Samples have no create, list or delete pages at all, and a measurement has only a placeholder. A portal author who registers a domain model still cannot let a researcher enter data through the portal, which leaves the Django admin as the only route and defeats the point of registration.</p>
+<p>Registering a sample or measurement type produced its components but not its pages. Samples had no create, list or delete pages at all, and a measurement had only a placeholder. A portal author who registered a domain model could not let a researcher enter data through the portal, which left the Django admin as the only route and defeated the point of registration.</p>
 <p><strong>Deliverables:</strong></p>
 <ul class="simple">
 <li><p>Every registered sample and measurement type gets list, detail, create, edit and delete pages from its registration alone.</p></li>
@@ -627,8 +621,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="r17-records-can-be-found-sorted-and-filtered">
 <span id="r17--records-can-be-found-sorted-and-filtered"></span><h3>R17 — Records can be found, sorted and filtered<a class="headerlink" aria-label="Link to this heading: R17 — Records can be found, sorted and filtered" href="#r17-records-can-be-found-sorted-and-filtered" title="Link to this heading">¶</a></h3>
-<p><em>feature · advances G9</em></p>
-<p>Filtering is generated from a registered model and works. Search is not: it matches a typed phrase against a handful of fields as plain substrings, with no ranking and no index behind it, so it degrades as soon as a portal holds real data. Sorting is inconsistent between one list and the next. A portal whose records cannot be found is a portal nobody uses, and this becomes visible the moment R16 gives every registered type a list of its own.</p>
+<p><em>delivered in <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/1014">#1014</a>, <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/1017">#1017</a>, <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/985">#985</a>, <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/1088">#1088</a> · advances G9</em></p>
+<p>Filtering was generated from a registered model and worked. Search did not: it matched a typed phrase against a handful of fields as plain substrings, with no ranking and no index behind it, so it degraded as soon as a portal held real data. Sorting was inconsistent between one list and the next. A portal whose records cannot be found is a portal nobody uses, and this became visible the moment R16 gave every registered type a list of its own.</p>
 <p><strong>Deliverables:</strong></p>
 <ul class="simple">
 <li><p>Search across the core record types that tolerates partial words and returns the closest matches first.</p></li>
@@ -667,8 +661,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="r20-retire-the-code-that-never-runs">
 <span id="r20--retire-the-code-that-never-runs"></span><h3>R20 — Retire the code that never runs<a class="headerlink" aria-label="Link to this heading: R20 — Retire the code that never runs" href="#r20-retire-the-code-that-never-runs" title="Link to this heading">¶</a></h3>
-<p><em>feature · advances G3, G18</em></p>
-<p>Several modules are shipped but unreachable: the import and export views, the geographic location helpers that import modules which do not exist, a second component-generation system that nothing calls, a second declarative configuration system with one remaining consumer, and a data manager whose surrounding documentation still describes it as active. Their presence is worse than their absence, because each one reads as a working feature to anyone extending the framework, and one of them has already misled its own tests. The core cannot stay small while it carries a second version of itself.</p>
+<p><em>delivered in <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/1055">#1055</a> · advances G3, G18</em></p>
+<p>Several modules were shipped but unreachable: the import and export views, the geographic location helpers that imported modules which did not exist, a second component-generation system that nothing called, a second declarative configuration system with one remaining consumer, and a data manager whose surrounding documentation still described it as active. Their presence was worse than their absence, because each one read as a working feature to anyone extending the framework, and one of them had already misled its own tests. The core cannot stay small while it carries a second version of itself. The location code now lives in <code class="docutils literal notranslate"><span class="pre">fairdm.location</span></code>.</p>
 <p><strong>Deliverables:</strong></p>
 <ul class="simple">
 <li><p>Each unreachable module is either wired up and covered by tests or deleted.</p></li>
@@ -686,7 +680,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="r21-tabular-data-goes-in-and-comes-back-out">
 <span id="r21--tabular-data-goes-in-and-comes-back-out"></span><h3>R21 — Tabular data goes in and comes back out<a class="headerlink" aria-label="Link to this heading: R21 — Tabular data goes in and comes back out" href="#r21-tabular-data-goes-in-and-comes-back-out" title="Link to this heading">¶</a></h3>
 <p><em>delivered in <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/695">#695</a>, <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/696">#696</a> · advances G11</em></p>
-<p>Import and export is written but nobody can reach it. The pages are not routed, one of the templates does not exist, and the work runs in the request rather than in the background. A research group’s existing data arrives as spreadsheets, so this is the capability that decides whether a portal can be populated at all.</p>
+<p>Import and export was written but nobody could reach it. The pages were not routed, one of the templates did not exist, and the work ran in the request rather than in the background. A research group’s existing data arrives as spreadsheets, so this is the capability that decides whether a portal can be populated at all.</p>
 <p><strong>Deliverables:</strong></p>
 <ul class="simple">
 <li><p>Import and export are reachable from the dataset they belong to.</p></li>
@@ -700,7 +694,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="r22-a-dataset-moves-from-working-to-visible-through-a-checked-process">
 <span id="r22--a-dataset-moves-from-working-to-visible-through-a-checked-process"></span><h3>R22 — A dataset moves from working to visible through a checked process<a class="headerlink" aria-label="Link to this heading: R22 — A dataset moves from working to visible through a checked process" href="#r22-a-dataset-moves-from-working-to-visible-through-a-checked-process" title="Link to this heading">¶</a></h3>
 <p><em>feature · advances G13</em></p>
-<p>Visibility is a switch anyone with rights can flip. There is no point at which a dataset is checked for completeness before the rest of the portal sees it, which is what a portal administrator is being asked to guarantee.</p>
+<p>A dataset has one published flag, set in the Django admin. Marking it published makes the dataset public and shows its records to everyone, and a published dataset cannot be made private. Nothing checks a dataset for completeness, and no one is asked to review it, before the rest of the portal sees it, which is what a portal administrator is being asked to guarantee.</p>
 <p><strong>Deliverables:</strong></p>
 <ul class="simple">
 <li><p>Defined states for a dataset from working through review to visible, with the transitions between them.</p></li>
@@ -726,8 +720,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="r24-dataset-metadata-is-complete-enough-to-hand-to-a-publisher">
 <span id="r24--dataset-metadata-is-complete-enough-to-hand-to-a-publisher"></span><h3>R24 — Dataset metadata is complete enough to hand to a publisher<a class="headerlink" aria-label="Link to this heading: R24 — Dataset metadata is complete enough to hand to a publisher" href="#r24-dataset-metadata-is-complete-enough-to-hand-to-a-publisher" title="Link to this heading">¶</a></h3>
-<p><em>feature · advances G14</em></p>
-<p>The record model carries most of what a publisher needs, but the publication-shaped output of a dataset refers to fields the dataset does not have and omits the identifier entirely, so it renders mostly empty. An addon that submits a dataset for formal publication cannot work until the metadata a dataset exposes is both complete and correct.</p>
+<p><em>delivered in <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/864">#864</a>, <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/866">#866</a>, <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/868">#868</a>, <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/1026">#1026</a> · advances G14</em></p>
+<p>The record model carried most of what a publisher needs, but the publication-shaped output of a dataset referred to fields the dataset does not have and omitted the identifier entirely, so it rendered mostly empty. An addon that submits a dataset for formal publication cannot work until the metadata a dataset exposes is both complete and correct.</p>
 <p><strong>Deliverables:</strong></p>
 <ul class="simple">
 <li><p>A published dataset exposes its metadata in the shape a publisher expects, with every required element populated from real fields.</p></li>
@@ -739,7 +733,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="r25-records-are-machine-readable-where-machines-look">
 <span id="r25--records-are-machine-readable-where-machines-look"></span><h3>R25 — Records are machine-readable where machines look<a class="headerlink" aria-label="Link to this heading: R25 — Records are machine-readable where machines look" href="#r25-records-are-machine-readable-where-machines-look" title="Link to this heading">¶</a></h3>
-<p><em>feature · advances G10</em></p>
+<p><em>delivered in <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/866">#866</a>, <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/868">#868</a>, <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/1024">#1024</a> · advances G10</em></p>
 <p>The API is the deliberate machine route, but discovery services do not use it. Comparable repositories publish structured metadata in the page itself and offer a listing that a crawler can walk. Without those, a portal’s records stay invisible to dataset search engines however good its API is, and findable is the first thing FAIR asks for.</p>
 <p><strong>Deliverables:</strong></p>
 <ul class="simple">
@@ -753,7 +747,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="r26-a-research-group-can-deploy-the-shipped-stack">
 <span id="r26--a-research-group-can-deploy-the-shipped-stack"></span><h3>R26 — A research group can deploy the shipped stack<a class="headerlink" aria-label="Link to this heading: R26 — A research group can deploy the shipped stack" href="#r26-a-research-group-can-deploy-the-shipped-stack" title="Link to this heading">¶</a></h3>
 <p><em>delivered in <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/520">#520</a>, <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/601">#601</a>, <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/661">#661</a> · advances G16</em></p>
-<p>The deployment story does not run. The container stack builds from a directory that is not in the repository, points at an environment file that is not there, and the production configuration described in the documentation does not exist. A group with no operations staff has nothing to follow.</p>
+<p>The deployment story did not run. The container stack built from a directory that was not in the repository, pointed at an environment file that was not there, and the production configuration described in the documentation did not exist. A group with no operations staff had nothing to follow. Portals now start from the portal template, which ships a production stack.</p>
 <p><strong>Deliverables:</strong></p>
 <ul class="simple">
 <li><p>A container stack in the repository that builds and runs as documented.</p></li>
@@ -766,8 +760,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="r27-installing-a-schema-package-is-all-a-portal-needs">
 <span id="r27--installing-a-schema-package-is-all-a-portal-needs"></span><h3>R27 — Installing a schema package is all a portal needs<a class="headerlink" aria-label="Link to this heading: R27 — Installing a schema package is all a portal needs" href="#r27-installing-a-schema-package-is-all-a-portal-needs" title="Link to this heading">¶</a></h3>
-<p><em>feature · advances G17, G18</em></p>
-<p>A community can package a domain schema today, but the receiving portal has to name it in configuration for anything to happen, and the contract an addon is written against is described in prose rather than checked. Adoption across communities depends on installation being uneventful.</p>
+<p><em>delivered in <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/1031">#1031</a> · advances G17, G18</em></p>
+<p>A community could package a domain schema, but the receiving portal had to name it in configuration for anything to happen, and the contract an addon is written against was described in prose rather than checked. Adoption across communities depends on installation being uneventful.</p>
 <p><strong>Deliverables:</strong></p>
 <ul class="simple">
 <li><p>An installed schema package is discovered without the portal listing it by hand.</p></li>
@@ -779,8 +773,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="r28-identifiers-stay-meaningful">
 <span id="r28--identifiers-stay-meaningful"></span><h3>R28 — Identifiers stay meaningful<a class="headerlink" aria-label="Link to this heading: R28 — Identifiers stay meaningful" href="#r28-identifiers-stay-meaningful" title="Link to this heading">¶</a></h3>
-<p><em>resolve · advances G15</em></p>
-<p>Identifiers are recorded against people and organisations and resolved for two schemes. Samples and datasets accept identifiers with no validation, so a mistyped one is stored as readily as a real one, and nothing distinguishes them later.</p>
+<p><em>delivered in <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/1025">#1025</a> · advances G15</em></p>
+<p>Identifiers were recorded against people and organisations and resolved for two schemes. Samples and datasets accepted identifiers with no validation, so a mistyped one was stored as readily as a real one, and nothing distinguished them later.</p>
 <p><strong>Deliverables:</strong></p>
 <ul class="simple">
 <li><p>Identifiers are validated against their scheme when entered, in the portal and the API.</p></li>
@@ -807,7 +801,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="r31-contributors-work-in-their-own-language">
 <span id="r31--contributors-work-in-their-own-language"></span><h3>R31 — Contributors work in their own language<a class="headerlink" aria-label="Link to this heading: R31 — Contributors work in their own language" href="#r31-contributors-work-in-their-own-language" title="Link to this heading">¶</a></h3>
-<p><em>feature · advances G22</em></p>
+<p><em>German catalogue delivered in <a class="reference external" href="https://github.com/FAIR-DM/fairdm/issues/1029">#1029</a> · advances G22</em></p>
 <p>Translation is prepared for throughout the framework, and FairDM ships a German catalogue (machine-drafted, awaiting a native speaker’s read) that a portal’s own <code class="docutils literal notranslate"><span class="pre">project/locale/</span></code> can override. Other languages are not yet shipped, and regional conventions for dates and numbers do not yet follow the chosen language everywhere.</p>
 <p>Serves G22.</p>
 </section>
@@ -851,7 +845,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#r13-identifier-synchronisation">R13 — Identifier synchronisation</a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#essential-goals-v0-1-0">Essential goals: v0.1.0</a><ul class="daisy-toc-list">
+<li><a class="daisy-toc-link reference internal" href="#essential-goals">Essential goals</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#r14-access-rules-hold-on-every-surface">R14 — Access rules hold on every surface</a></li>
 <li><a class="daisy-toc-link reference internal" href="#r15-portal-roles-ship-with-the-framework">R15 — Portal roles ship with the framework</a></li>
 <li><a class="daisy-toc-link reference internal" href="#r16-every-core-record-type-can-be-created-and-edited-in-the-portal">R16 — Every core record type can be created and edited in the portal</a></li>
