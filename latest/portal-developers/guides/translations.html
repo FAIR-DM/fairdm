@@ -285,14 +285,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">msgid</span></code> is the English text exactly as FairDM marks it, found in <code class="docutils literal notranslate"><span class="pre">fairdm/locale/de/LC_MESSAGES/django.po</span></code>. Compile the file, then restart the portal:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>manage.py<span class="w"> </span>compilemessages
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>compilemessages
 </pre></div>
 </div>
 </section>
 <section id="translating-your-own-text">
 <h2>Translating your own text<a class="headerlink" aria-label="Link to this heading: Translating your own text" href="#translating-your-own-text" title="Link to this heading">¶</a></h2>
 <p>The same catalogue holds the text your own apps mark for translation. Collect it from the portal’s root, which adds your strings to the file without touching FairDM’s:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>manage.py<span class="w"> </span>makemessages<span class="w"> </span>--locale<span class="w"> </span>de<span class="w"> </span>--ignore<span class="w"> </span><span class="s2">".venv/*"</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>django<span class="w"> </span>python<span class="w"> </span>manage.py<span class="w"> </span>makemessages<span class="w"> </span>--locale<span class="w"> </span>de<span class="w"> </span>--ignore<span class="w"> </span><span class="s2">".venv/*"</span>
 </pre></div>
 </div>
 <p>Translate the new entries in <code class="docutils literal notranslate"><span class="pre">project/locale/de/LC_MESSAGES/django.po</span></code> and compile again. Both commands need GNU gettext on the machine, which Linux distributions package as <code class="docutils literal notranslate"><span class="pre">gettext</span></code> and macOS offers through Homebrew.</p>

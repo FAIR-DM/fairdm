@@ -766,21 +766,22 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="queryset-methods">
 <h2>Queryset methods<a class="headerlink" aria-label="Link to this heading: Queryset methods" href="#queryset-methods" title="Link to this heading">¶</a></h2>
+<p>A project has two managers, and each queryset method below chains with the standard queryset operations.</p>
 <section id="project-objects">
-<h3><a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.ProjectManager" title="fairdm.core.project.models.ProjectManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project.objects</span></code></a><a class="headerlink" aria-label="Link to this heading: Project.objects" href="#project-objects" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.project.managers.html#fairdm.core.project.managers.ProjectManager" title="fairdm.core.project.managers.ProjectManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project.objects</span></code></a><a class="headerlink" aria-label="Link to this heading: Project.objects" href="#project-objects" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>What it does</strong>: Is the default manager, built on <a class="reference internal" href="api/fairdm/fairdm.core.managers.html#fairdm.core.managers.ReleasedRecordsManager" title="fairdm.core.managers.ReleasedRecordsManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReleasedRecordsManager</span></code></a>, which leaves out what <code class="docutils literal notranslate"><span class="pre">released()</span></code> leaves out.</p></li>
 <li><p><strong>Returns</strong>: Every public project.</p></li>
 </ul>
 </section>
 <section id="project-all-objects">
-<h3><a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.ProjectQuerySet" title="fairdm.core.project.models.ProjectQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project.all_objects</span></code></a><a class="headerlink" aria-label="Link to this heading: Project.all_objects" href="#project-all-objects" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.project.managers.html#fairdm.core.project.managers.ProjectQuerySet" title="fairdm.core.project.managers.ProjectQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">Project.all_objects</span></code></a><a class="headerlink" aria-label="Link to this heading: Project.all_objects" href="#project-all-objects" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Returns</strong>: Every project. Call <code class="docutils literal notranslate"><span class="pre">visible_to()</span></code> and the other methods below on it, because no method widens a queryset the default manager has narrowed.</p></li>
 </ul>
 </section>
 <section id="released">
-<h3><a class="reference internal" href="api/fairdm/fairdm.core.project.models.html#fairdm.core.project.models.ProjectQuerySet.released" title="fairdm.core.project.models.ProjectQuerySet.released"><code class="xref py py-meth docutils literal notranslate"><span class="pre">released()</span></code></a><a class="headerlink" aria-label="Link to this heading: released()" href="#released" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.project.managers.html#fairdm.core.project.managers.ProjectQuerySet.released" title="fairdm.core.project.managers.ProjectQuerySet.released"><code class="xref py py-meth docutils literal notranslate"><span class="pre">released()</span></code></a><a class="headerlink" aria-label="Link to this heading: released()" href="#released" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">released()</span></code></p></li>
 <li><p><strong>Returns</strong>: The public projects, which anyone may open.</p></li>
@@ -891,7 +892,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <section id="publisheddatasetprotect">
 <h3><a class="reference internal" href="api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.PublishedDatasetProtect" title="fairdm.core.dataset.models.PublishedDatasetProtect"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublishedDatasetProtect</span></code></a><a class="headerlink" aria-label="Link to this heading: PublishedDatasetProtect" href="#publisheddatasetprotect" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>What it does</strong>: Is raised through the deletion of the project by the dataset’s own rule, <a class="reference internal" href="api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.prevent_published_dataset_deletion" title="fairdm.core.dataset.models.prevent_published_dataset_deletion"><code class="xref py py-func docutils literal notranslate"><span class="pre">prevent_published_dataset_deletion()</span></code></a>, as <a class="reference internal" href="dataset.html#deleting-a-dataset"><span class="std std-ref">Dataset</span></a> describes.</p></li>
+<li><p><strong>What it does</strong>: Is raised through the deletion of the project by the dataset’s own rule, <a class="reference internal" href="api/fairdm/fairdm.core.dataset.receivers.html#fairdm.core.dataset.receivers.prevent_published_dataset_deletion" title="fairdm.core.dataset.receivers.prevent_published_dataset_deletion"><code class="xref py py-func docutils literal notranslate"><span class="pre">prevent_published_dataset_deletion()</span></code></a>, as <a class="reference internal" href="dataset.html#deleting-a-dataset"><span class="std std-ref">Dataset</span></a> describes.</p></li>
 <li><p><strong>Raises</strong>: <a class="reference internal" href="api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.PublishedDatasetProtect" title="fairdm.core.dataset.models.PublishedDatasetProtect"><code class="xref py py-class docutils literal notranslate"><span class="pre">PublishedDatasetProtect</span></code></a>, whose <code class="docutils literal notranslate"><span class="pre">dataset</span></code> is the published dataset.</p></li>
 </ul>
 <div class="literal-block-wrapper docutils container" id="id7">

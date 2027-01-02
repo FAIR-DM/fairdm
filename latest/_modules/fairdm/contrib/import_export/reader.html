@@ -699,8 +699,10 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">            are passed on so a row keeps its line number, up to twice the limit.</span>
 
 <span class="sd">        Raises:</span>
-<span class="sd">            FileProblem: With code ``too_many_rows`` when the file goes on past the</span>
-<span class="sd">                blank rows passed, so rows after them would be left out unseen.</span>
+<span class="sd">            FileProblem: With code ``too_many_rows`` when a row with a value comes</span>
+<span class="sd">                after the blank rows passed, so it would be left out unseen. Empty</span>
+<span class="sd">                rows at the end of the file, which a spreadsheet often carries, are</span>
+<span class="sd">                read past and never counted.</span>
 <span class="sd">        """</span>
         <span class="n">wanted</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">MAX_ROWS</span> <span class="o">+</span> <span class="mi">2</span>
         <span class="n">filled</span> <span class="o">=</span> <span class="mi">0</span>
@@ -711,7 +713,7 @@ window.runMermaid = runMermaid;</script>
             <span class="k">if</span> <span class="n">filled</span> <span class="o">&gt;=</span> <span class="n">wanted</span><span class="p">:</span>
                 <span class="k">return</span>
             <span class="k">if</span> <span class="n">count</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">wanted</span><span class="p">:</span>
-                <span class="k">if</span> <span class="nb">next</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">blank</span><span class="p">(</span><span class="n">cell</span><span class="p">)</span> <span class="k">for</span> <span class="n">cell</span> <span class="ow">in</span> <span class="n">rest</span><span class="p">)</span> <span class="k">for</span> <span class="n">rest</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">):</span>
                     <span class="k">raise</span> <span class="bp">cls</span><span class="o">.</span><span class="n">too_many_rows</span><span class="p">()</span>
                 <span class="k">return</span></div>
 

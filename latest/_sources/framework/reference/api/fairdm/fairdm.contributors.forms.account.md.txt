@@ -89,6 +89,23 @@ Bases: {py:obj}`allauth.account.forms.SignupForm`
 ```{autodoc2-docstring} fairdm.contributors.forms.account.SignupForm.__init__
 ```
 
+````{py:method} refuse_uninvited_address(email)
+:canonical: fairdm.contributors.forms.account.SignupForm.refuse_uninvited_address
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contributors.forms.account.SignupForm.refuse_uninvited_address
+```
+
+````
+
+````{py:method} clean_email()
+:canonical: fairdm.contributors.forms.account.SignupForm.clean_email
+
+```{autodoc2-docstring} fairdm.contributors.forms.account.SignupForm.clean_email
+```
+
+````
+
 ````{py:method} validate_unique_email(value)
 :canonical: fairdm.contributors.forms.account.SignupForm.validate_unique_email
 
@@ -119,6 +136,14 @@ Bases: {py:obj}`allauth.socialaccount.forms.SignupForm`
    'CharField(...)'
 
 ```{autodoc2-docstring} fairdm.contributors.forms.account.SocialSignupForm.name
+```
+
+````
+
+````{py:method} clean_email()
+:canonical: fairdm.contributors.forms.account.SocialSignupForm.clean_email
+
+```{autodoc2-docstring} fairdm.contributors.forms.account.SocialSignupForm.clean_email
 ```
 
 ````

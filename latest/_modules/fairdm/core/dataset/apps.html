@@ -553,7 +553,23 @@ window.runMermaid = runMermaid;</script>
 
     <span class="n">name</span> <span class="o">=</span> <span class="s2">"fairdm.core.dataset"</span>
     <span class="n">label</span> <span class="o">=</span> <span class="s2">"dataset"</span>
-    <span class="n">verbose_name</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Dataset"</span><span class="p">)</span></div>
+    <span class="n">verbose_name</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Dataset"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="FairDMDatasetConfig.ready">
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.core.dataset.apps.html#fairdm.core.dataset.apps.FairDMDatasetConfig.ready">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Connect the guard on deleting a published dataset."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">pre_delete</span>
+
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.receivers</span><span class="w"> </span><span class="kn">import</span> <span class="n">prevent_published_dataset_deletion</span>
+
+        <span class="n">pre_delete</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+            <span class="n">prevent_published_dataset_deletion</span><span class="p">,</span>
+            <span class="n">sender</span><span class="o">=</span><span class="n">Dataset</span><span class="p">,</span>
+            <span class="n">dispatch_uid</span><span class="o">=</span><span class="s2">"fairdm.prevent_published_dataset_deletion"</span><span class="p">,</span>
+        <span class="p">)</span></div>
+</div>
 
 </pre></div>
         </article>

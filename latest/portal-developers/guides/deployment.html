@@ -355,6 +355,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 PORTAL_IMAGE=ghcr.io/&lt;owner&gt;/sediments
 PORTAL_IMAGE_TAG=main
 DJANGO_SITE_DOMAIN=cores.example.org
+DJANGO_SITE_NAME=Sediment Cores
 DJANGO_SECRET_KEY=&lt;at least 50 random characters&gt;
 NUM_PROXIES=1
 POSTGRES_PASSWORD=&lt;a long random password&gt;
@@ -447,17 +448,8 @@ S3_SECRET_ACCESS_KEY=&lt;a long random string&gt;
 </pre></div>
 </div>
 </div>
-<p>The image’s entrypoint takes <code class="docutils literal notranslate"><span class="pre">web</span></code>, the default, <code class="docutils literal notranslate"><span class="pre">worker</span></code> or <code class="docutils literal notranslate"><span class="pre">beat</span></code>, and passes the rest of the command to Celery. Both wait for <code class="docutils literal notranslate"><span class="pre">django</span></code>, which migrates the database before it is healthy. They find the Celery app in the portal’s <code class="docutils literal notranslate"><span class="pre">config</span></code> package, which exposes FairDM’s:</p>
-<div class="literal-block-wrapper docutils container" id="id3">
-<div class="code-block-caption"><span class="caption-text">config/<strong>init</strong>.py</span><a class="headerlink" aria-label="Link to this code: config/init.py" href="#id3" title="Link to this code">¶</a></div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.conf.celery</span><span class="w"> </span><span class="kn">import</span> <span class="n">app</span> <span class="k">as</span> <span class="n">celery_app</span>
-
-<span class="c1"># Imported at start-up, so the worker finds the Celery app in `config`.</span>
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"celery_app"</span><span class="p">,)</span>
-</pre></div>
-</div>
-</div>
-<p>Set <code class="docutils literal notranslate"><span class="pre">CELERY_APP</span></code> if the app is elsewhere, and <code class="docutils literal notranslate"><span class="pre">WSGI_APP</span></code> if the WSGI application isn’t <code class="docutils literal notranslate"><span class="pre">config.wsgi:application</span></code>. A worker builds the archive of uploaded files on its own disk before it sends it to the bucket, so give the server free disk of about twice the size of the files. <a class="reference internal" href="../how-to/run-a-background-worker-in-a-container.html"><span class="std std-doc">Running a background worker</span></a> adds a task of the portal’s own.</p>
+<p>The image’s entrypoint takes <code class="docutils literal notranslate"><span class="pre">web</span></code>, the default, <code class="docutils literal notranslate"><span class="pre">worker</span></code> or <code class="docutils literal notranslate"><span class="pre">beat</span></code>, and passes the rest of the command to Celery. Both wait for <code class="docutils literal notranslate"><span class="pre">django</span></code>, which migrates the database before it is healthy. They run FairDM’s Celery app, <code class="docutils literal notranslate"><span class="pre">fairdm.conf.celery</span></code>, which finds the tasks of every installed app, the portal’s own included.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">CELERY_APP</span></code> to run a Celery app of the portal’s own, and <code class="docutils literal notranslate"><span class="pre">WSGI_APP</span></code> if the WSGI application isn’t <code class="docutils literal notranslate"><span class="pre">config.wsgi:application</span></code>. A worker builds the archive of uploaded files on its own disk before it sends it to the bucket, so give the server free disk of about twice the size of the files. <a class="reference internal" href="../how-to/run-a-background-worker-in-a-container.html"><span class="std std-doc">Running a background worker</span></a> adds a task of the portal’s own.</p>
 <div class="warning admonition">
 <p class="admonition-title"><svg class="size-4.5 shrink-0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>One scheduler for each portal</p>
 <p>Run a single <code class="docutils literal notranslate"><span class="pre">beat</span></code> service. A second one sends every scheduled task twice, so every backup runs twice.</p>
@@ -476,8 +468,8 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 <section id="the-image">
 <h2>The image<a class="headerlink" aria-label="Link to this heading: The image" href="#the-image" title="Link to this heading">¶</a></h2>
 <p>The template’s <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> builds the image on the base images FairDM publishes:</p>
-<div class="literal-block-wrapper docutils container" id="id4">
-<div class="code-block-caption"><span class="caption-text">Dockerfile</span><a class="headerlink" aria-label="Link to this code: Dockerfile" href="#id4" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">Dockerfile</span><a class="headerlink" aria-label="Link to this code: Dockerfile" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-dockerfile notranslate"><div class="highlight"><pre><span></span><span class="k">ARG</span><span class="w"> </span><span class="nv">FAIRDM_IMAGE</span><span class="o">=</span>ghcr.io/fair-dm/fairdm
 <span class="k">ARG</span><span class="w"> </span><span class="nv">FAIRDM_IMAGE_VERSION</span><span class="o">=</span><span class="m">1</span>.1.0
 
@@ -498,8 +490,8 @@ docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> 
 </div>
 <p>It installs the locked dependencies on the development image, which has a compiler and git, then copies them and the portal’s code onto the runtime image, which has neither. It copies <code class="docutils literal notranslate"><span class="pre">README.md</span></code> because the <code class="docutils literal notranslate"><span class="pre">hatchling</span></code> build backend reads it. To build the image on your own machine, run <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">build</span> <span class="pre">-t</span> <span class="pre">sediment-portal</span> <span class="pre">.</span></code>.</p>
 <p>The Dockerfile copies the whole repository, and anyone who can pull the image can read every file in it. The template’s <code class="docutils literal notranslate"><span class="pre">.dockerignore</span></code> keeps environment files, the Git history, local uploads and backups out:</p>
-<div class="literal-block-wrapper docutils container" id="id5">
-<div class="code-block-caption"><span class="caption-text">.dockerignore</span><a class="headerlink" aria-label="Link to this code: .dockerignore" href="#id5" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">.dockerignore</span><a class="headerlink" aria-label="Link to this code: .dockerignore" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>.env
 stack*.env
 .git

@@ -43,6 +43,14 @@
   - ```{autodoc2-docstring} fairdm.core.abstract.GenericModel
     :summary:
     ```
+* - {py:obj}`VocabularyGuardedSave <fairdm.core.abstract.VocabularyGuardedSave>`
+  - ```{autodoc2-docstring} fairdm.core.abstract.VocabularyGuardedSave
+    :summary:
+    ```
+* - {py:obj}`CheckedIdentifierSave <fairdm.core.abstract.CheckedIdentifierSave>`
+  - ```{autodoc2-docstring} fairdm.core.abstract.CheckedIdentifierSave
+    :summary:
+    ```
 * - {py:obj}`AbstractDescription <fairdm.core.abstract.AbstractDescription>`
   - ```{autodoc2-docstring} fairdm.core.abstract.AbstractDescription
     :summary:
@@ -63,6 +71,14 @@
 :class: autosummary longtable
 :align: left
 
+* - {py:obj}`BASE_RECORD_ERROR <fairdm.core.abstract.BASE_RECORD_ERROR>`
+  - ```{autodoc2-docstring} fairdm.core.abstract.BASE_RECORD_ERROR
+    :summary:
+    ```
+* - {py:obj}`TYPED_ROW_ERROR <fairdm.core.abstract.TYPED_ROW_ERROR>`
+  - ```{autodoc2-docstring} fairdm.core.abstract.TYPED_ROW_ERROR
+    :summary:
+    ```
 * - {py:obj}`DESCRIPTION_MAX_LENGTH <fairdm.core.abstract.DESCRIPTION_MAX_LENGTH>`
   - ```{autodoc2-docstring} fairdm.core.abstract.DESCRIPTION_MAX_LENGTH
     :summary:
@@ -448,6 +464,24 @@ Bases: {py:obj}`fairdm.utils.models.PolymorphicMixin`, {py:obj}`fairdm.db.models
 
 ````
 
+````{py:method} base_row_error()
+:canonical: fairdm.core.abstract.BasePolymorphicModel.base_row_error
+:classmethod:
+
+```{autodoc2-docstring} fairdm.core.abstract.BasePolymorphicModel.base_row_error
+```
+
+````
+
+````{py:method} typed_row_error()
+:canonical: fairdm.core.abstract.BasePolymorphicModel.typed_row_error
+:classmethod:
+
+```{autodoc2-docstring} fairdm.core.abstract.BasePolymorphicModel.typed_row_error
+```
+
+````
+
 ````{py:attribute} dataset
 :canonical: fairdm.core.abstract.BasePolymorphicModel.dataset
 :value: >
@@ -512,6 +546,26 @@ Bases: {py:obj}`fairdm.utils.models.PolymorphicMixin`, {py:obj}`fairdm.db.models
 `````
 
 ``````
+
+````{py:data} BASE_RECORD_ERROR
+:canonical: fairdm.core.abstract.BASE_RECORD_ERROR
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.core.abstract.BASE_RECORD_ERROR
+```
+
+````
+
+````{py:data} TYPED_ROW_ERROR
+:canonical: fairdm.core.abstract.TYPED_ROW_ERROR
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.core.abstract.TYPED_ROW_ERROR
+```
+
+````
 
 `````{py:class} GenericModelQuerySet(model=None, query=None, using=None, hints=None)
 :canonical: fairdm.core.abstract.GenericModelQuerySet
@@ -642,6 +696,38 @@ Bases: {py:obj}`django.db.models.Model`
 
 ````
 
+`````{py:class} VocabularyGuardedSave
+:canonical: fairdm.core.abstract.VocabularyGuardedSave
+
+```{autodoc2-docstring} fairdm.core.abstract.VocabularyGuardedSave
+```
+
+````{py:method} save(*args, **kwargs)
+:canonical: fairdm.core.abstract.VocabularyGuardedSave.save
+
+```{autodoc2-docstring} fairdm.core.abstract.VocabularyGuardedSave.save
+```
+
+````
+
+`````
+
+`````{py:class} CheckedIdentifierSave
+:canonical: fairdm.core.abstract.CheckedIdentifierSave
+
+```{autodoc2-docstring} fairdm.core.abstract.CheckedIdentifierSave
+```
+
+````{py:method} save(*args, **kwargs)
+:canonical: fairdm.core.abstract.CheckedIdentifierSave.save
+
+```{autodoc2-docstring} fairdm.core.abstract.CheckedIdentifierSave.save
+```
+
+````
+
+`````
+
 ``````{py:class} AbstractDescription(*args, **kwargs)
 :canonical: fairdm.core.abstract.AbstractDescription
 
@@ -655,6 +741,16 @@ Bases: {py:obj}`fairdm.core.abstract.GenericModel`
 
 ```{autodoc2-docstring} fairdm.core.abstract.AbstractDescription.__init__
 ```
+
+````{py:attribute} VOCABULARY_NOUN
+:canonical: fairdm.core.abstract.AbstractDescription.VOCABULARY_NOUN
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.core.abstract.AbstractDescription.VOCABULARY_NOUN
+```
+
+````
 
 ````{py:attribute} value
 :canonical: fairdm.core.abstract.AbstractDescription.value
@@ -739,6 +835,16 @@ Bases: {py:obj}`fairdm.core.abstract.GenericModel`
 
 ```{autodoc2-docstring} fairdm.core.abstract.AbstractDate.__init__
 ```
+
+````{py:attribute} VOCABULARY_NOUN
+:canonical: fairdm.core.abstract.AbstractDate.VOCABULARY_NOUN
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.core.abstract.AbstractDate.VOCABULARY_NOUN
+```
+
+````
 
 ````{py:attribute} START_TYPE
 :canonical: fairdm.core.abstract.AbstractDate.START_TYPE
@@ -875,6 +981,16 @@ Bases: {py:obj}`fairdm.core.abstract.GenericModel`
 ```{autodoc2-docstring} fairdm.core.abstract.AbstractIdentifier.__init__
 ```
 
+````{py:attribute} VOCABULARY_NOUN
+:canonical: fairdm.core.abstract.AbstractIdentifier.VOCABULARY_NOUN
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.core.abstract.AbstractIdentifier.VOCABULARY_NOUN
+```
+
+````
+
 ````{py:attribute} value
 :canonical: fairdm.core.abstract.AbstractIdentifier.value
 :value: >
@@ -947,6 +1063,14 @@ Bases: {py:obj}`fairdm.core.abstract.GenericModel`
 :canonical: fairdm.core.abstract.AbstractIdentifier.clean
 
 ```{autodoc2-docstring} fairdm.core.abstract.AbstractIdentifier.clean
+```
+
+````
+
+````{py:method} refuse_value_in_use()
+:canonical: fairdm.core.abstract.AbstractIdentifier.refuse_value_in_use
+
+```{autodoc2-docstring} fairdm.core.abstract.AbstractIdentifier.refuse_value_in_use
 ```
 
 ````

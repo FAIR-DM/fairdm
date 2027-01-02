@@ -650,6 +650,8 @@ polymorphic record are handled as they are for a deletion by hand.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.import_export.undo.ImportUndo.restore_updated">
 <span class="sig-name descname"><span class="pre">restore_updated</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: restore_updated" href="#fairdm.contrib.import_export.undo.ImportUndo.restore_updated" title="Link to this definition">¶</a></dt>
 <dd><p>Put back the values each changed record held before the import.</p>
+<p><code class="docutils literal notranslate"><span class="pre">modified</span></code> goes back too, so an earlier import’s record of the values still
+matches and that import can still be undone.</p>
 </dd></dl>
 
 </dd></dl>

@@ -461,25 +461,25 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Leave out of a form’s media the scripts <code class="docutils literal notranslate"><span class="pre">base.html</span></code> loads on every page.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMTemplateView" title="fairdm.views.base.FairDMTemplateView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMTemplateView</span></code></a></p></td>
-<td><p>Template-only page with AdminLTE layout and SEO metadata support.</p></td>
+<td><p>Template-only page in the django-mvp layout, with SEO metadata support.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMListView" title="fairdm.views.base.FairDMListView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMListView</span></code></a></p></td>
 <td><p>Paginated, filterable list page with card layout and SEO metadata support.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMDetailView" title="fairdm.views.base.FairDMDetailView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMDetailView</span></code></a></p></td>
-<td><p>Object detail page with AdminLTE layout and SEO metadata support.</p></td>
+<td><p>Object detail page in the django-mvp layout, with SEO metadata support.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMCreateView" title="fairdm.views.base.FairDMCreateView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMCreateView</span></code></a></p></td>
-<td><p>Object creation form with AdminLTE layout and SEO metadata support.</p></td>
+<td><p>Object creation form in the django-mvp layout, with SEO metadata support.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMUpdateView" title="fairdm.views.base.FairDMUpdateView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMUpdateView</span></code></a></p></td>
-<td><p>Object update form with AdminLTE layout and SEO metadata support.</p></td>
+<td><p>Object update form in the django-mvp layout, with SEO metadata support.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMDeleteView" title="fairdm.views.base.FairDMDeleteView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMDeleteView</span></code></a></p></td>
-<td><p>Object deletion confirmation page with AdminLTE layout and SEO metadata support.</p></td>
+<td><p>Object deletion confirmation page in the django-mvp layout, with SEO metadata.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.views.base.FairDMTableView" title="fairdm.views.base.FairDMTableView"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FairDMTableView</span></code></a></p></td>
-<td><p>Filtered table list page with AdminLTE layout and SEO metadata support.</p></td>
+<td><p>Filtered table list page in the django-mvp layout, with SEO metadata support.</p></td>
 </tr>
 </tbody>
 </table>
@@ -546,7 +546,7 @@ The same filterset, its form’s media less the scripts every page loads.</p>
 <dt class="sig sig-object py" id="fairdm.views.base.FairDMTemplateView">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FairDMTemplateView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: FairDMTemplateView" href="#fairdm.views.base.FairDMTemplateView" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">meta.views.MetadataMixin</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">mvp.views.MVPTemplateView</span></code></p>
-<p>Template-only page with AdminLTE layout and SEO metadata support.</p>
+<p>Template-only page in the django-mvp layout, with SEO metadata support.</p>
 <p>Extends :class:<code class="docutils literal notranslate"><span class="pre">mvp.views.MVPTemplateView</span></code> with
 :class:<code class="docutils literal notranslate"><span class="pre">meta.views.MetadataMixin</span></code> to inject Open Graph / Twitter Card
 metadata into every response. Use this as the base class for any
@@ -558,7 +558,7 @@ meta: Injected by <code class="docutils literal notranslate"><span class="pre">M
 Card, and Schema.org metadata derived from view-level attributes
 such as <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">description</span></code>, <code class="docutils literal notranslate"><span class="pre">image</span></code>, and <code class="docutils literal notranslate"><span class="pre">keywords</span></code>.
 See :class:<code class="docutils literal notranslate"><span class="pre">meta.views.MetadataMixin</span></code> for the full attribute list.
-page (dict): AdminLTE page configuration — <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">subtitle</span></code>,
+page (dict): The page’s configuration — <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">subtitle</span></code>,
 <code class="docutils literal notranslate"><span class="pre">icon</span></code>, <code class="docutils literal notranslate"><span class="pre">class</span></code>, <code class="docutils literal notranslate"><span class="pre">breadcrumbs</span></code>. Injected by <code class="docutils literal notranslate"><span class="pre">PageMixin</span></code>
 via <code class="docutils literal notranslate"><span class="pre">MVPTemplateView</span></code>.</p>
 <p>Example::</p>
@@ -613,7 +613,7 @@ meta: SEO metadata object (see :class:<code class="docutils literal notranslate"
 grid_config (dict): Grid breakpoint configuration from <code class="docutils literal notranslate"><span class="pre">grid</span></code>.
 list_item_template (str): Resolved item partial template path.
 empty_state (dict): <code class="docutils literal notranslate"><span class="pre">{&quot;heading&quot;:</span> <span class="pre">str,</span> <span class="pre">&quot;message&quot;:</span> <span class="pre">str}</span></code>.
-page (dict): AdminLTE page metadata from <code class="docutils literal notranslate"><span class="pre">PageMixin</span></code>.
+page (dict): The page’s title, icon and breadcrumbs, from <code class="docutils literal notranslate"><span class="pre">PageMixin</span></code>.
 filter: Active <code class="docutils literal notranslate"><span class="pre">FilterSet</span></code> instance (when <code class="docutils literal notranslate"><span class="pre">filterset_class</span></code> set).
 object_list: The paginated queryset.</p>
 <p>Example::</p>
@@ -681,7 +681,7 @@ that trail, its first step carrying the listed type’s icon.</p>
 <dt class="sig sig-object py" id="fairdm.views.base.FairDMDetailView">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FairDMDetailView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: FairDMDetailView" href="#fairdm.views.base.FairDMDetailView" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">meta.views.MetadataMixin</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">mvp.views.MVPDetailView</span></code></p>
-<p>Object detail page with AdminLTE layout and SEO metadata support.</p>
+<p>Object detail page in the django-mvp layout, with SEO metadata support.</p>
 <p>Extends :class:<code class="docutils literal notranslate"><span class="pre">mvp.views.detail.MVPDetailView</span></code> with
 :class:<code class="docutils literal notranslate"><span class="pre">meta.views.MetadataMixin</span></code>. Use this as the base class for any
 FairDM page that displays a single model instance — instead of Django’s
@@ -691,8 +691,9 @@ meta: SEO metadata object (see :class:<code class="docutils literal notranslate"
 Set view-level attributes such as <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">description</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">image</span></code> to populate Open Graph and Twitter Card tags.
 object: The model instance being displayed.
-page (dict): AdminLTE page metadata. The default page title is
-derived from <code class="docutils literal notranslate"><span class="pre">str(self.object)</span></code> via <code class="docutils literal notranslate"><span class="pre">MVPDetailView</span></code>.</p>
+page (dict): The page’s title, icon and breadcrumbs, from <code class="docutils literal notranslate"><span class="pre">PageMixin</span></code>.
+The default page title is derived from <code class="docutils literal notranslate"><span class="pre">str(self.object)</span></code> via
+<code class="docutils literal notranslate"><span class="pre">MVPDetailView</span></code>.</p>
 <p>Example::</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from fairdm.views import FairDMDetailView
 from .models import Project
@@ -709,7 +710,7 @@ class ProjectDetailView(FairDMDetailView):
 <dt class="sig sig-object py" id="fairdm.views.base.FairDMCreateView">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FairDMCreateView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: FairDMCreateView" href="#fairdm.views.base.FairDMCreateView" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">meta.views.MetadataMixin</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">mvp.views.MVPCreateView</span></code></p>
-<p>Object creation form with AdminLTE layout and SEO metadata support.</p>
+<p>Object creation form in the django-mvp layout, with SEO metadata support.</p>
 <p>Thin composition of :class:<code class="docutils literal notranslate"><span class="pre">mvp.views.edit.MVPCreateView</span></code> with
 :class:<code class="docutils literal notranslate"><span class="pre">meta.views.MetadataMixin</span></code>. Adds no attributes of its own;
 all configuration is inherited from the parent classes. Use this as
@@ -718,8 +719,8 @@ the base class for any FairDM create view — instead of Django’s
 <p>Context:
 meta: SEO metadata object (see :class:<code class="docutils literal notranslate"><span class="pre">meta.views.MetadataMixin</span></code>).
 form: The model form instance.
-page (dict): AdminLTE page metadata. Default page title is
-<code class="docutils literal notranslate"><span class="pre">&quot;Create</span> <span class="pre">&lt;Verbose</span> <span class="pre">Name&gt;&quot;</span></code> via <code class="docutils literal notranslate"><span class="pre">MVPCreateView</span></code>.</p>
+page (dict): The page’s title, icon and breadcrumbs, from <code class="docutils literal notranslate"><span class="pre">PageMixin</span></code>.
+Default page title is <code class="docutils literal notranslate"><span class="pre">&quot;Create</span> <span class="pre">&lt;Verbose</span> <span class="pre">Name&gt;&quot;</span></code> via <code class="docutils literal notranslate"><span class="pre">MVPCreateView</span></code>.</p>
 <p>Example::</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from fairdm.views import FairDMCreateView
 from .models import Dataset
@@ -727,7 +728,7 @@ from .models import Dataset
 
 class DatasetCreateView(FairDMCreateView):
     model = Dataset
-    fields = ["name", "description", "visibility"]
+    fields = ["name", "project", "visibility"]
     success_url = "list"  # CRUD shorthand resolved by MVPCreateView
 </pre></div>
 </div>
@@ -738,7 +739,7 @@ class DatasetCreateView(FairDMCreateView):
 <dt class="sig sig-object py" id="fairdm.views.base.FairDMUpdateView">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FairDMUpdateView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: FairDMUpdateView" href="#fairdm.views.base.FairDMUpdateView" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">meta.views.MetadataMixin</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">mvp.views.MVPUpdateView</span></code></p>
-<p>Object update form with AdminLTE layout and SEO metadata support.</p>
+<p>Object update form in the django-mvp layout, with SEO metadata support.</p>
 <p>Extends :class:<code class="docutils literal notranslate"><span class="pre">mvp.views.edit.MVPUpdateView</span></code> with
 :class:<code class="docutils literal notranslate"><span class="pre">meta.views.MetadataMixin</span></code>. Use this as the base class for any
 FairDM edit/update view — instead of Django’s <code class="docutils literal notranslate"><span class="pre">UpdateView</span></code> or
@@ -749,8 +750,8 @@ form: The bound model form instance.
 object: The model instance being updated.
 delete_url (str): URL for the delete action, injected when the delete
 view is registered (see <code class="docutils literal notranslate"><span class="pre">MVPUpdateView</span></code>).
-page (dict): AdminLTE page metadata. Default page title is
-<code class="docutils literal notranslate"><span class="pre">&quot;Update</span> <span class="pre">&lt;Verbose</span> <span class="pre">Name&gt;&quot;</span></code> via <code class="docutils literal notranslate"><span class="pre">MVPUpdateView</span></code>.</p>
+page (dict): The page’s title, icon and breadcrumbs, from <code class="docutils literal notranslate"><span class="pre">PageMixin</span></code>.
+Default page title is <code class="docutils literal notranslate"><span class="pre">&quot;Update</span> <span class="pre">&lt;Verbose</span> <span class="pre">Name&gt;&quot;</span></code> via <code class="docutils literal notranslate"><span class="pre">MVPUpdateView</span></code>.</p>
 <p>Example::</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from fairdm.views import FairDMUpdateView
 from .models import Dataset
@@ -758,7 +759,7 @@ from .models import Dataset
 
 class DatasetUpdateView(FairDMUpdateView):
     model = Dataset
-    fields = ["name", "description", "visibility"]
+    fields = ["name", "project", "visibility"]
     success_url = "detail"  # CRUD shorthand resolved by MVPUpdateView
 </pre></div>
 </div>
@@ -769,7 +770,7 @@ class DatasetUpdateView(FairDMUpdateView):
 <dt class="sig sig-object py" id="fairdm.views.base.FairDMDeleteView">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FairDMDeleteView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: FairDMDeleteView" href="#fairdm.views.base.FairDMDeleteView" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">meta.views.MetadataMixin</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">mvp.views.MVPDeleteView</span></code></p>
-<p>Object deletion confirmation page with AdminLTE layout and SEO metadata support.</p>
+<p>Object deletion confirmation page in the django-mvp layout, with SEO metadata.</p>
 <p>Extends :class:<code class="docutils literal notranslate"><span class="pre">mvp.views.edit.MVPDeleteView</span></code> with
 :class:<code class="docutils literal notranslate"><span class="pre">meta.views.MetadataMixin</span></code>. Use this as the base class for any
 FairDM deletion confirmation view — instead of Django’s <code class="docutils literal notranslate"><span class="pre">DeleteView</span></code>
@@ -780,7 +781,7 @@ Accepts literal URL paths or CRUD shorthands (e.g. <code class="docutils literal
 <p>Context:
 meta: SEO metadata object (see :class:<code class="docutils literal notranslate"><span class="pre">meta.views.MetadataMixin</span></code>).
 object: The model instance to be deleted.
-page (dict): AdminLTE page metadata.</p>
+page (dict): The page’s title, icon and breadcrumbs, from <code class="docutils literal notranslate"><span class="pre">PageMixin</span></code>.</p>
 <p>Example::</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from fairdm.views import FairDMDeleteView
 from .models import Dataset
@@ -798,7 +799,7 @@ class DatasetDeleteView(FairDMDeleteView):
 <dt class="sig sig-object py" id="fairdm.views.base.FairDMTableView">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FairDMTableView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: FairDMTableView" href="#fairdm.views.base.FairDMTableView" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">meta.views.MetadataMixin</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">mvp_tables.views.MVPTableView</span></code></p>
-<p>Filtered table list page with AdminLTE layout and SEO metadata support.</p>
+<p>Filtered table list page in the django-mvp layout, with SEO metadata support.</p>
 <p>Extends :class:<code class="docutils literal notranslate"><span class="pre">mvp_tables.views.MVPTableView</span></code> with
 :class:<code class="docutils literal notranslate"><span class="pre">meta.views.MetadataMixin</span></code>. Use this when objects should be
 displayed in a rows-and-columns table (powered by <code class="docutils literal notranslate"><span class="pre">django-tables2</span></code>)
@@ -833,7 +834,7 @@ precedence over <code class="docutils literal notranslate"><span class="pre">Tab
 meta: SEO metadata object (see :class:<code class="docutils literal notranslate"><span class="pre">meta.views.MetadataMixin</span></code>).
 table: The rendered <code class="docutils literal notranslate"><span class="pre">django_tables2.Table</span></code> instance.
 filter: Active <code class="docutils literal notranslate"><span class="pre">FilterSet</span></code> instance (when <code class="docutils literal notranslate"><span class="pre">filterset_class</span></code> set).
-page (dict): AdminLTE page metadata.</p>
+page (dict): The page’s title, icon and breadcrumbs, from <code class="docutils literal notranslate"><span class="pre">PageMixin</span></code>.</p>
 <p>Example::</p>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>import django_tables2 as tables
 from fairdm.views import FairDMTableView

@@ -8,8 +8,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="framework/reference/api/fairdm/fairdm.core.project.models.html" />
 <meta property="og:site_name" content="fairdm" />
-<meta property="og:description" content="Models for projects and their related descriptions, dates and identifiers. Module Contents: Classes:,, ProjectQuerySet, QuerySet for projects, with helpers that load related records in a bounded nu..." />
-<meta name="description" content="Models for projects and their related descriptions, dates and identifiers. Module Contents: Classes:,, ProjectQuerySet, QuerySet for projects, with helpers that load related records in a bounded nu..." />
+<meta property="og:description" content="Models for projects and their related descriptions, dates and identifiers. Module Contents: Classes:,, Project, A collection of datasets and associated metadata.,, ProjectDescription, Typed prose a..." />
+<meta name="description" content="Models for projects and their related descriptions, dates and identifiers. Module Contents: Classes:,, Project, A collection of datasets and associated metadata.,, ProjectDescription, Typed prose a..." />
 
     <title>fairdm.core.project.models &#8212; fairdm 0.12.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../../../../_static/styles/sphinx-daisyui.css?v=2f4ec626" />
@@ -416,15 +416,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectQuerySet"><code class="docutils literal notranslate"><span class="pre">ProjectQuerySet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectQuerySet.every_record_permissions"><code class="docutils literal notranslate"><span class="pre">ProjectQuerySet.every_record_permissions</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectQuerySet.released"><code class="docutils literal notranslate"><span class="pre">ProjectQuerySet.released()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectQuerySet.with_contributors"><code class="docutils literal notranslate"><span class="pre">ProjectQuerySet.with_contributors()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectQuerySet.with_metadata"><code class="docutils literal notranslate"><span class="pre">ProjectQuerySet.with_metadata()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectQuerySet.with_list_data"><code class="docutils literal notranslate"><span class="pre">ProjectQuerySet.with_list_data()</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectManager"><code class="docutils literal notranslate"><span class="pre">ProjectManager</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project"><code class="docutils literal notranslate"><span class="pre">Project</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.CONTRIBUTOR_ROLES"><code class="docutils literal notranslate"><span class="pre">Project.CONTRIBUTOR_ROLES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.DATE_TYPES"><code class="docutils literal notranslate"><span class="pre">Project.DATE_TYPES</span></code></a></li>
@@ -506,12 +497,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h3>Classes<a class="headerlink" aria-label="Link to this heading: Classes" href="#classes" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.project.models.ProjectQuerySet" title="fairdm.core.project.models.ProjectQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProjectQuerySet</span></code></a></p></td>
-<td><p>QuerySet for projects, with helpers that load related records in a bounded number of queries.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.project.models.ProjectManager" title="fairdm.core.project.models.ProjectManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProjectManager</span></code></a></p></td>
-<td><p>The default manager for <code class="docutils literal notranslate"><span class="pre">Project</span></code>, which excludes private projects.</p></td>
-</tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.project.models.Project" title="fairdm.core.project.models.Project"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Project</span></code></a></p></td>
 <td><p>A collection of datasets and associated metadata.</p></td>
 </tr>
@@ -530,63 +515,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.core.project.models.ProjectQuerySet">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProjectQuerySet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">query</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">using</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: ProjectQuerySet" href="#fairdm.core.project.models.ProjectQuerySet" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.core.managers.html#fairdm.core.managers.RecordQuerySet" title="fairdm.core.managers.RecordQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.RecordQuerySet</span></code></a></p>
-<p>QuerySet for projects, with helpers that load related records in a bounded number of queries.</p>
-<p class="rubric">Initialization</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.project.models.ProjectQuerySet.every_record_permissions">
-<span class="sig-name descname"><span class="pre">every_record_permissions</span></span><a class="headerlink" aria-label="Link to this definition: every_record_permissions" href="#fairdm.core.project.models.ProjectQuerySet.every_record_permissions" title="Link to this definition">¶</a></dt>
-<dd><p>(‘project.view_project’,)</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.project.models.ProjectQuerySet.released">
-<span class="sig-name descname"><span class="pre">released</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#fairdm.core.project.models.ProjectQuerySet" title="fairdm.core.project.models.ProjectQuerySet"><span class="pre">fairdm.core.project.models.ProjectQuerySet</span></a></span></span><a class="headerlink" aria-label="Link to this definition: released" href="#fairdm.core.project.models.ProjectQuerySet.released" title="Link to this definition">¶</a></dt>
-<dd><p>Return the public projects, which anyone may open.</p>
-<p>Returns:
-The public projects.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.project.models.ProjectQuerySet.with_contributors">
-<span class="sig-name descname"><span class="pre">with_contributors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#fairdm.core.project.models.ProjectQuerySet" title="fairdm.core.project.models.ProjectQuerySet"><span class="pre">fairdm.core.project.models.ProjectQuerySet</span></a></span></span><a class="headerlink" aria-label="Link to this definition: with_contributors" href="#fairdm.core.project.models.ProjectQuerySet.with_contributors" title="Link to this definition">¶</a></dt>
-<dd><p>Prefetch the contributions and the contributors behind them.</p>
-<p>Callers go on to name the person or organisation behind each credit, and
-<code class="docutils literal notranslate"><span class="pre">Contributor</span></code> is polymorphic, so resolving them lazily costs two queries per credit.</p>
-<p>Returns:
-The queryset with the prefetch applied.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.project.models.ProjectQuerySet.with_metadata">
-<span class="sig-name descname"><span class="pre">with_metadata</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#fairdm.core.project.models.ProjectQuerySet" title="fairdm.core.project.models.ProjectQuerySet"><span class="pre">fairdm.core.project.models.ProjectQuerySet</span></a></span></span><a class="headerlink" aria-label="Link to this definition: with_metadata" href="#fairdm.core.project.models.ProjectQuerySet.with_metadata" title="Link to this definition">¶</a></dt>
-<dd><p>Load the owner, descriptions, dates, identifiers, contributions and keywords.</p>
-<p>Returns:
-The queryset with the related records loaded.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.project.models.ProjectQuerySet.with_list_data">
-<span class="sig-name descname"><span class="pre">with_list_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#fairdm.core.project.models.ProjectQuerySet" title="fairdm.core.project.models.ProjectQuerySet"><span class="pre">fairdm.core.project.models.ProjectQuerySet</span></a></span></span><a class="headerlink" aria-label="Link to this definition: with_list_data" href="#fairdm.core.project.models.ProjectQuerySet.with_list_data" title="Link to this definition">¶</a></dt>
-<dd><p>Load everything a project card draws, and annotate <code class="docutils literal notranslate"><span class="pre">dataset_count</span></code>.</p>
-<p>The count covers public datasets only. An annotation aggregates over a join and never
-consults a manager, so the exclusion of private datasets is written into the aggregate.</p>
-<p>Returns:
-The queryset with the related records and count loaded.</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.core.project.models.ProjectManager">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProjectManager</span></span><a class="headerlink" aria-label="Link to this definition: ProjectManager" href="#fairdm.core.project.models.ProjectManager" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.core.managers.html#fairdm.core.managers.ReleasedRecordsManager" title="fairdm.core.managers.ReleasedRecordsManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.ReleasedRecordsManager</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">models.Manager.from_queryset</span></code>(<a class="reference internal" href="#fairdm.core.project.models.ProjectQuerySet" title="fairdm.core.project.models.ProjectQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ProjectQuerySet</span></code></a>)</p>
-<p>The default manager for <code class="docutils literal notranslate"><span class="pre">Project</span></code>, which excludes private projects.</p>
-</dd></dl>
-
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.project.models.Project">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: Project" href="#fairdm.core.project.models.Project" title="Link to this definition">¶</a></dt>
@@ -752,7 +680,7 @@ the 180th meridian, or <code class="docutils literal notranslate"><span class="p
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.project.models.ProjectDescription">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProjectDescription</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: ProjectDescription" href="#fairdm.core.project.models.ProjectDescription" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.AbstractDescription" title="fairdm.core.abstract.AbstractDescription"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.AbstractDescription</span></code></a></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.VocabularyGuardedSave" title="fairdm.core.abstract.VocabularyGuardedSave"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.VocabularyGuardedSave</span></code></a>, <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.AbstractDescription" title="fairdm.core.abstract.AbstractDescription"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.AbstractDescription</span></code></a></p>
 <p>Typed prose about a project, at most one description per type.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
@@ -796,7 +724,7 @@ the 180th meridian, or <code class="docutils literal notranslate"><span class="p
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.project.models.ProjectDate">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProjectDate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: ProjectDate" href="#fairdm.core.project.models.ProjectDate" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.AbstractDate" title="fairdm.core.abstract.AbstractDate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.AbstractDate</span></code></a></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.VocabularyGuardedSave" title="fairdm.core.abstract.VocabularyGuardedSave"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.VocabularyGuardedSave</span></code></a>, <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.AbstractDate" title="fairdm.core.abstract.AbstractDate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.AbstractDate</span></code></a></p>
 <p>Typed date on a project, at most one per type, with the end no earlier than the start.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
@@ -852,7 +780,7 @@ the 180th meridian, or <code class="docutils literal notranslate"><span class="p
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.project.models.ProjectIdentifier">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProjectIdentifier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: ProjectIdentifier" href="#fairdm.core.project.models.ProjectIdentifier" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.AbstractIdentifier" title="fairdm.core.abstract.AbstractIdentifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.AbstractIdentifier</span></code></a></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.VocabularyGuardedSave" title="fairdm.core.abstract.VocabularyGuardedSave"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.VocabularyGuardedSave</span></code></a>, <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.CheckedIdentifierSave" title="fairdm.core.abstract.CheckedIdentifierSave"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.CheckedIdentifierSave</span></code></a>, <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.AbstractIdentifier" title="fairdm.core.abstract.AbstractIdentifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.AbstractIdentifier</span></code></a></p>
 <p>Typed external identifier naming a project outside the portal.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
@@ -920,15 +848,6 @@ the 180th meridian, or <code class="docutils literal notranslate"><span class="p
 <li><a class="daisy-toc-link reference internal" href="#module-contents">Module Contents</a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#classes">Classes</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectQuerySet"><code class="docutils literal notranslate"><span class="pre">ProjectQuerySet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectQuerySet.every_record_permissions"><code class="docutils literal notranslate"><span class="pre">ProjectQuerySet.every_record_permissions</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectQuerySet.released"><code class="docutils literal notranslate"><span class="pre">ProjectQuerySet.released()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectQuerySet.with_contributors"><code class="docutils literal notranslate"><span class="pre">ProjectQuerySet.with_contributors()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectQuerySet.with_metadata"><code class="docutils literal notranslate"><span class="pre">ProjectQuerySet.with_metadata()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectQuerySet.with_list_data"><code class="docutils literal notranslate"><span class="pre">ProjectQuerySet.with_list_data()</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.ProjectManager"><code class="docutils literal notranslate"><span class="pre">ProjectManager</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project"><code class="docutils literal notranslate"><span class="pre">Project</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.CONTRIBUTOR_ROLES"><code class="docutils literal notranslate"><span class="pre">Project.CONTRIBUTOR_ROLES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.project.models.Project.DATE_TYPES"><code class="docutils literal notranslate"><span class="pre">Project.DATE_TYPES</span></code></a></li>

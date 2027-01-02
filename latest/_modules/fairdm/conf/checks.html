@@ -555,7 +555,7 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ImproperlyConfigured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.db.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">OperationalError</span><span class="p">,</span> <span class="n">ProgrammingError</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.conf.environment</span><span class="w"> </span><span class="kn">import</span> <span class="n">NON_PRODUCTION_ENVIRONMENTS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.conf.environment</span><span class="w"> </span><span class="kn">import</span> <span class="n">NON_PRODUCTION_ENVIRONMENTS</span><span class="p">,</span> <span class="n">PLACEHOLDER_SITE_NAME</span>
 
 <span class="n">logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
@@ -802,6 +802,28 @@ window.runMermaid = runMermaid;</script>
         <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">errors</span></div>
+
+
+
+<div class="viewcode-block" id="check_site_name_set">
+<a class="viewcode-back" href="../../../framework/reference/api/fairdm/fairdm.conf.checks.html#fairdm.conf.checks.check_site_name_set">[docs]</a>
+<span class="nd">@register</span><span class="p">(</span><span class="n">DeployTags</span><span class="o">.</span><span class="n">deploy</span><span class="p">,</span> <span class="n">DeployTags</span><span class="o">.</span><span class="n">production_critical</span><span class="p">,</span> <span class="n">deploy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_site_name_set</span><span class="p">(</span><span class="n">app_configs</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Report fairdm.E007 when SITE_NAME is the placeholder FairDM gives by default.</span>
+
+<span class="sd">    The name is the sender of every email and heads pages wherever no name has been</span>
+<span class="sd">    saved on the portal identity.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="s2">"SITE_NAME"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span> <span class="o">!=</span> <span class="n">PLACEHOLDER_SITE_NAME</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">Error</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"SITE_NAME is </span><span class="si">{</span><span class="n">PLACEHOLDER_SITE_NAME</span><span class="si">!r}</span><span class="s2">, the placeholder FairDM gives an "</span>
+            <span class="s2">"unset DJANGO_SITE_NAME."</span><span class="p">,</span>
+            <span class="n">hint</span><span class="o">=</span><span class="s2">"Set DJANGO_SITE_NAME to the portal's name."</span><span class="p">,</span>
+            <span class="nb">id</span><span class="o">=</span><span class="s2">"fairdm.E007"</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="p">]</span></div>
 
 
 

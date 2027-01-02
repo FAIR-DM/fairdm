@@ -289,6 +289,14 @@ Bases: {py:obj}`django.contrib.auth.mixins.LoginRequiredMixin`, {py:obj}`django.
 
 ````
 
+````{py:property} step
+:canonical: fairdm.contrib.onboarding.views.StepView.step
+
+```{autodoc2-docstring} fairdm.contrib.onboarding.views.StepView.step
+```
+
+````
+
 ````{py:method} back_url()
 :canonical: fairdm.contrib.onboarding.views.StepView.back_url
 

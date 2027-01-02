@@ -438,6 +438,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_allowed_hosts_configured"><code class="docutils literal notranslate"><span class="pre">check_allowed_hosts_configured()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_allowed_hosts_secure"><code class="docutils literal notranslate"><span class="pre">check_allowed_hosts_secure()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_debug_false"><code class="docutils literal notranslate"><span class="pre">check_debug_false()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_site_name_set"><code class="docutils literal notranslate"><span class="pre">check_site_name_set()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_email_verification_mandatory"><code class="docutils literal notranslate"><span class="pre">check_email_verification_mandatory()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.CONTROL_ROOM_SETTINGS"><code class="docutils literal notranslate"><span class="pre">CONTROL_ROOM_SETTINGS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_control_room_access"><code class="docutils literal notranslate"><span class="pre">check_control_room_access()</span></code></a></li>
@@ -518,58 +519,61 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_debug_false" title="fairdm.conf.checks.check_debug_false"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_debug_false</span></code></a></p></td>
 <td><p>Report fairdm.E005 when DEBUG is True.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_email_verification_mandatory" title="fairdm.conf.checks.check_email_verification_mandatory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_email_verification_mandatory</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_site_name_set" title="fairdm.conf.checks.check_site_name_set"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_site_name_set</span></code></a></p></td>
+<td><p>Report fairdm.E007 when SITE_NAME is the placeholder FairDM gives by default.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_email_verification_mandatory" title="fairdm.conf.checks.check_email_verification_mandatory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_email_verification_mandatory</span></code></a></p></td>
 <td><p>Report fairdm.E800 when ACCOUNT_EMAIL_VERIFICATION is not “mandatory”.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_control_room_access" title="fairdm.conf.checks.check_control_room_access"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_control_room_access</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_control_room_access" title="fairdm.conf.checks.check_control_room_access"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_control_room_access</span></code></a></p></td>
 <td><p>Report fairdm.E802 for an installed control-room package open to all staff.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_email_backend_configured" title="fairdm.conf.checks.check_email_backend_configured"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_email_backend_configured</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_email_backend_configured" title="fairdm.conf.checks.check_email_backend_configured"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_email_backend_configured</span></code></a></p></td>
 <td><p>Report fairdm.E801 when the email backend cannot deliver mail.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_backup_key_present" title="fairdm.conf.checks.check_backup_key_present"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_backup_key_present</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_backup_key_present" title="fairdm.conf.checks.check_backup_key_present"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_backup_key_present</span></code></a></p></td>
 <td><p>Report fairdm.E700 when BACKUP_PUBLIC_KEY is not set.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_backup_key_usable" title="fairdm.conf.checks.check_backup_key_usable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_backup_key_usable</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_backup_key_usable" title="fairdm.conf.checks.check_backup_key_usable"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_backup_key_usable</span></code></a></p></td>
 <td><p>Report fairdm.E701 when BACKUP_PUBLIC_KEY cannot be encrypted to, or gpg is missing.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_s3_bucket_named" title="fairdm.conf.checks.check_s3_bucket_named"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_s3_bucket_named</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_s3_bucket_named" title="fairdm.conf.checks.check_s3_bucket_named"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_s3_bucket_named</span></code></a></p></td>
 <td><p>Report fairdm.E702 when a file storage is on S3 and names no bucket.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_backup_storage_is_remote" title="fairdm.conf.checks.check_backup_storage_is_remote"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_backup_storage_is_remote</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_backup_storage_is_remote" title="fairdm.conf.checks.check_backup_storage_is_remote"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_backup_storage_is_remote</span></code></a></p></td>
 <td><p>Report fairdm.W700 when production keeps backups on the local disk.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_secure_cookie_prefixes_match_secure_flag" title="fairdm.conf.checks.check_secure_cookie_prefixes_match_secure_flag"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_secure_cookie_prefixes_match_secure_flag</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_secure_cookie_prefixes_match_secure_flag" title="fairdm.conf.checks.check_secure_cookie_prefixes_match_secure_flag"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_secure_cookie_prefixes_match_secure_flag</span></code></a></p></td>
 <td><p>Report fairdm.E006 when a <code class="docutils literal notranslate"><span class="pre">__Secure-</span></code> or <code class="docutils literal notranslate"><span class="pre">__Host-</span></code> cookie name is paired with an insecure flag.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_api_proxy_count" title="fairdm.conf.checks.check_api_proxy_count"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_api_proxy_count</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_api_proxy_count" title="fairdm.conf.checks.check_api_proxy_count"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_api_proxy_count</span></code></a></p></td>
 <td><p>Report fairdm.E601 when no count of the proxies in front of the portal is set.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_celery_broker" title="fairdm.conf.checks.check_celery_broker"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_celery_broker</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_celery_broker" title="fairdm.conf.checks.check_celery_broker"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_celery_broker</span></code></a></p></td>
 <td><p>Report fairdm.E300 when CELERY_BROKER_URL is not configured.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_celery_async" title="fairdm.conf.checks.check_celery_async"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_celery_async</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_celery_async" title="fairdm.conf.checks.check_celery_async"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_celery_async</span></code></a></p></td>
 <td><p>Report fairdm.E301 when CELERY_TASK_ALWAYS_EAGER is True.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_portal_roles_present" title="fairdm.conf.checks.check_portal_roles_present"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_portal_roles_present</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_portal_roles_present" title="fairdm.conf.checks.check_portal_roles_present"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_portal_roles_present</span></code></a></p></td>
 <td><p>Report fairdm.E500 when a shipped portal role is missing from the database.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_dev_accounts_absent" title="fairdm.conf.checks.check_dev_accounts_absent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_dev_accounts_absent</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_dev_accounts_absent" title="fairdm.conf.checks.check_dev_accounts_absent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_dev_accounts_absent</span></code></a></p></td>
 <td><p>Report fairdm.E501 when development accounts exist outside development.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.parler_languages_errors" title="fairdm.conf.checks.parler_languages_errors"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parler_languages_errors</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.parler_languages_errors" title="fairdm.conf.checks.parler_languages_errors"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parler_languages_errors</span></code></a></p></td>
 <td><p>Return fairdm.E400 for the given setting values.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.raise_on_parler_languages_mismatch" title="fairdm.conf.checks.raise_on_parler_languages_mismatch"><code class="xref py py-obj docutils literal notranslate"><span class="pre">raise_on_parler_languages_mismatch</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.raise_on_parler_languages_mismatch" title="fairdm.conf.checks.raise_on_parler_languages_mismatch"><code class="xref py py-obj docutils literal notranslate"><span class="pre">raise_on_parler_languages_mismatch</span></code></a></p></td>
 <td><p>Refuse to continue when PARLER_LANGUAGES and LANGUAGES disagree, naming both.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_parler_languages_subset_of_languages" title="fairdm.conf.checks.check_parler_languages_subset_of_languages"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_parler_languages_subset_of_languages</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_parler_languages_subset_of_languages" title="fairdm.conf.checks.check_parler_languages_subset_of_languages"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_parler_languages_subset_of_languages</span></code></a></p></td>
 <td><p>Report fairdm.E400 when PARLER_LANGUAGES names a code LANGUAGES lacks.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.validate_addon_module" title="fairdm.conf.checks.validate_addon_module"><code class="xref py py-obj docutils literal notranslate"><span class="pre">validate_addon_module</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.validate_addon_module" title="fairdm.conf.checks.validate_addon_module"><code class="xref py py-obj docutils literal notranslate"><span class="pre">validate_addon_module</span></code></a></p></td>
 <td><p>Validate that an addon’s setup module can be found.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_addons_stay_within_contract" title="fairdm.conf.checks.check_addons_stay_within_contract"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_addons_stay_within_contract</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.conf.checks.check_addons_stay_within_contract" title="fairdm.conf.checks.check_addons_stay_within_contract"><code class="xref py py-obj docutils literal notranslate"><span class="pre">check_addons_stay_within_contract</span></code></a></p></td>
 <td><p>Report fairdm.W900 for each FairDM name an addon imports outside the contract.</p></td>
 </tr>
 </tbody>
@@ -744,6 +748,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <dt class="sig sig-object py" id="fairdm.conf.checks.check_debug_false">
 <span class="sig-name descname"><span class="pre">check_debug_false</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app_configs</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/conf/checks.html#check_debug_false"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: check_debug_false" href="#fairdm.conf.checks.check_debug_false" title="Link to this definition">¶</a></dt>
 <dd><p>Report fairdm.E005 when DEBUG is True.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.conf.checks.check_site_name_set">
+<span class="sig-name descname"><span class="pre">check_site_name_set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">app_configs</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../../_modules/fairdm/conf/checks.html#check_site_name_set"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" aria-label="Link to this definition: check_site_name_set" href="#fairdm.conf.checks.check_site_name_set" title="Link to this definition">¶</a></dt>
+<dd><p>Report fairdm.E007 when SITE_NAME is the placeholder FairDM gives by default.</p>
+<p>The name is the sender of every email and heads pages wherever no name has been
+saved on the portal identity.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -1004,6 +1016,7 @@ found included. The addon’s files are read, never run.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_allowed_hosts_configured"><code class="docutils literal notranslate"><span class="pre">check_allowed_hosts_configured()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_allowed_hosts_secure"><code class="docutils literal notranslate"><span class="pre">check_allowed_hosts_secure()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_debug_false"><code class="docutils literal notranslate"><span class="pre">check_debug_false()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_site_name_set"><code class="docutils literal notranslate"><span class="pre">check_site_name_set()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_email_verification_mandatory"><code class="docutils literal notranslate"><span class="pre">check_email_verification_mandatory()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.CONTROL_ROOM_SETTINGS"><code class="docutils literal notranslate"><span class="pre">CONTROL_ROOM_SETTINGS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.conf.checks.check_control_room_access"><code class="docutils literal notranslate"><span class="pre">check_control_room_access()</span></code></a></li>

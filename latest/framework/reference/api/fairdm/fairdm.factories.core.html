@@ -1309,12 +1309,12 @@ the database’s collation.</p>
 <dd><p>Bases: <a class="reference internal" href="fairdm.factories.utils.html#fairdm.factories.utils.ConceptFieldFactory" title="fairdm.factories.utils.ConceptFieldFactory"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.factories.utils.ConceptFieldFactory</span></code></a></p>
 <p>Abstract factory for creating Sample instances.</p>
 <p><code class="docutils literal notranslate"><span class="pre">Sample</span></code> is a polymorphic base that cannot be created directly (only a registered
-specimen type can be) - see <code class="docutils literal notranslate"><span class="pre">fairdm.core.sample.models.Sample</span></code>’s <code class="docutils literal notranslate"><span class="pre">pre_save</span></code> guard. This
-factory declares the fields every specimen shares and is meant to be subclassed, never
-instantiated on its own. A portal defines its own concrete subclasses in its own
-factories module, alongside its own specimen types. The demo project in the FairDM
-repository, not in the published package, has examples (<code class="docutils literal notranslate"><span class="pre">RockSampleFactory</span></code>,
-<code class="docutils literal notranslate"><span class="pre">WaterSampleFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">SoilSampleFactory</span></code>, …).</p>
+specimen type can be): a <code class="docutils literal notranslate"><span class="pre">pre_save</span></code> guard and <code class="docutils literal notranslate"><span class="pre">bulk_create</span></code> both refuse a bare
+row. This factory declares the fields every specimen shares and is meant to be
+subclassed, never instantiated on its own. A portal defines its own concrete
+subclasses in its own factories module, alongside its own specimen types. The demo
+project in the FairDM repository, not in the published package, has examples
+(<code class="docutils literal notranslate"><span class="pre">RockSampleFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">WaterSampleFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">SoilSampleFactory</span></code>, …).</p>
 <p>To create descriptions/dates on a concrete subclass:
 RockSampleFactory(descriptions=2)
 RockSampleFactory(dates=1)</p>
@@ -1468,13 +1468,13 @@ RockSampleFactory(dates=1)</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MeasurementFactory</span></span><a class="headerlink" aria-label="Link to this definition: MeasurementFactory" href="#fairdm.factories.core.MeasurementFactory" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">factory.django.DjangoModelFactory</span></code></p>
 <p>Abstract factory for creating Measurement instances.</p>
-<p><code class="docutils literal notranslate"><span class="pre">Measurement</span></code> is a polymorphic base that cannot be created directly (only a registered
-measurement type can be) - see <code class="docutils literal notranslate"><span class="pre">fairdm.core.measurement.models.Measurement</span></code>’s <code class="docutils literal notranslate"><span class="pre">clean</span></code>
-guard. This factory declares the fields every measurement shares and is meant to be
-subclassed, never instantiated on its own. A portal defines its own concrete
-subclasses in its own factories module, alongside its own measurement types. The
-demo project in the FairDM repository, not in the published package, has examples
-(<code class="docutils literal notranslate"><span class="pre">ExampleMeasurementFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">XRFMeasurementFactory</span></code>, …).</p>
+<p><code class="docutils literal notranslate"><span class="pre">Measurement</span></code> is a polymorphic base that cannot be created directly (only a
+registered measurement type can be): a <code class="docutils literal notranslate"><span class="pre">pre_save</span></code> guard and <code class="docutils literal notranslate"><span class="pre">bulk_create</span></code> both
+refuse a bare row. This factory declares the fields every measurement shares and is
+meant to be subclassed, never instantiated on its own. A portal defines its own
+concrete subclasses in its own factories module, alongside its own measurement
+types. The demo project in the FairDM repository, not in the published package, has
+examples (<code class="docutils literal notranslate"><span class="pre">ExampleMeasurementFactory</span></code>, <code class="docutils literal notranslate"><span class="pre">XRFMeasurementFactory</span></code>, …).</p>
 <p>By default, creates a minimal Measurement with only required fields. Dataset is
 auto-created if not provided, but <code class="docutils literal notranslate"><span class="pre">sample</span></code> has no default and must always be passed
 explicitly: <code class="docutils literal notranslate"><span class="pre">Sample</span></code> is a polymorphic base that cannot be created directly, and this

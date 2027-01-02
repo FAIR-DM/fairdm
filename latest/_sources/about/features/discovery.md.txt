@@ -41,8 +41,8 @@ qualified references to other data that the FAIR principles ask for {cite:p}`wil
 Every record is also reachable through the portal's [REST API](import-and-export.md), under the
 same access rules as its pages. Dataset search engines find
 datasets through structured metadata published in web pages, most commonly in the schema.org
-vocabulary {cite:p}`brickley2019datasetsearch`. Each record's page will carry that metadata,
-together with listings that crawlers can walk, so that a portal's datasets appear in dataset
-search services *[planned]*. Other portals and services will be able to harvest a portal's records
+vocabulary {cite:p}`brickley2019datasetsearch`. Each record's page carries that metadata, so
+that a portal's datasets can appear in dataset search services. Listings that crawlers can walk
+are *[planned]*. Other portals and services will be able to harvest a portal's records
 through the protocols the research data community already uses, rather than by exporting and
 importing files by hand *[planned]*.

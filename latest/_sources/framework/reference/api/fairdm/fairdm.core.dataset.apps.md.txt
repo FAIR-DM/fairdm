@@ -67,4 +67,12 @@ Bases: {py:obj}`django.apps.AppConfig`
 
 ````
 
+````{py:method} ready()
+:canonical: fairdm.core.dataset.apps.FairDMDatasetConfig.ready
+
+```{autodoc2-docstring} fairdm.core.dataset.apps.FairDMDatasetConfig.ready
+```
+
+````
+
 `````

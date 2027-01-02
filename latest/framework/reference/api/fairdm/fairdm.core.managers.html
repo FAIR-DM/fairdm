@@ -441,7 +441,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.PolymorphicRecordQuerySet.get_type_counts"><code class="docutils literal notranslate"><span class="pre">PolymorphicRecordQuerySet.get_type_counts()</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.DatasetRecordQuerySet"><code class="docutils literal notranslate"><span class="pre">DatasetRecordQuerySet</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.DatasetRecordQuerySet"><code class="docutils literal notranslate"><span class="pre">DatasetRecordQuerySet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.DatasetRecordQuerySet.bulk_create"><code class="docutils literal notranslate"><span class="pre">DatasetRecordQuerySet.bulk_create()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.ReleasedRecordsManager"><code class="docutils literal notranslate"><span class="pre">ReleasedRecordsManager</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.ReleasedRecordsManager.get_queryset"><code class="docutils literal notranslate"><span class="pre">ReleasedRecordsManager.get_queryset()</span></code></a></li>
 </ul>
@@ -683,6 +686,29 @@ type, the most numerous first.</p>
 <dd><p>Bases: <a class="reference internal" href="#fairdm.core.managers.RecordVisibilityMixin" title="fairdm.core.managers.RecordVisibilityMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.RecordVisibilityMixin</span></code></a>, <a class="reference internal" href="#fairdm.core.managers.PolymorphicRecordQuerySet" title="fairdm.core.managers.PolymorphicRecordQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.PolymorphicRecordQuerySet</span></code></a></p>
 <p>The queryset of the records that sit in a dataset: samples and measurements.</p>
 <p class="rubric">Initialization</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.core.managers.DatasetRecordQuerySet.bulk_create">
+<span class="sig-name descname"><span class="pre">bulk_create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objs</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child_rows_follow</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: bulk_create" href="#fairdm.core.managers.DatasetRecordQuerySet.bulk_create" title="Link to this definition">¶</a></dt>
+<dd><p>Insert the rows, refusing any whose child row this call cannot vouch for.</p>
+<p><code class="docutils literal notranslate"><span class="pre">bulk_create</span></code> skips <code class="docutils literal notranslate"><span class="pre">save()</span></code> and its <code class="docutils literal notranslate"><span class="pre">pre_save</span></code> guard, and Django cannot
+bulk-insert a child model’s own fields through the base. A row is bare when its
+type is unset or names the base model, and is always refused. A base row typed
+as a registered type has no child row until the caller inserts one, so it is
+refused unless the caller states that the child rows are inserted straight
+after, as the demo’s large-dataset seed does.</p>
+<p>Args:
+objs: The instances to insert.
+*args: Passed on to <code class="docutils literal notranslate"><span class="pre">QuerySet.bulk_create</span></code>.
+child_rows_follow: Accept rows typed as a registered type; the caller
+inserts their child rows in the same transaction.
+**kwargs: Passed on to <code class="docutils literal notranslate"><span class="pre">QuerySet.bulk_create</span></code>.</p>
+<p>Returns:
+The inserted instances.</p>
+<p>Raises:
+ValidationError: One of the rows is a bare base row, or is typed as a
+registered type and <code class="docutils literal notranslate"><span class="pre">child_rows_follow</span></code> is not set.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -756,7 +782,10 @@ to a private record, or cascading a deletion to one, is unaffected.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.PolymorphicRecordQuerySet.get_type_counts"><code class="docutils literal notranslate"><span class="pre">PolymorphicRecordQuerySet.get_type_counts()</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.DatasetRecordQuerySet"><code class="docutils literal notranslate"><span class="pre">DatasetRecordQuerySet</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.DatasetRecordQuerySet"><code class="docutils literal notranslate"><span class="pre">DatasetRecordQuerySet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.DatasetRecordQuerySet.bulk_create"><code class="docutils literal notranslate"><span class="pre">DatasetRecordQuerySet.bulk_create()</span></code></a></li>
+</ul>
+</li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.ReleasedRecordsManager"><code class="docutils literal notranslate"><span class="pre">ReleasedRecordsManager</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.managers.ReleasedRecordsManager.get_queryset"><code class="docutils literal notranslate"><span class="pre">ReleasedRecordsManager.get_queryset()</span></code></a></li>
 </ul>

@@ -250,8 +250,8 @@ Each of the four kinds has a default manager that leaves out the records `releas
 
 | Kind | `objects` holds | Manager |
 |---|---|---|
-| Project | The public projects | `ProjectManager` in `fairdm.core.project.models` |
-| Dataset | The public datasets, whatever their project | `DatasetManager` in `fairdm.core.dataset.models` |
+| Project | The public projects | `ProjectManager` in `fairdm.core.project.managers` |
+| Dataset | The public datasets, whatever their project | `DatasetManager` in `fairdm.core.dataset.managers` |
 | Sample | The samples whose own dataset is public and published | `SampleManager` in `fairdm.core.sample.managers` |
 | Measurement | The measurements whose own dataset is public and published | `MeasurementManager` in `fairdm.core.measurement.managers` |
 

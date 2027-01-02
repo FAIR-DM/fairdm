@@ -433,17 +433,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet"><code class="docutils literal notranslate"><span class="pre">DatasetQuerySet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet.every_record_permissions"><code class="docutils literal notranslate"><span class="pre">DatasetQuerySet.every_record_permissions</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet.released"><code class="docutils literal notranslate"><span class="pre">DatasetQuerySet.released()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet.published"><code class="docutils literal notranslate"><span class="pre">DatasetQuerySet.published()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet.with_related"><code class="docutils literal notranslate"><span class="pre">DatasetQuerySet.with_related()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet.with_contributors"><code class="docutils literal notranslate"><span class="pre">DatasetQuerySet.with_contributors()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet.with_list_data"><code class="docutils literal notranslate"><span class="pre">DatasetQuerySet.with_list_data()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet.with_metadata"><code class="docutils literal notranslate"><span class="pre">DatasetQuerySet.with_metadata()</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetManager"><code class="docutils literal notranslate"><span class="pre">DatasetManager</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset"><code class="docutils literal notranslate"><span class="pre">Dataset</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.CONTRIBUTOR_ROLES"><code class="docutils literal notranslate"><span class="pre">Dataset.CONTRIBUTOR_ROLES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.DATE_TYPES"><code class="docutils literal notranslate"><span class="pre">Dataset.DATE_TYPES</span></code></a></li>
@@ -480,8 +469,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.PublishedDatasetProtect"><code class="docutils literal notranslate"><span class="pre">PublishedDatasetProtect</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.prevent_published_dataset_deletion"><code class="docutils literal notranslate"><span class="pre">prevent_published_dataset_deletion()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.prevent_published_record_deletion"><code class="docutils literal notranslate"><span class="pre">prevent_published_record_deletion()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetDescription"><code class="docutils literal notranslate"><span class="pre">DatasetDescription</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetDescription.type"><code class="docutils literal notranslate"><span class="pre">DatasetDescription.type</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetDescription.related"><code class="docutils literal notranslate"><span class="pre">DatasetDescription.related</span></code></a></li>
@@ -525,12 +512,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.dataset.models.DatasetLiteratureRelation" title="fairdm.core.dataset.models.DatasetLiteratureRelation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DatasetLiteratureRelation</span></code></a></p></td>
 <td><p>Link between a dataset and a literature item, typed with a DataCite relation type.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet" title="fairdm.core.dataset.models.DatasetQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DatasetQuerySet</span></code></a></p></td>
-<td><p>QuerySet for datasets, with helpers that load related records in a bounded number of queries.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.dataset.models.DatasetManager" title="fairdm.core.dataset.models.DatasetManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DatasetManager</span></code></a></p></td>
-<td><p>The default manager for <code class="docutils literal notranslate"><span class="pre">Dataset</span></code>, which excludes private datasets.</p></td>
-</tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.dataset.models.Dataset" title="fairdm.core.dataset.models.Dataset"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Dataset</span></code></a></p></td>
 <td><p>The unit a portal cites and distributes, optionally within a project.</p></td>
 </tr>
@@ -553,12 +534,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.dataset.models.get_default_license_pk" title="fairdm.core.dataset.models.get_default_license_pk"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_default_license_pk</span></code></a></p></td>
 <td><p>Return the pk of the portal’s configured default licence.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.dataset.models.prevent_published_dataset_deletion" title="fairdm.core.dataset.models.prevent_published_dataset_deletion"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prevent_published_dataset_deletion</span></code></a></p></td>
-<td><p>Block deleting a published dataset, however the deletion is reached.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.dataset.models.prevent_published_record_deletion" title="fairdm.core.dataset.models.prevent_published_record_deletion"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prevent_published_record_deletion</span></code></a></p></td>
-<td><p>Block deleting a sample or measurement of a published dataset, by any route.</p></td>
 </tr>
 </tbody>
 </table>
@@ -647,84 +622,6 @@ The licence pk, or <code class="docutils literal notranslate"><span class="pre">
 
 </dd></dl>
 
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.core.dataset.models.DatasetQuerySet">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatasetQuerySet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">query</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">using</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DatasetQuerySet" href="#fairdm.core.dataset.models.DatasetQuerySet" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.core.managers.html#fairdm.core.managers.RecordQuerySet" title="fairdm.core.managers.RecordQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.RecordQuerySet</span></code></a></p>
-<p>QuerySet for datasets, with helpers that load related records in a bounded number of queries.</p>
-<p>None of the methods widens an already-narrowed query. <code class="docutils literal notranslate"><span class="pre">Dataset.objects</span></code> excludes private
-datasets before a caller holds a queryset, so <code class="docutils literal notranslate"><span class="pre">Dataset.all_objects</span></code> is the route to every
-dataset.</p>
-<p class="rubric">Initialization</p>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.dataset.models.DatasetQuerySet.every_record_permissions">
-<span class="sig-name descname"><span class="pre">every_record_permissions</span></span><a class="headerlink" aria-label="Link to this definition: every_record_permissions" href="#fairdm.core.dataset.models.DatasetQuerySet.every_record_permissions" title="Link to this definition">¶</a></dt>
-<dd><p>(‘dataset.view_dataset’,)</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.dataset.models.DatasetQuerySet.released">
-<span class="sig-name descname"><span class="pre">released</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet" title="fairdm.core.dataset.models.DatasetQuerySet"><span class="pre">fairdm.core.dataset.models.DatasetQuerySet</span></a></span></span><a class="headerlink" aria-label="Link to this definition: released" href="#fairdm.core.dataset.models.DatasetQuerySet.released" title="Link to this definition">¶</a></dt>
-<dd><p>Return the public datasets, which anyone may open.</p>
-<p>A dataset’s own visibility decides; its project’s has no bearing.</p>
-<p>Returns:
-The public datasets.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.dataset.models.DatasetQuerySet.published">
-<span class="sig-name descname"><span class="pre">published</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet" title="fairdm.core.dataset.models.DatasetQuerySet"><span class="pre">fairdm.core.dataset.models.DatasetQuerySet</span></a></span></span><a class="headerlink" aria-label="Link to this definition: published" href="#fairdm.core.dataset.models.DatasetQuerySet.published" title="Link to this definition">¶</a></dt>
-<dd><p>Return the datasets whose <code class="docutils literal notranslate"><span class="pre">published</span></code> flag is set.</p>
-<p>Call it on <code class="docutils literal notranslate"><span class="pre">all_objects</span></code>, not <code class="docutils literal notranslate"><span class="pre">objects</span></code>: the default manager excludes
-private datasets, and a dataset published before publishing made it public may
-still be private.</p>
-<p>Returns:
-The published datasets.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.dataset.models.DatasetQuerySet.with_related">
-<span class="sig-name descname"><span class="pre">with_related</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet" title="fairdm.core.dataset.models.DatasetQuerySet"><span class="pre">fairdm.core.dataset.models.DatasetQuerySet</span></a></span></span><a class="headerlink" aria-label="Link to this definition: with_related" href="#fairdm.core.dataset.models.DatasetQuerySet.with_related" title="Link to this definition">¶</a></dt>
-<dd><p>Prefetch the project and contributors.</p>
-<p>Returns:
-The queryset with the prefetches applied.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.dataset.models.DatasetQuerySet.with_contributors">
-<span class="sig-name descname"><span class="pre">with_contributors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet" title="fairdm.core.dataset.models.DatasetQuerySet"><span class="pre">fairdm.core.dataset.models.DatasetQuerySet</span></a></span></span><a class="headerlink" aria-label="Link to this definition: with_contributors" href="#fairdm.core.dataset.models.DatasetQuerySet.with_contributors" title="Link to this definition">¶</a></dt>
-<dd><p>Prefetch only the contributors, which is lighter than <code class="docutils literal notranslate"><span class="pre">with_related()</span></code>.</p>
-<p>Returns:
-The queryset with the prefetch applied.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.dataset.models.DatasetQuerySet.with_list_data">
-<span class="sig-name descname"><span class="pre">with_list_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet" title="fairdm.core.dataset.models.DatasetQuerySet"><span class="pre">fairdm.core.dataset.models.DatasetQuerySet</span></a></span></span><a class="headerlink" aria-label="Link to this definition: with_list_data" href="#fairdm.core.dataset.models.DatasetQuerySet.with_list_data" title="Link to this definition">¶</a></dt>
-<dd><p>Load everything a dataset card draws, and annotate its sample and measurement counts.</p>
-<p>The counts are not filtered: a sample or measurement is as visible as its dataset, and
-this queryset is already narrowed to the datasets the visitor may see.</p>
-<p>Returns:
-The queryset with the related records and counts loaded.</p>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="fairdm.core.dataset.models.DatasetQuerySet.with_metadata">
-<span class="sig-name descname"><span class="pre">with_metadata</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet" title="fairdm.core.dataset.models.DatasetQuerySet"><span class="pre">fairdm.core.dataset.models.DatasetQuerySet</span></a></span></span><a class="headerlink" aria-label="Link to this definition: with_metadata" href="#fairdm.core.dataset.models.DatasetQuerySet.with_metadata" title="Link to this definition">¶</a></dt>
-<dd><p>Prefetch descriptions, dates, identifiers, contributions and keywords.</p>
-<p>Returns:
-The queryset with the prefetches applied.</p>
-</dd></dl>
-
-</dd></dl>
-
-<dl class="py class">
-<dt class="sig sig-object py" id="fairdm.core.dataset.models.DatasetManager">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatasetManager</span></span><a class="headerlink" aria-label="Link to this definition: DatasetManager" href="#fairdm.core.dataset.models.DatasetManager" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.core.managers.html#fairdm.core.managers.ReleasedRecordsManager" title="fairdm.core.managers.ReleasedRecordsManager"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.managers.ReleasedRecordsManager</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">models.Manager.from_queryset</span></code>(<a class="reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet" title="fairdm.core.dataset.models.DatasetQuerySet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DatasetQuerySet</span></code></a>)</p>
-<p>The default manager for <code class="docutils literal notranslate"><span class="pre">Dataset</span></code>, which excludes private datasets.</p>
 </dd></dl>
 
 <dl class="py class">
@@ -954,38 +851,10 @@ dataset.</p>
 <p>Initialize self.  See help(type(self)) for accurate signature.</p>
 </dd></dl>
 
-<dl class="py function">
-<dt class="sig sig-object py" id="fairdm.core.dataset.models.prevent_published_dataset_deletion">
-<span class="sig-name descname"><span class="pre">prevent_published_dataset_deletion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instance</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: prevent_published_dataset_deletion" href="#fairdm.core.dataset.models.prevent_published_dataset_deletion" title="Link to this definition">¶</a></dt>
-<dd><p>Block deleting a published dataset, however the deletion is reached.</p>
-<p>The signal fires for a single delete, a queryset delete and a cascade from a
-project, so the portal’s pages and the API share this one rule.</p>
-<p>Args:
-sender: The Dataset model class.
-instance: The dataset being deleted.
-**kwargs: Additional signal arguments.</p>
-<p>Raises:
-PublishedDatasetProtect: The dataset is published.</p>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="fairdm.core.dataset.models.prevent_published_record_deletion">
-<span class="sig-name descname"><span class="pre">prevent_published_record_deletion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sender</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instance</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: prevent_published_record_deletion" href="#fairdm.core.dataset.models.prevent_published_record_deletion" title="Link to this definition">¶</a></dt>
-<dd><p>Block deleting a sample or measurement of a published dataset, by any route.</p>
-<p>Connected to <code class="docutils literal notranslate"><span class="pre">pre_delete</span></code> for <code class="docutils literal notranslate"><span class="pre">Sample</span></code> and <code class="docutils literal notranslate"><span class="pre">Measurement</span></code>. Every type a portal
-registers deletes its base row too, so the one connection covers them all.</p>
-<p>Args:
-sender: The Sample or Measurement model class.
-instance: The record being deleted.
-**kwargs: Additional signal arguments.</p>
-<p>Raises:
-PublishedDatasetProtect: The record’s dataset is published.</p>
-</dd></dl>
-
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.dataset.models.DatasetDescription">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatasetDescription</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DatasetDescription" href="#fairdm.core.dataset.models.DatasetDescription" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.AbstractDescription" title="fairdm.core.abstract.AbstractDescription"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.AbstractDescription</span></code></a></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.VocabularyGuardedSave" title="fairdm.core.abstract.VocabularyGuardedSave"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.VocabularyGuardedSave</span></code></a>, <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.AbstractDescription" title="fairdm.core.abstract.AbstractDescription"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.AbstractDescription</span></code></a></p>
 <p>Typed prose about a dataset, at most one description per type.</p>
 <p>A database constraint enforces it, and <code class="docutils literal notranslate"><span class="pre">clean()</span></code> names the type in the error a
 form shows.</p>
@@ -1013,7 +882,7 @@ form shows.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.dataset.models.DatasetDate">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatasetDate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DatasetDate" href="#fairdm.core.dataset.models.DatasetDate" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.AbstractDate" title="fairdm.core.abstract.AbstractDate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.AbstractDate</span></code></a></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.VocabularyGuardedSave" title="fairdm.core.abstract.VocabularyGuardedSave"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.VocabularyGuardedSave</span></code></a>, <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.AbstractDate" title="fairdm.core.abstract.AbstractDate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.AbstractDate</span></code></a></p>
 <p>Typed dates marking points in a dataset’s life, at most one date per type.</p>
 <p>A database constraint enforces it, and a form reports a second one as a
 validation error.
@@ -1054,7 +923,7 @@ The collection end cannot precede the collection start.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.dataset.models.DatasetIdentifier">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DatasetIdentifier</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: DatasetIdentifier" href="#fairdm.core.dataset.models.DatasetIdentifier" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.AbstractIdentifier" title="fairdm.core.abstract.AbstractIdentifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.AbstractIdentifier</span></code></a></p>
+<dd><p>Bases: <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.VocabularyGuardedSave" title="fairdm.core.abstract.VocabularyGuardedSave"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.VocabularyGuardedSave</span></code></a>, <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.CheckedIdentifierSave" title="fairdm.core.abstract.CheckedIdentifierSave"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.CheckedIdentifierSave</span></code></a>, <a class="reference internal" href="fairdm.core.abstract.html#fairdm.core.abstract.AbstractIdentifier" title="fairdm.core.abstract.AbstractIdentifier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.core.abstract.AbstractIdentifier</span></code></a></p>
 <p>Typed external identifier naming a dataset outside the portal, at most one per type.</p>
 <p>Enforced by a database constraint. The same value cannot name two records: the
 cross-record check lives in <code class="docutils literal notranslate"><span class="pre">AbstractIdentifier.clean()</span></code>.</p>
@@ -1129,17 +998,6 @@ cross-record check lives in <code class="docutils literal notranslate"><span cla
 </li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet"><code class="docutils literal notranslate"><span class="pre">DatasetQuerySet</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet.every_record_permissions"><code class="docutils literal notranslate"><span class="pre">DatasetQuerySet.every_record_permissions</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet.released"><code class="docutils literal notranslate"><span class="pre">DatasetQuerySet.released()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet.published"><code class="docutils literal notranslate"><span class="pre">DatasetQuerySet.published()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet.with_related"><code class="docutils literal notranslate"><span class="pre">DatasetQuerySet.with_related()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet.with_contributors"><code class="docutils literal notranslate"><span class="pre">DatasetQuerySet.with_contributors()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet.with_list_data"><code class="docutils literal notranslate"><span class="pre">DatasetQuerySet.with_list_data()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetQuerySet.with_metadata"><code class="docutils literal notranslate"><span class="pre">DatasetQuerySet.with_metadata()</span></code></a></li>
-</ul>
-</li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetManager"><code class="docutils literal notranslate"><span class="pre">DatasetManager</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset"><code class="docutils literal notranslate"><span class="pre">Dataset</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.CONTRIBUTOR_ROLES"><code class="docutils literal notranslate"><span class="pre">Dataset.CONTRIBUTOR_ROLES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.Dataset.DATE_TYPES"><code class="docutils literal notranslate"><span class="pre">Dataset.DATE_TYPES</span></code></a></li>
@@ -1176,8 +1034,6 @@ cross-record check lives in <code class="docutils literal notranslate"><span cla
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.PublishedDatasetProtect"><code class="docutils literal notranslate"><span class="pre">PublishedDatasetProtect</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.prevent_published_dataset_deletion"><code class="docutils literal notranslate"><span class="pre">prevent_published_dataset_deletion()</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.prevent_published_record_deletion"><code class="docutils literal notranslate"><span class="pre">prevent_published_record_deletion()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetDescription"><code class="docutils literal notranslate"><span class="pre">DatasetDescription</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetDescription.type"><code class="docutils literal notranslate"><span class="pre">DatasetDescription.type</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.dataset.models.DatasetDescription.related"><code class="docutils literal notranslate"><span class="pre">DatasetDescription.related</span></code></a></li>

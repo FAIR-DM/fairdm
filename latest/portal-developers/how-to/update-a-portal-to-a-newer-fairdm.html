@@ -251,7 +251,7 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#update-the-repository">Update the repository</a></li>
 <li><a class="daisy-toc-link reference internal" href="#deploy-it">Deploy it</a></li>
-<li><a class="daisy-toc-link reference internal" href="#update-code-that-uses-a-removed-or-moved-name">Update code that uses a removed or moved name</a></li>
+<li><a class="daisy-toc-link reference internal" href="#update-removed-or-moved-names">Update removed or moved names</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 </nav>
@@ -312,8 +312,8 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
 <p>Dependabot opens a pull request when FairDM publishes a release. Run <code class="docutils literal notranslate"><span class="pre">copier</span> <span class="pre">update</span></code> on that branch, as above, rather than merging the bump alone, which would move FairDM without its image and database.</p>
 </div>
 </section>
-<section id="update-code-that-uses-a-removed-or-moved-name">
-<h2>Update code that uses a removed or moved name<a class="headerlink" aria-label="Link to this heading: Update code that uses a removed or moved name" href="#update-code-that-uses-a-removed-or-moved-name" title="Link to this heading">¶</a></h2>
+<section id="update-removed-or-moved-names">
+<h2>Update removed or moved names<a class="headerlink" aria-label="Link to this heading: Update removed or moved names" href="#update-removed-or-moved-names" title="Link to this heading">¶</a></h2>
 <p>A release can remove or move a name that a portal imports. Search the portal’s code for each name below and change it.</p>
 <ol class="arabic">
 <li><p>Find the old import path of the location code, then replace it. The modules <code class="docutils literal notranslate"><span class="pre">coverage</span></code>, <code class="docutils literal notranslate"><span class="pre">db</span></code>, <code class="docutils literal notranslate"><span class="pre">forms</span></code>, <code class="docutils literal notranslate"><span class="pre">managers</span></code> and <code class="docutils literal notranslate"><span class="pre">resources</span></code> moved, and nothing stays at the old path:</p>
@@ -374,7 +374,7 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#update-the-repository">Update the repository</a></li>
 <li><a class="daisy-toc-link reference internal" href="#deploy-it">Deploy it</a></li>
-<li><a class="daisy-toc-link reference internal" href="#update-code-that-uses-a-removed-or-moved-name">Update code that uses a removed or moved name</a></li>
+<li><a class="daisy-toc-link reference internal" href="#update-removed-or-moved-names">Update removed or moved names</a></li>
 <li><a class="daisy-toc-link reference internal" href="#the-result">The result</a></li>
 </ul>
 

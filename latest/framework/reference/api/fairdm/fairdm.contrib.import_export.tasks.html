@@ -459,7 +459,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Undo an import the page has claimed.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.tasks.discard_stale_jobs" title="fairdm.contrib.import_export.tasks.discard_stale_jobs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">discard_stale_jobs</span></code></a></p></td>
-<td><p>Discard the imports left unfinished for 30 days and delete their files.</p></td>
+<td><p>Discard the imports left untouched for 30 days and delete their files.</p></td>
 </tr>
 </tbody>
 </table>
@@ -576,9 +576,10 @@ user_pk: The key of the person who asked for the undo, or None.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="fairdm.contrib.import_export.tasks.discard_stale_jobs">
 <span class="sig-name descname"><span class="pre">discard_stale_jobs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: discard_stale_jobs" href="#fairdm.contrib.import_export.tasks.discard_stale_jobs" title="Link to this definition">¶</a></dt>
-<dd><p>Discard the imports left unfinished for 30 days and delete their files.</p>
-<p>A job being imported is left alone. The rows of a discarded job are kept without
-their changed cells, so the import is still listed with its counts.</p>
+<dd><p>Discard the imports left untouched for 30 days and delete their files.</p>
+<p>The 30 days count from the job’s last activity: its check, or its upload when it has
+not been checked. A job being imported is left alone. The rows of a discarded job
+are kept without their changed cells, so the import is still listed with its counts.</p>
 <p>Returns:
 How many jobs were discarded.</p>
 </dd></dl>

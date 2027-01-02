@@ -553,7 +553,31 @@ window.runMermaid = runMermaid;</script>
 
     <span class="n">name</span> <span class="o">=</span> <span class="s2">"fairdm.core.sample"</span>
     <span class="n">label</span> <span class="o">=</span> <span class="s2">"sample"</span>
-    <span class="n">verbose_name</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Sample"</span><span class="p">)</span></div>
+    <span class="n">verbose_name</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Sample"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="FairDMSampleConfig.ready">
+<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.core.sample.apps.html#fairdm.core.sample.apps.FairDMSampleConfig.ready">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Connect the guards on saving a bare row and deleting a published one."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">pre_delete</span><span class="p">,</span> <span class="n">pre_save</span>
+
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..dataset.receivers</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+            <span class="n">prevent_published_record_deletion</span><span class="p">,</span>
+            <span class="n">refuse_base_record</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sample</span>
+
+        <span class="n">pre_save</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+            <span class="n">refuse_base_record</span><span class="p">,</span>
+            <span class="n">sender</span><span class="o">=</span><span class="n">Sample</span><span class="p">,</span>
+            <span class="n">dispatch_uid</span><span class="o">=</span><span class="s2">"fairdm.refuse_base_sample"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">pre_delete</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+            <span class="n">prevent_published_record_deletion</span><span class="p">,</span>
+            <span class="n">sender</span><span class="o">=</span><span class="n">Sample</span><span class="p">,</span>
+            <span class="n">dispatch_uid</span><span class="o">=</span><span class="s2">"fairdm.prevent_published_sample_deletion"</span><span class="p">,</span>
+        <span class="p">)</span></div>
+</div>
 
 </pre></div>
         </article>

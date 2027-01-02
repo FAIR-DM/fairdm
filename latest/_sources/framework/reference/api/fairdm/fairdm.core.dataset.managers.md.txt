@@ -1,0 +1,112 @@
+# {py:mod}`fairdm.core.dataset.managers`
+
+```{py:module} fairdm.core.dataset.managers
+```
+
+```{autodoc2-docstring} fairdm.core.dataset.managers
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`DatasetQuerySet <fairdm.core.dataset.managers.DatasetQuerySet>`
+  - ```{autodoc2-docstring} fairdm.core.dataset.managers.DatasetQuerySet
+    :summary:
+    ```
+* - {py:obj}`DatasetManager <fairdm.core.dataset.managers.DatasetManager>`
+  - ```{autodoc2-docstring} fairdm.core.dataset.managers.DatasetManager
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} DatasetQuerySet(model=None, query=None, using=None, hints=None)
+:canonical: fairdm.core.dataset.managers.DatasetQuerySet
+
+Bases: {py:obj}`fairdm.core.managers.RecordQuerySet`
+
+```{autodoc2-docstring} fairdm.core.dataset.managers.DatasetQuerySet
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.dataset.managers.DatasetQuerySet.__init__
+```
+
+````{py:attribute} every_record_permissions
+:canonical: fairdm.core.dataset.managers.DatasetQuerySet.every_record_permissions
+:value: >
+   ('dataset.view_dataset',)
+
+```{autodoc2-docstring} fairdm.core.dataset.managers.DatasetQuerySet.every_record_permissions
+```
+
+````
+
+````{py:method} released() -> fairdm.core.dataset.managers.DatasetQuerySet
+:canonical: fairdm.core.dataset.managers.DatasetQuerySet.released
+
+```{autodoc2-docstring} fairdm.core.dataset.managers.DatasetQuerySet.released
+```
+
+````
+
+````{py:method} published() -> fairdm.core.dataset.managers.DatasetQuerySet
+:canonical: fairdm.core.dataset.managers.DatasetQuerySet.published
+
+```{autodoc2-docstring} fairdm.core.dataset.managers.DatasetQuerySet.published
+```
+
+````
+
+````{py:method} with_related() -> fairdm.core.dataset.managers.DatasetQuerySet
+:canonical: fairdm.core.dataset.managers.DatasetQuerySet.with_related
+
+```{autodoc2-docstring} fairdm.core.dataset.managers.DatasetQuerySet.with_related
+```
+
+````
+
+````{py:method} with_contributors() -> fairdm.core.dataset.managers.DatasetQuerySet
+:canonical: fairdm.core.dataset.managers.DatasetQuerySet.with_contributors
+
+```{autodoc2-docstring} fairdm.core.dataset.managers.DatasetQuerySet.with_contributors
+```
+
+````
+
+````{py:method} with_list_data() -> fairdm.core.dataset.managers.DatasetQuerySet
+:canonical: fairdm.core.dataset.managers.DatasetQuerySet.with_list_data
+
+```{autodoc2-docstring} fairdm.core.dataset.managers.DatasetQuerySet.with_list_data
+```
+
+````
+
+````{py:method} with_metadata() -> fairdm.core.dataset.managers.DatasetQuerySet
+:canonical: fairdm.core.dataset.managers.DatasetQuerySet.with_metadata
+
+```{autodoc2-docstring} fairdm.core.dataset.managers.DatasetQuerySet.with_metadata
+```
+
+````
+
+`````
+
+````{py:class} DatasetManager
+:canonical: fairdm.core.dataset.managers.DatasetManager
+
+Bases: {py:obj}`fairdm.core.managers.ReleasedRecordsManager`, {py:obj}`models.Manager.from_queryset`\({py:obj}`DatasetQuerySet`\)
+
+```{autodoc2-docstring} fairdm.core.dataset.managers.DatasetManager
+```
+
+````

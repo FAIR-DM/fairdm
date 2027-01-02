@@ -411,7 +411,7 @@ commentsRunWhenDOMLoaded(addUtterances);
             <nav class="collapse-content text-sm" aria-label="On this page"><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#what-a-package-holds">What a package holds</a></li>
 <li><a class="daisy-toc-link reference internal" href="#how-it-is-found">How it is found</a></li>
-<li><a class="daisy-toc-link reference internal" href="#what-an-addon-may-rely-on">What an addon may rely on</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-an-addon-relies-on">What an addon relies on</a></li>
 <li><a class="daisy-toc-link reference internal" href="#checking-it-yourself">Checking it yourself</a></li>
 <li><a class="daisy-toc-link reference internal" href="#publishing-the-package">Publishing the package</a></li>
 <li><a class="daisy-toc-link reference internal" href="#installing-one">Installing one</a></li>
@@ -516,8 +516,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <p>The reply ends <code class="docutils literal notranslate"><span class="pre">'fairdm_example_schema']</span> <span class="pre">(addons)</span></code> for a portal that installed the snow schema and named no addon at all.</p>
 <p>A discovered package is held to the same rules as a named one. A package that cannot be imported is logged and skipped, and a setup module that cannot be found or raises is skipped in <code class="docutils literal notranslate"><span class="pre">development</span></code> and stops every other environment, as <a class="reference internal" href="addons.html#when-an-addon-fails"><span class="std std-ref">When an addon fails</span></a> sets out.</p>
 </section>
-<section id="what-an-addon-may-rely-on">
-<h2>What an addon may rely on<a class="headerlink" aria-label="Link to this heading: What an addon may rely on" href="#what-an-addon-may-rely-on" title="Link to this heading">¶</a></h2>
+<section id="what-an-addon-relies-on">
+<h2>What an addon relies on<a class="headerlink" aria-label="Link to this heading: What an addon relies on" href="#what-an-addon-relies-on" title="Link to this heading">¶</a></h2>
 <p>An addon can import anything in FairDM, but only a short list of modules and names is promised to keep working between releases. The list is <code class="docutils literal notranslate"><span class="pre">ADDON_CONTRACT</span></code> in <code class="docutils literal notranslate"><span class="pre">fairdm.conf.contract</span></code>, and it is the whole contract. The names are the ones the guides and the loans addon use:</p>
 <div class="literal-block-wrapper docutils container" id="id5">
 <div class="code-block-caption"><span class="caption-text">fairdm/conf/contract.py</span><a class="headerlink" aria-label="Link to this code: fairdm/conf/contract.py" href="#id5" title="Link to this code">¶</a></div>
@@ -676,7 +676,7 @@ docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">ex
   <ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#what-a-package-holds">What a package holds</a></li>
 <li><a class="daisy-toc-link reference internal" href="#how-it-is-found">How it is found</a></li>
-<li><a class="daisy-toc-link reference internal" href="#what-an-addon-may-rely-on">What an addon may rely on</a></li>
+<li><a class="daisy-toc-link reference internal" href="#what-an-addon-relies-on">What an addon relies on</a></li>
 <li><a class="daisy-toc-link reference internal" href="#checking-it-yourself">Checking it yourself</a></li>
 <li><a class="daisy-toc-link reference internal" href="#publishing-the-package">Publishing the package</a></li>
 <li><a class="daisy-toc-link reference internal" href="#installing-one">Installing one</a></li>

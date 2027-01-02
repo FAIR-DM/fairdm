@@ -35,10 +35,6 @@
   - ```{autodoc2-docstring} fairdm.conf.settings.apps.ROOT_URLCONF
     :summary:
     ```
-* - {py:obj}`WSGI_APPLICATION <fairdm.conf.settings.apps.WSGI_APPLICATION>`
-  - ```{autodoc2-docstring} fairdm.conf.settings.apps.WSGI_APPLICATION
-    :summary:
-    ```
 * - {py:obj}`SITE_ID <fairdm.conf.settings.apps.SITE_ID>`
   - ```{autodoc2-docstring} fairdm.conf.settings.apps.SITE_ID
     :summary:
@@ -75,10 +71,6 @@
   - ```{autodoc2-docstring} fairdm.conf.settings.apps.USE_I18N
     :summary:
     ```
-* - {py:obj}`USE_L10N <fairdm.conf.settings.apps.USE_L10N>`
-  - ```{autodoc2-docstring} fairdm.conf.settings.apps.USE_L10N
-    :summary:
-    ```
 * - {py:obj}`PARLER_DEFAULT_LANGUAGE_CODE <fairdm.conf.settings.apps.PARLER_DEFAULT_LANGUAGE_CODE>`
   - ```{autodoc2-docstring} fairdm.conf.settings.apps.PARLER_DEFAULT_LANGUAGE_CODE
     :summary:
@@ -93,10 +85,6 @@
     ```
 * - {py:obj}`LOCALE_PATHS <fairdm.conf.settings.apps.LOCALE_PATHS>`
   - ```{autodoc2-docstring} fairdm.conf.settings.apps.LOCALE_PATHS
-    :summary:
-    ```
-* - {py:obj}`INTERNAL_IPS <fairdm.conf.settings.apps.INTERNAL_IPS>`
-  - ```{autodoc2-docstring} fairdm.conf.settings.apps.INTERNAL_IPS
     :summary:
     ```
 * - {py:obj}`CRISPY_ALLOWED_TEMPLATE_PACKS <fairdm.conf.settings.apps.CRISPY_ALLOWED_TEMPLATE_PACKS>`
@@ -161,16 +149,6 @@
    'env(...)'
 
 ```{autodoc2-docstring} fairdm.conf.settings.apps.ROOT_URLCONF
-```
-
-````
-
-````{py:data} WSGI_APPLICATION
-:canonical: fairdm.conf.settings.apps.WSGI_APPLICATION
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.conf.settings.apps.WSGI_APPLICATION
 ```
 
 ````
@@ -265,16 +243,6 @@
 
 ````
 
-````{py:data} USE_L10N
-:canonical: fairdm.conf.settings.apps.USE_L10N
-:value: >
-   True
-
-```{autodoc2-docstring} fairdm.conf.settings.apps.USE_L10N
-```
-
-````
-
 ````{py:data} PARLER_DEFAULT_LANGUAGE_CODE
 :canonical: fairdm.conf.settings.apps.PARLER_DEFAULT_LANGUAGE_CODE
 :value: >
@@ -311,16 +279,6 @@
    None
 
 ```{autodoc2-docstring} fairdm.conf.settings.apps.LOCALE_PATHS
-```
-
-````
-
-````{py:data} INTERNAL_IPS
-:canonical: fairdm.conf.settings.apps.INTERNAL_IPS
-:value: >
-   None
-
-```{autodoc2-docstring} fairdm.conf.settings.apps.INTERNAL_IPS
 ```
 
 ````

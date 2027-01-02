@@ -2,7 +2,7 @@
 
 A project, dataset, sample or measurement carries identifiers such as a DOI. FairDM checks the form of a DOI and of an IGSN, and asks doi.org whether a well-formed one is known. The checks live in {py:mod}`fairdm.core.identifiers`.
 
-`AbstractIdentifier.clean()` calls `normalise_identifier()` and then `validate_identifier()`, so `full_clean()`, a model form and the record's identifiers page all refuse a value in the wrong form. Code that stores an identifier without `full_clean()` calls them itself.
+`AbstractIdentifier.clean()` calls `normalise_identifier()` and then `validate_identifier()`, so `full_clean()`, a model form and the record's identifiers page all refuse a value in the wrong form. Code that stores an identifier without `full_clean()` calls `validate_identifier()` itself. Every save of a project's, dataset's, sample's or measurement's identifier normalises the value and refuses one that any of them already holds, through `CheckedIdentifierSave` in `fairdm.core.abstract`, so an import, the API and a script are held to the same uniqueness as a form.
 
 ## The forms
 

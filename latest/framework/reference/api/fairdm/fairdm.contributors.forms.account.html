@@ -422,11 +422,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.account.SignupForm"><code class="docutils literal notranslate"><span class="pre">SignupForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.account.SignupForm.refuse_uninvited_address"><code class="docutils literal notranslate"><span class="pre">SignupForm.refuse_uninvited_address()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.account.SignupForm.clean_email"><code class="docutils literal notranslate"><span class="pre">SignupForm.clean_email()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.account.SignupForm.validate_unique_email"><code class="docutils literal notranslate"><span class="pre">SignupForm.validate_unique_email()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.account.SocialSignupForm"><code class="docutils literal notranslate"><span class="pre">SocialSignupForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.account.SocialSignupForm.name"><code class="docutils literal notranslate"><span class="pre">SocialSignupForm.name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.account.SocialSignupForm.clean_email"><code class="docutils literal notranslate"><span class="pre">SocialSignupForm.clean_email()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -501,6 +504,29 @@ stays valid for as long as the person’s password is unchanged.</p>
 **kwargs: Passed to the allauth form.</p>
 <p class="rubric">Initialization</p>
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contributors.forms.account.SignupForm.refuse_uninvited_address">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">refuse_uninvited_address</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">email</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: refuse_uninvited_address" href="#fairdm.contributors.forms.account.SignupForm.refuse_uninvited_address" title="Link to this definition">¶</a></dt>
+<dd><p>Refuse a sign-up address other than the one an invitation went to.</p>
+<p>Accepting an invitation keeps its address in the session, which opens sign-up,
+by password or through ORCID, even where only invited people may sign up.
+Signing up with another address would use that opening for an address nobody
+invited.</p>
+<p>Args:
+email: The address entered, or None.</p>
+<p>Raises:
+ValidationError: The session holds an invitation’s address and <code class="docutils literal notranslate"><span class="pre">email</span></code> is
+another.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contributors.forms.account.SignupForm.clean_email">
+<span class="sig-name descname"><span class="pre">clean_email</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: clean_email" href="#fairdm.contributors.forms.account.SignupForm.clean_email" title="Link to this definition">¶</a></dt>
+<dd><p>Refuse an address other than the one an invitation went to.</p>
+<p>Returns:
+The address.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contributors.forms.account.SignupForm.validate_unique_email">
 <span class="sig-name descname"><span class="pre">validate_unique_email</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: validate_unique_email" href="#fairdm.contributors.forms.account.SignupForm.validate_unique_email" title="Link to this definition">¶</a></dt>
 <dd><p>Accept an email an unclaimed profile was credited under.</p>
@@ -529,6 +555,14 @@ name: The display name.</p>
 <dt class="sig sig-object py" id="fairdm.contributors.forms.account.SocialSignupForm.name">
 <span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" aria-label="Link to this definition: name" href="#fairdm.contributors.forms.account.SocialSignupForm.name" title="Link to this definition">¶</a></dt>
 <dd><p>‘CharField(…)’</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contributors.forms.account.SocialSignupForm.clean_email">
+<span class="sig-name descname"><span class="pre">clean_email</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: clean_email" href="#fairdm.contributors.forms.account.SocialSignupForm.clean_email" title="Link to this definition">¶</a></dt>
+<dd><p>Refuse an address other than the one an invitation went to.</p>
+<p>Returns:
+The address.</p>
 </dd></dl>
 
 </dd></dl>
@@ -566,11 +600,14 @@ name: The display name.</p>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.account.SignupForm"><code class="docutils literal notranslate"><span class="pre">SignupForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.account.SignupForm.refuse_uninvited_address"><code class="docutils literal notranslate"><span class="pre">SignupForm.refuse_uninvited_address()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.account.SignupForm.clean_email"><code class="docutils literal notranslate"><span class="pre">SignupForm.clean_email()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.account.SignupForm.validate_unique_email"><code class="docutils literal notranslate"><span class="pre">SignupForm.validate_unique_email()</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.account.SocialSignupForm"><code class="docutils literal notranslate"><span class="pre">SocialSignupForm</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.account.SocialSignupForm.name"><code class="docutils literal notranslate"><span class="pre">SocialSignupForm.name</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.account.SocialSignupForm.clean_email"><code class="docutils literal notranslate"><span class="pre">SocialSignupForm.clean_email()</span></code></a></li>
 </ul>
 </li>
 </ul>

@@ -261,7 +261,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#site-domain"><code class="docutils literal notranslate"><span class="pre">SITE_DOMAIN</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#site-id"><code class="docutils literal notranslate"><span class="pre">SITE_ID</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#site-name"><code class="docutils literal notranslate"><span class="pre">SITE_NAME</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#wsgi-application"><code class="docutils literal notranslate"><span class="pre">WSGI_APPLICATION</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#apps-middleware-and-templates">Apps, middleware and templates</a><ul class="daisy-toc-list">
@@ -295,7 +294,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#parler-languages"><code class="docutils literal notranslate"><span class="pre">PARLER_LANGUAGES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#time-zone"><code class="docutils literal notranslate"><span class="pre">TIME_ZONE</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#use-i18n"><code class="docutils literal notranslate"><span class="pre">USE_I18N</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#use-l10n"><code class="docutils literal notranslate"><span class="pre">USE_L10N</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#use-tz"><code class="docutils literal notranslate"><span class="pre">USE_TZ</span></code></a></li>
 </ul>
 </li>
@@ -306,7 +304,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#csrf-cookie-secure"><code class="docutils literal notranslate"><span class="pre">CSRF_COOKIE_SECURE</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#csrf-trusted-origins"><code class="docutils literal notranslate"><span class="pre">CSRF_TRUSTED_ORIGINS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#debug"><code class="docutils literal notranslate"><span class="pre">DEBUG</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#internal-ips"><code class="docutils literal notranslate"><span class="pre">INTERNAL_IPS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#secret-key"><code class="docutils literal notranslate"><span class="pre">SECRET_KEY</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#secure-content-type-nosniff"><code class="docutils literal notranslate"><span class="pre">SECURE_CONTENT_TYPE_NOSNIFF</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#secure-hsts-include-subdomains"><code class="docutils literal notranslate"><span class="pre">SECURE_HSTS_INCLUDE_SUBDOMAINS</span></code></a></li>
@@ -683,15 +680,6 @@ DJANGO_ADMIN_URL=staff/
 <li><p><strong>Accepts</strong>: Any string.</p></li>
 </ul>
 </section>
-<section id="wsgi-application">
-<span id="wsgi_application"></span><h3><code class="docutils literal notranslate"><span class="pre">WSGI_APPLICATION</span></code><a class="headerlink" aria-label="Link to this heading: WSGI_APPLICATION" href="#wsgi-application" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code> or <code class="docutils literal notranslate"><span class="pre">None</span></code></p></li>
-<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">None</span></code></p></li>
-<li><p><strong>What it does</strong>: Django’s setting for the WSGI application object. FairDM leaves it for the portal to set. The <a class="reference internal" href="container-images.html"><span class="std std-doc">container images</span></a> start gunicorn with the <code class="docutils literal notranslate"><span class="pre">WSGI_APP</span></code> variable and do not read this setting.</p></li>
-<li><p><strong>Accepts</strong>: The dotted path of a WSGI callable, such as <code class="docutils literal notranslate"><span class="pre">&quot;config.wsgi.application&quot;</span></code>.</p></li>
-</ul>
-</section>
 </section>
 <section id="apps-middleware-and-templates">
 <h2>Apps, middleware and templates<a class="headerlink" aria-label="Link to this heading: Apps, middleware and templates" href="#apps-middleware-and-templates" title="Link to this heading">¶</a></h2>
@@ -1002,15 +990,6 @@ DJANGO_ADMIN_URL=staff/
 <li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
 </ul>
 </section>
-<section id="use-l10n">
-<span id="use_l10n"></span><h3><code class="docutils literal notranslate"><span class="pre">USE_L10N</span></code><a class="headerlink" aria-label="Link to this heading: USE_L10N" href="#use-l10n" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">bool</span></code></p></li>
-<li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
-<li><p><strong>What it does</strong>: FairDM sets it. Django 6 does not read it, because it always localises formats.</p></li>
-<li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>, with no effect.</p></li>
-</ul>
-</section>
 <section id="use-tz">
 <span id="use_tz"></span><h3><code class="docutils literal notranslate"><span class="pre">USE_TZ</span></code><a class="headerlink" aria-label="Link to this heading: USE_TZ" href="#use-tz" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -1080,15 +1059,6 @@ DJANGO_ALLOWED_HOSTS=www.cores.example.org
 <li><p><strong>Default</strong>: Production: <code class="docutils literal notranslate"><span class="pre">False</span></code>, from <code class="docutils literal notranslate"><span class="pre">DJANGO_DEBUG</span></code>. Development: <code class="docutils literal notranslate"><span class="pre">True</span></code>, whatever <code class="docutils literal notranslate"><span class="pre">DJANGO_DEBUG</span></code> says.</p></li>
 <li><p><strong>What it does</strong>: Turns Django’s debug pages on. A production portal with <code class="docutils literal notranslate"><span class="pre">DEBUG</span></code> on stops with <code class="docutils literal notranslate"><span class="pre">fairdm.E005</span></code>.</p></li>
 <li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> or <code class="docutils literal notranslate"><span class="pre">False</span></code>.</p></li>
-</ul>
-</section>
-<section id="internal-ips">
-<span id="internal_ips"></span><h3><code class="docutils literal notranslate"><span class="pre">INTERNAL_IPS</span></code><a class="headerlink" aria-label="Link to this heading: INTERNAL_IPS" href="#internal-ips" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">list[str]</span></code></p></li>
-<li><p><strong>Default</strong>: For each address of the machine, the same address with its last number replaced by <code class="docutils literal notranslate"><span class="pre">1</span></code></p></li>
-<li><p><strong>What it does</strong>: The addresses that see debug-only tools.</p></li>
-<li><p><strong>Accepts</strong>: A list of IP addresses.</p></li>
 </ul>
 </section>
 <section id="secret-key">
@@ -2164,8 +2134,8 @@ DJANGO_DEFAULT_FROM_EMAIL=cores@example.org
 <ul class="simple">
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">list[type]</span></code></p></li>
 <li><p><strong>Default</strong>: Not set by FairDM. Read as the value of <code class="docutils literal notranslate"><span class="pre">IMPORT_EXPORT_FORMATS</span></code> when absent.</p></li>
-<li><p><strong>What it does</strong>: The formats the export pages offer. Only formats that can export are offered.</p></li>
-<li><p><strong>Accepts</strong>: A list of django-import-export format classes. FairDM reads it when <code class="docutils literal notranslate"><span class="pre">fairdm.contrib.import_export.utils</span></code> is first imported.</p></li>
+<li><p><strong>What it does</strong>: django-import-export’s own setting, for the export formats of an administration page built on its mixins. FairDM’s export pages do not read it: they always offer CSV, Excel, OpenDocument, tab-separated text and JSON.</p></li>
+<li><p><strong>Accepts</strong>: A list of django-import-export format classes.</p></li>
 </ul>
 </section>
 <section id="fairdm-allowed-identifiers">
@@ -2244,7 +2214,7 @@ DJANGO_DEFAULT_FROM_EMAIL=cores@example.org
 <span id="import_formats"></span><h3><code class="docutils literal notranslate"><span class="pre">IMPORT_FORMATS</span></code><a class="headerlink" aria-label="Link to this heading: IMPORT_FORMATS" href="#import-formats" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">list[type]</span></code></p></li>
-<li><p><strong>Default</strong>: CSV, TSV, XLS, XLSX and ODS</p></li>
+<li><p><strong>Default</strong>: CSV, TSV, XLSX and ODS</p></li>
 <li><p><strong>What it does</strong>: The formats FairDM accepts for import. Only formats that can import are offered.</p></li>
 <li><p><strong>Accepts</strong>: A list of django-import-export format classes.</p></li>
 </ul>
@@ -2831,7 +2801,7 @@ BACKUP_KEEP=8
 <ul class="simple">
 <li><p><strong>Type</strong>: <code class="docutils literal notranslate"><span class="pre">str</span></code></p></li>
 <li><p><strong>Default</strong>: <code class="docutils literal notranslate"><span class="pre">&quot;FairDM</span> <span class="pre">Demo&quot;</span></code></p></li>
-<li><p><strong>What it does</strong>: Sets <a class="reference internal" href="#site-name"><code class="docutils literal notranslate"><span class="pre">SITE_NAME</span></code></a>.</p></li>
+<li><p><strong>What it does</strong>: Sets <a class="reference internal" href="#site-name"><code class="docutils literal notranslate"><span class="pre">SITE_NAME</span></code></a>. A production portal refuses to start while it is the default (<a class="reference internal" href="../../administrators/reference/configuration-checks.html#fairdm-e007"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">fairdm.E007</span></code></span></a>).</p></li>
 <li><p><strong>Accepts</strong>: Any string.</p></li>
 </ul>
 </section>
@@ -3023,7 +2993,6 @@ BACKUP_KEEP=8
 <li><a class="daisy-toc-link reference internal" href="#site-domain"><code class="docutils literal notranslate"><span class="pre">SITE_DOMAIN</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#site-id"><code class="docutils literal notranslate"><span class="pre">SITE_ID</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#site-name"><code class="docutils literal notranslate"><span class="pre">SITE_NAME</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#wsgi-application"><code class="docutils literal notranslate"><span class="pre">WSGI_APPLICATION</span></code></a></li>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#apps-middleware-and-templates">Apps, middleware and templates</a><ul class="daisy-toc-list">
@@ -3057,7 +3026,6 @@ BACKUP_KEEP=8
 <li><a class="daisy-toc-link reference internal" href="#parler-languages"><code class="docutils literal notranslate"><span class="pre">PARLER_LANGUAGES</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#time-zone"><code class="docutils literal notranslate"><span class="pre">TIME_ZONE</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#use-i18n"><code class="docutils literal notranslate"><span class="pre">USE_I18N</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#use-l10n"><code class="docutils literal notranslate"><span class="pre">USE_L10N</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#use-tz"><code class="docutils literal notranslate"><span class="pre">USE_TZ</span></code></a></li>
 </ul>
 </li>
@@ -3068,7 +3036,6 @@ BACKUP_KEEP=8
 <li><a class="daisy-toc-link reference internal" href="#csrf-cookie-secure"><code class="docutils literal notranslate"><span class="pre">CSRF_COOKIE_SECURE</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#csrf-trusted-origins"><code class="docutils literal notranslate"><span class="pre">CSRF_TRUSTED_ORIGINS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#debug"><code class="docutils literal notranslate"><span class="pre">DEBUG</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#internal-ips"><code class="docutils literal notranslate"><span class="pre">INTERNAL_IPS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#secret-key"><code class="docutils literal notranslate"><span class="pre">SECRET_KEY</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#secure-content-type-nosniff"><code class="docutils literal notranslate"><span class="pre">SECURE_CONTENT_TYPE_NOSNIFF</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#secure-hsts-include-subdomains"><code class="docutils literal notranslate"><span class="pre">SECURE_HSTS_INCLUDE_SUBDOMAINS</span></code></a></li>

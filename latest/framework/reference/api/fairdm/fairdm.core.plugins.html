@@ -418,7 +418,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.OverviewPlugin"><code class="docutils literal notranslate"><span class="pre">OverviewPlugin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.OverviewPlugin.page_lead"><code class="docutils literal notranslate"><span class="pre">OverviewPlugin.page_lead</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.OverviewPlugin.page_icon"><code class="docutils literal notranslate"><span class="pre">OverviewPlugin.page_icon</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.OverviewPlugin.menu"><code class="docutils literal notranslate"><span class="pre">OverviewPlugin.menu</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.OverviewPlugin.get_page_title"><code class="docutils literal notranslate"><span class="pre">OverviewPlugin.get_page_title()</span></code></a></li>
 </ul>
 </li>
@@ -520,32 +519,31 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OverviewPlugin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: OverviewPlugin" href="#fairdm.core.plugins.OverviewPlugin" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.plugins.Plugin</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">fairdm.views.FairDMTemplateView</span></code></p>
 <p>Reusable overview plugin for displaying object details.</p>
-<p>This base class provides a standard overview/detail view for any model.
-Portal developers can inherit from this and customize:</p>
+<p>This base class provides a standard overview/detail view for any model. The tab’s
+label, icon and order are given to <code class="docutils literal notranslate"><span class="pre">plugins.register</span></code>. Portal developers can
+inherit from this and customize:</p>
 <ul class="simple">
-<li><p>menu: Configure tab label, icon, and order</p></li>
 <li><p>template_name: Override the template (or use hierarchical resolution)</p></li>
 <li><p>get_context_data(): Add custom context variables</p></li>
 <li><p>permission: Set required permission for access</p></li>
 </ul>
 <p>Attributes:
 page_lead: The line under the page title.
-page_icon: The icon shown beside the page title.
-menu: The tab label, icon and order.</p>
+page_icon: The icon shown beside the page title.</p>
 <p>Example:
 ```python
-from fairdm import plugins
-from fairdm.core.plugins import OverviewPlugin</p>
-<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>@plugins.register(Sample)
-class SampleOverview(OverviewPlugin):
-    menu = {"label": "Overview", "icon": "eye", "order": 0}
-    template_name = "samples/sample_overview.html"
+from django.utils.translation import gettext_lazy as _</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>from fairdm import plugins
+from fairdm.core.plugins import OverviewPlugin
+
+
+@plugins.register(Station, label=_("Overview"), icon="overview", order=0)
+class StationOverview(OverviewPlugin):
+    template_name = "stations/station_overview.html"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["measurements"] = Measurement.all_objects.visible_to(
-            self.request.user
-        ).filter(sample=self.base_object)
+        context["readings"] = self.base_object.readings.all()
         return context
 ```
 </pre></div>
@@ -563,12 +561,6 @@ keyword arguments, and other things.</p>
 <dt class="sig sig-object py" id="fairdm.core.plugins.OverviewPlugin.page_icon">
 <span class="sig-name descname"><span class="pre">page_icon</span></span><a class="headerlink" aria-label="Link to this definition: page_icon" href="#fairdm.core.plugins.OverviewPlugin.page_icon" title="Link to this definition">¶</a></dt>
 <dd><p>‘overview’</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.core.plugins.OverviewPlugin.menu">
-<span class="sig-name descname"><span class="pre">menu</span></span><a class="headerlink" aria-label="Link to this definition: menu" href="#fairdm.core.plugins.OverviewPlugin.menu" title="Link to this definition">¶</a></dt>
-<dd><p>None</p>
 </dd></dl>
 
 <dl class="py method">
@@ -1082,7 +1074,6 @@ or <code class="docutils literal notranslate"><span class="pre">None</span></cod
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.OverviewPlugin"><code class="docutils literal notranslate"><span class="pre">OverviewPlugin</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.OverviewPlugin.page_lead"><code class="docutils literal notranslate"><span class="pre">OverviewPlugin.page_lead</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.OverviewPlugin.page_icon"><code class="docutils literal notranslate"><span class="pre">OverviewPlugin.page_icon</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.OverviewPlugin.menu"><code class="docutils literal notranslate"><span class="pre">OverviewPlugin.menu</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.plugins.OverviewPlugin.get_page_title"><code class="docutils literal notranslate"><span class="pre">OverviewPlugin.get_page_title()</span></code></a></li>
 </ul>
 </li>

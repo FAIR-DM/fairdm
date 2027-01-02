@@ -434,6 +434,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.EXPORT_FORMATS"><code class="docutils literal notranslate"><span class="pre">EXPORT_FORMATS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.NUMERIC_KINDS"><code class="docutils literal notranslate"><span class="pre">NUMERIC_KINDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.format_for"><code class="docutils literal notranslate"><span class="pre">format_for()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport"><code class="docutils literal notranslate"><span class="pre">TableExport</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport.rows"><code class="docutils literal notranslate"><span class="pre">TableExport.rows()</span></code></a></li>
@@ -441,6 +442,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport.workbook"><code class="docutils literal notranslate"><span class="pre">TableExport.workbook()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport.sheet_title"><code class="docutils literal notranslate"><span class="pre">TableExport.sheet_title()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport.write_text"><code class="docutils literal notranslate"><span class="pre">TableExport.write_text()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport.number_or_text"><code class="docutils literal notranslate"><span class="pre">TableExport.number_or_text()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport.write_data"><code class="docutils literal notranslate"><span class="pre">TableExport.write_data()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport.note_for"><code class="docutils literal notranslate"><span class="pre">TableExport.note_for()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport.write_allowed"><code class="docutils literal notranslate"><span class="pre">TableExport.write_allowed()</span></code></a></li>
@@ -514,6 +516,9 @@ out can come back in.</p>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.exports.EXPORT_FORMATS" title="fairdm.contrib.import_export.exports.EXPORT_FORMATS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">EXPORT_FORMATS</span></code></a></p></td>
 <td><p>Every format, in the order the menu lists them.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.contrib.import_export.exports.NUMERIC_KINDS" title="fairdm.contrib.import_export.exports.NUMERIC_KINDS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NUMERIC_KINDS</span></code></a></p></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -619,6 +624,12 @@ extension: The file name’s extension.</p>
 <p>Every format, in the order the menu lists them.</p>
 </dd></dl>
 
+<dl class="py data">
+<dt class="sig sig-object py" id="fairdm.contrib.import_export.exports.NUMERIC_KINDS">
+<span class="sig-name descname"><span class="pre">NUMERIC_KINDS</span></span><a class="headerlink" aria-label="Link to this definition: NUMERIC_KINDS" href="#fairdm.contrib.import_export.exports.NUMERIC_KINDS" title="Link to this definition">¶</a></dt>
+<dd><p>‘frozenset(…)’</p>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="fairdm.contrib.import_export.exports.format_for">
 <span class="sig-name descname"><span class="pre">format_for</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#fairdm.contrib.import_export.exports.ExportFormat" title="fairdm.contrib.import_export.exports.ExportFormat"><span class="pre">fairdm.contrib.import_export.exports.ExportFormat</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" aria-label="Link to this definition: format_for" href="#fairdm.contrib.import_export.exports.format_for" title="Link to this definition">¶</a></dt>
@@ -702,6 +713,17 @@ column: The cell’s column, from 1.
 value: The value to write.</p>
 <p>Returns:
 The cell.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.import_export.exports.TableExport.number_or_text">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">number_or_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: number_or_text" href="#fairdm.contrib.import_export.exports.TableExport.number_or_text" title="Link to this definition">¶</a></dt>
+<dd><p>Read a cell of a number column as a number, so a workbook stores it as one.</p>
+<p>Args:
+value: The cell as rendered, such as <code class="docutils literal notranslate"><span class="pre">&quot;12.5&quot;</span></code>.</p>
+<p>Returns:
+An <code class="docutils literal notranslate"><span class="pre">int</span></code> or a <code class="docutils literal notranslate"><span class="pre">Decimal</span></code> with the digits written, or the value unchanged
+when it is not a plain number.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -791,6 +813,7 @@ sheet: The guide’s worksheet.</p>
 </ul>
 </li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.EXPORT_FORMATS"><code class="docutils literal notranslate"><span class="pre">EXPORT_FORMATS</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.NUMERIC_KINDS"><code class="docutils literal notranslate"><span class="pre">NUMERIC_KINDS</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.format_for"><code class="docutils literal notranslate"><span class="pre">format_for()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport"><code class="docutils literal notranslate"><span class="pre">TableExport</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport.rows"><code class="docutils literal notranslate"><span class="pre">TableExport.rows()</span></code></a></li>
@@ -798,6 +821,7 @@ sheet: The guide’s worksheet.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport.workbook"><code class="docutils literal notranslate"><span class="pre">TableExport.workbook()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport.sheet_title"><code class="docutils literal notranslate"><span class="pre">TableExport.sheet_title()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport.write_text"><code class="docutils literal notranslate"><span class="pre">TableExport.write_text()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport.number_or_text"><code class="docutils literal notranslate"><span class="pre">TableExport.number_or_text()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport.write_data"><code class="docutils literal notranslate"><span class="pre">TableExport.write_data()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport.note_for"><code class="docutils literal notranslate"><span class="pre">TableExport.note_for()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.exports.TableExport.write_allowed"><code class="docutils literal notranslate"><span class="pre">TableExport.write_allowed()</span></code></a></li>

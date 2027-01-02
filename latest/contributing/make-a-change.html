@@ -442,7 +442,7 @@ git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </sp
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--no-deps<span class="w"> </span>django<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"uv sync --locked &amp;&amp; pre-commit run --all-files &amp;&amp; pytest"</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">pre-commit</span></code> runs the linters and formatters as continuous integration does, and <code class="docutils literal notranslate"><span class="pre">pytest</span></code> runs the suite. Type checking is a separate, manual stage, run the same way with <code class="docutils literal notranslate"><span class="pre">pre-commit</span> <span class="pre">run</span> <span class="pre">--hook-stage</span> <span class="pre">manual</span> <span class="pre">mypy</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pre-commit</span></code> runs the linters, the formatters and the type checker as continuous integration does, and <code class="docutils literal notranslate"><span class="pre">pytest</span></code> runs the suite.</p>
 </li>
 <li><p>Commit with a message that says what changed and why, and push the branch to your fork.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>fix-measurement-filter

@@ -29,7 +29,7 @@ You have a [development checkout](set-up-a-development-checkout.md), and the cha
    docker compose run --rm --no-deps django sh -c "uv sync --locked && pre-commit run --all-files && pytest"
    ```
 
-   `pre-commit` runs the linters and formatters as continuous integration does, and `pytest` runs the suite. Type checking is a separate, manual stage, run the same way with `pre-commit run --hook-stage manual mypy`.
+   `pre-commit` runs the linters, the formatters and the type checker as continuous integration does, and `pytest` runs the suite.
 
 7. Commit with a message that says what changed and why, and push the branch to your fork.
 

@@ -113,16 +113,6 @@ Bases: {py:obj}`Exception`
 
 ````
 
-````{py:attribute} UNTRACKED
-:canonical: fairdm.contrib.import_export.runner.ImportRun.UNTRACKED
-:value: >
-   ('modified',)
-
-```{autodoc2-docstring} fairdm.contrib.import_export.runner.ImportRun.UNTRACKED
-```
-
-````
-
 ````{py:property} progress_key
 :canonical: fairdm.contrib.import_export.runner.ImportRun.progress_key
 

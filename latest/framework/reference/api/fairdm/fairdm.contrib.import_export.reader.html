@@ -601,8 +601,10 @@ rows: An iterable of rows, the first of which holds the headings.</p>
 Rows up to the headings and <code class="docutils literal notranslate"><span class="pre">MAX_ROWS</span> <span class="pre">+</span> <span class="pre">1</span></code> rows with a value. Blank rows
 are passed on so a row keeps its line number, up to twice the limit.</p>
 <p>Raises:
-FileProblem: With code <code class="docutils literal notranslate"><span class="pre">too_many_rows</span></code> when the file goes on past the
-blank rows passed, so rows after them would be left out unseen.</p>
+FileProblem: With code <code class="docutils literal notranslate"><span class="pre">too_many_rows</span></code> when a row with a value comes
+after the blank rows passed, so it would be left out unseen. Empty
+rows at the end of the file, which a spreadsheet often carries, are
+read past and never counted.</p>
 </dd></dl>
 
 <dl class="py method">

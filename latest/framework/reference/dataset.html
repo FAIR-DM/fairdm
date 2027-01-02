@@ -680,14 +680,14 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Managers<a class="headerlink" aria-label="Link to this heading: Managers" href="#managers" title="Link to this heading">¶</a></h2>
 <p>Two managers decide which datasets a query sees. A dataset’s own visibility decides, and its project’s visibility has no bearing. <code class="docutils literal notranslate"><span class="pre">objects</span></code> is declared first, so it is the default manager. Following a relation to a private dataset and cascading a deletion use the unfiltered base manager, and <code class="docutils literal notranslate"><span class="pre">objects</span></code> does not narrow them. The reason publication is its own flag is <a class="reference internal" href="../../adr/0014-publication-is-a-separate-flag-from-visibility.html"><span class="std std-doc">ADR 0014</span></a>, and why it is a queryset method is <a class="reference internal" href="../../adr/0018-publication-is-a-queryset-method-not-a-default-manager.html"><span class="std std-doc">ADR 0018</span></a>.</p>
 <section id="dataset-objects">
-<h3><a class="reference internal" href="api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.DatasetManager" title="fairdm.core.dataset.models.DatasetManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset.objects</span></code></a><a class="headerlink" aria-label="Link to this heading: Dataset.objects" href="#dataset-objects" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.dataset.managers.html#fairdm.core.dataset.managers.DatasetManager" title="fairdm.core.dataset.managers.DatasetManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset.objects</span></code></a><a class="headerlink" aria-label="Link to this heading: Dataset.objects" href="#dataset-objects" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>What it does</strong>: Is the default manager. It is built on <a class="reference internal" href="api/fairdm/fairdm.core.managers.html#fairdm.core.managers.ReleasedRecordsManager" title="fairdm.core.managers.ReleasedRecordsManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">ReleasedRecordsManager</span></code></a>, which leaves out what <code class="docutils literal notranslate"><span class="pre">released()</span></code> leaves out.</p></li>
 <li><p><strong>Returns</strong>: Every public dataset, whatever its project.</p></li>
 </ul>
 </section>
 <section id="dataset-all-objects">
-<h3><a class="reference internal" href="api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.DatasetQuerySet" title="fairdm.core.dataset.models.DatasetQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset.all_objects</span></code></a><a class="headerlink" aria-label="Link to this heading: Dataset.all_objects" href="#dataset-all-objects" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.dataset.managers.html#fairdm.core.dataset.managers.DatasetQuerySet" title="fairdm.core.dataset.managers.DatasetQuerySet"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset.all_objects</span></code></a><a class="headerlink" aria-label="Link to this heading: Dataset.all_objects" href="#dataset-all-objects" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Returns</strong>: Every dataset.</p></li>
 </ul>
@@ -712,7 +712,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Queryset methods<a class="headerlink" aria-label="Link to this heading: Queryset methods" href="#queryset-methods" title="Link to this heading">¶</a></h2>
 <p>None of the methods widens a queryset that is already narrowed, so call the ones that need private datasets on <code class="docutils literal notranslate"><span class="pre">all_objects</span></code>.</p>
 <section id="released">
-<h3><a class="reference internal" href="api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.DatasetQuerySet.released" title="fairdm.core.dataset.models.DatasetQuerySet.released"><code class="xref py py-meth docutils literal notranslate"><span class="pre">released()</span></code></a><a class="headerlink" aria-label="Link to this heading: released()" href="#released" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.dataset.managers.html#fairdm.core.dataset.managers.DatasetQuerySet.released" title="fairdm.core.dataset.managers.DatasetQuerySet.released"><code class="xref py py-meth docutils literal notranslate"><span class="pre">released()</span></code></a><a class="headerlink" aria-label="Link to this heading: released()" href="#released" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">released()</span></code></p></li>
 <li><p><strong>Returns</strong>: The public datasets, which anyone may open.</p></li>
@@ -892,7 +892,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">makes_published_private()</span></code></p></li>
 <li><p><strong>What it does</strong>: Tells whether the unsaved change in hand makes a published dataset private. <a class="reference internal" href="api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.Dataset.clean" title="fairdm.core.dataset.models.Dataset.clean"><code class="xref py py-meth docutils literal notranslate"><span class="pre">clean()</span></code></a> uses it for the details page and the administration interface. The API refuses the same change in <code class="docutils literal notranslate"><span class="pre">DatasetSerializer.validate_visibility</span></code>.</p></li>
-<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> when the dataset is published and its visibility has just been set to anything but public.</p></li>
+<li><p><strong>Returns</strong>: <code class="docutils literal notranslate"><span class="pre">True</span></code> when the dataset is published and the change being saved sets its visibility to anything but public.</p></li>
 </ul>
 </section>
 <section id="published-stays-public-message">
@@ -932,7 +932,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <h2>Deleting a dataset<a class="headerlink" aria-label="Link to this heading: Deleting a dataset" href="#deleting-a-dataset" title="Link to this heading">¶</a></h2>
 <p>A published dataset cannot be deleted. An unpublished dataset is deleted, public or private. The samples and measurements of a published dataset cannot be deleted either.</p>
 <section id="prevent-published-dataset-deletion">
-<h3><a class="reference internal" href="api/fairdm/fairdm.core.dataset.models.html#fairdm.core.dataset.models.prevent_published_dataset_deletion" title="fairdm.core.dataset.models.prevent_published_dataset_deletion"><code class="xref py py-func docutils literal notranslate"><span class="pre">prevent_published_dataset_deletion()</span></code></a><a class="headerlink" aria-label="Link to this heading: prevent_published_dataset_deletion()" href="#prevent-published-dataset-deletion" title="Link to this heading">¶</a></h3>
+<h3><a class="reference internal" href="api/fairdm/fairdm.core.dataset.receivers.html#fairdm.core.dataset.receivers.prevent_published_dataset_deletion" title="fairdm.core.dataset.receivers.prevent_published_dataset_deletion"><code class="xref py py-func docutils literal notranslate"><span class="pre">prevent_published_dataset_deletion()</span></code></a><a class="headerlink" aria-label="Link to this heading: prevent_published_dataset_deletion()" href="#prevent-published-dataset-deletion" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: A <code class="docutils literal notranslate"><span class="pre">pre_delete</span></code> receiver.</p></li>
 <li><p><strong>What it does</strong>: Stops the deletion of a published dataset. It fires for <code class="docutils literal notranslate"><span class="pre">dataset.delete()</span></code>, for a queryset’s <code class="docutils literal notranslate"><span class="pre">delete()</span></code> and for the deletion of the project that holds the dataset, so the delete page, the REST API and the administration interface refuse it alike.</p></li>

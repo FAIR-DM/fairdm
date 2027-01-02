@@ -15,14 +15,6 @@
 :class: autosummary longtable
 :align: left
 
-* - {py:obj}`ProjectQuerySet <fairdm.core.project.models.ProjectQuerySet>`
-  - ```{autodoc2-docstring} fairdm.core.project.models.ProjectQuerySet
-    :summary:
-    ```
-* - {py:obj}`ProjectManager <fairdm.core.project.models.ProjectManager>`
-  - ```{autodoc2-docstring} fairdm.core.project.models.ProjectManager
-    :summary:
-    ```
 * - {py:obj}`Project <fairdm.core.project.models.Project>`
   - ```{autodoc2-docstring} fairdm.core.project.models.Project
     :summary:
@@ -42,74 +34,6 @@
 ````
 
 ### API
-
-`````{py:class} ProjectQuerySet(model=None, query=None, using=None, hints=None)
-:canonical: fairdm.core.project.models.ProjectQuerySet
-
-Bases: {py:obj}`fairdm.core.managers.RecordQuerySet`
-
-```{autodoc2-docstring} fairdm.core.project.models.ProjectQuerySet
-```
-
-```{rubric} Initialization
-```
-
-```{autodoc2-docstring} fairdm.core.project.models.ProjectQuerySet.__init__
-```
-
-````{py:attribute} every_record_permissions
-:canonical: fairdm.core.project.models.ProjectQuerySet.every_record_permissions
-:value: >
-   ('project.view_project',)
-
-```{autodoc2-docstring} fairdm.core.project.models.ProjectQuerySet.every_record_permissions
-```
-
-````
-
-````{py:method} released() -> fairdm.core.project.models.ProjectQuerySet
-:canonical: fairdm.core.project.models.ProjectQuerySet.released
-
-```{autodoc2-docstring} fairdm.core.project.models.ProjectQuerySet.released
-```
-
-````
-
-````{py:method} with_contributors() -> fairdm.core.project.models.ProjectQuerySet
-:canonical: fairdm.core.project.models.ProjectQuerySet.with_contributors
-
-```{autodoc2-docstring} fairdm.core.project.models.ProjectQuerySet.with_contributors
-```
-
-````
-
-````{py:method} with_metadata() -> fairdm.core.project.models.ProjectQuerySet
-:canonical: fairdm.core.project.models.ProjectQuerySet.with_metadata
-
-```{autodoc2-docstring} fairdm.core.project.models.ProjectQuerySet.with_metadata
-```
-
-````
-
-````{py:method} with_list_data() -> fairdm.core.project.models.ProjectQuerySet
-:canonical: fairdm.core.project.models.ProjectQuerySet.with_list_data
-
-```{autodoc2-docstring} fairdm.core.project.models.ProjectQuerySet.with_list_data
-```
-
-````
-
-`````
-
-````{py:class} ProjectManager
-:canonical: fairdm.core.project.models.ProjectManager
-
-Bases: {py:obj}`fairdm.core.managers.ReleasedRecordsManager`, {py:obj}`models.Manager.from_queryset`\({py:obj}`ProjectQuerySet`\)
-
-```{autodoc2-docstring} fairdm.core.project.models.ProjectManager
-```
-
-````
 
 ``````{py:class} Project(*args, **kwargs)
 :canonical: fairdm.core.project.models.Project
@@ -358,7 +282,7 @@ Bases: {py:obj}`fairdm.core.abstract.VisibleModel`
 ``````{py:class} ProjectDescription(*args, **kwargs)
 :canonical: fairdm.core.project.models.ProjectDescription
 
-Bases: {py:obj}`fairdm.core.abstract.AbstractDescription`
+Bases: {py:obj}`fairdm.core.abstract.VocabularyGuardedSave`, {py:obj}`fairdm.core.abstract.AbstractDescription`
 
 ```{autodoc2-docstring} fairdm.core.project.models.ProjectDescription
 ```
@@ -432,7 +356,7 @@ Bases: {py:obj}`fairdm.core.abstract.AbstractDescription.Meta`
 ``````{py:class} ProjectDate(*args, **kwargs)
 :canonical: fairdm.core.project.models.ProjectDate
 
-Bases: {py:obj}`fairdm.core.abstract.AbstractDate`
+Bases: {py:obj}`fairdm.core.abstract.VocabularyGuardedSave`, {py:obj}`fairdm.core.abstract.AbstractDate`
 
 ```{autodoc2-docstring} fairdm.core.project.models.ProjectDate
 ```
@@ -528,7 +452,7 @@ Bases: {py:obj}`fairdm.core.abstract.AbstractDate.Meta`
 ``````{py:class} ProjectIdentifier(*args, **kwargs)
 :canonical: fairdm.core.project.models.ProjectIdentifier
 
-Bases: {py:obj}`fairdm.core.abstract.AbstractIdentifier`
+Bases: {py:obj}`fairdm.core.abstract.VocabularyGuardedSave`, {py:obj}`fairdm.core.abstract.CheckedIdentifierSave`, {py:obj}`fairdm.core.abstract.AbstractIdentifier`
 
 ```{autodoc2-docstring} fairdm.core.project.models.ProjectIdentifier
 ```

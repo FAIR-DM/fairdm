@@ -367,7 +367,7 @@ A generated form, table and filter set carry the fields every measurement has, t
 | Table | `name`, `sample`, `dataset`, `added`, `modified` |
 | Filter set | `sample`, `dataset`, `added` |
 
-A type that declares `form_fields`, `table_fields` or `filterset_fields` replaces that component's list, and the type's own `fields` still follow it. A type that supplies `form_class`, `table_class` or `filterset_class` replaces only that component; the others are generated as before. The serializer, resource and admin read only the type's `fields`, so a type lists `name`, `sample` and `dataset` there too. The base declares no display name or description, so a type is named and described by its model's `verbose_name` unless it sets them.
+A type that declares `form_fields`, `table_fields` or `filterset_fields` replaces that component's list, and the type's own `fields` still follow it. A type that supplies `form_class`, `table_class` or `filterset_class` replaces only that component, and the others are generated as before. The serializer, resource and admin read only the type's `fields`, so a type lists `name`, `sample` and `dataset` there too. The base declares no display name or description, so a type is named and described by its model's `verbose_name` unless it sets them.
 
 ```{literalinclude} ../example/sediments/config.py
 :language: python

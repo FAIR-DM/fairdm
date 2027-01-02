@@ -1,0 +1,96 @@
+# {py:mod}`fairdm.core.project.managers`
+
+```{py:module} fairdm.core.project.managers
+```
+
+```{autodoc2-docstring} fairdm.core.project.managers
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`ProjectQuerySet <fairdm.core.project.managers.ProjectQuerySet>`
+  - ```{autodoc2-docstring} fairdm.core.project.managers.ProjectQuerySet
+    :summary:
+    ```
+* - {py:obj}`ProjectManager <fairdm.core.project.managers.ProjectManager>`
+  - ```{autodoc2-docstring} fairdm.core.project.managers.ProjectManager
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} ProjectQuerySet(model=None, query=None, using=None, hints=None)
+:canonical: fairdm.core.project.managers.ProjectQuerySet
+
+Bases: {py:obj}`fairdm.core.managers.RecordQuerySet`
+
+```{autodoc2-docstring} fairdm.core.project.managers.ProjectQuerySet
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.project.managers.ProjectQuerySet.__init__
+```
+
+````{py:attribute} every_record_permissions
+:canonical: fairdm.core.project.managers.ProjectQuerySet.every_record_permissions
+:value: >
+   ('project.view_project',)
+
+```{autodoc2-docstring} fairdm.core.project.managers.ProjectQuerySet.every_record_permissions
+```
+
+````
+
+````{py:method} released() -> fairdm.core.project.managers.ProjectQuerySet
+:canonical: fairdm.core.project.managers.ProjectQuerySet.released
+
+```{autodoc2-docstring} fairdm.core.project.managers.ProjectQuerySet.released
+```
+
+````
+
+````{py:method} with_contributors() -> fairdm.core.project.managers.ProjectQuerySet
+:canonical: fairdm.core.project.managers.ProjectQuerySet.with_contributors
+
+```{autodoc2-docstring} fairdm.core.project.managers.ProjectQuerySet.with_contributors
+```
+
+````
+
+````{py:method} with_metadata() -> fairdm.core.project.managers.ProjectQuerySet
+:canonical: fairdm.core.project.managers.ProjectQuerySet.with_metadata
+
+```{autodoc2-docstring} fairdm.core.project.managers.ProjectQuerySet.with_metadata
+```
+
+````
+
+````{py:method} with_list_data() -> fairdm.core.project.managers.ProjectQuerySet
+:canonical: fairdm.core.project.managers.ProjectQuerySet.with_list_data
+
+```{autodoc2-docstring} fairdm.core.project.managers.ProjectQuerySet.with_list_data
+```
+
+````
+
+`````
+
+````{py:class} ProjectManager
+:canonical: fairdm.core.project.managers.ProjectManager
+
+Bases: {py:obj}`fairdm.core.managers.ReleasedRecordsManager`, {py:obj}`models.Manager.from_queryset`\({py:obj}`ProjectQuerySet`\)
+
+```{autodoc2-docstring} fairdm.core.project.managers.ProjectManager
+```
+
+````

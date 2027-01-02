@@ -468,10 +468,17 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Raises</strong>: <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> when the model is not one of the five that have a portal ID.</p></li>
 <li><p><strong>What it does</strong>: Reads the letter from <code class="docutils literal notranslate"><span class="pre">fairdm.core.portal_ids.CORE_MAPPING</span></code>, the one place the letters are declared. The <code class="docutils literal notranslate"><span class="pre">uuid</span></code> fields of the core models call it for their <code class="docutils literal notranslate"><span class="pre">prefix</span></code>.</p></li>
 </ul>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.portal_ids</span><span class="w"> </span><span class="kn">import</span> <span class="n">portal_id_prefix</span>
+<div class="literal-block-wrapper docutils container" id="id2">
+<div class="code-block-caption"><span class="caption-text">reference/permalinks.py</span><a class="headerlink" aria-label="Link to this code: reference/permalinks.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">prefix_of_a_dataset</span><span class="p">():</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.core.portal_ids</span><span class="w"> </span><span class="kn">import</span> <span class="n">portal_id_prefix</span>
 
-<span class="n">portal_id_prefix</span><span class="p">(</span><span class="s2">"dataset.Dataset"</span><span class="p">)</span>  <span class="c1"># "d"</span>
+    <span class="k">return</span> <span class="n">portal_id_prefix</span><span class="p">(</span><span class="s2">"dataset.Dataset"</span><span class="p">)</span>
+    <span class="c1"># "d"</span>
+
+
 </pre></div>
+</div>
 </div>
 </section>
 <section id="overview-url-names">
@@ -512,8 +519,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>What it does</strong>: Is a <code class="docutils literal notranslate"><span class="pre">RedirectView</span></code> with <code class="docutils literal notranslate"><span class="pre">permanent</span> <span class="pre">=</span> <span class="pre">False</span></code> and <code class="docutils literal notranslate"><span class="pre">query_string</span> <span class="pre">=</span> <span class="pre">True</span></code>, so it answers 302 to the record’s overview and carries the query string. It looks nothing up. The overview answers a record the visitor may not open and one that does not exist alike, so the link reveals nothing a page does not.</p></li>
 <li><p><strong>Returns</strong>: A 302 redirect to the overview.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id2">
-<div class="code-block-caption"><span class="caption-text">reference/permalinks.py</span><a class="headerlink" aria-label="Link to this code: reference/permalinks.py" href="#id2" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id3">
+<div class="code-block-caption"><span class="caption-text">reference/permalinks.py</span><a class="headerlink" aria-label="Link to this code: reference/permalinks.py" href="#id3" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">follow_permalink</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">sample</span><span class="p">):</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views.permalink</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_permalink</span>
 
@@ -535,8 +542,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Accepts</strong>: A record, and optionally a request.</p></li>
 <li><p><strong>Returns</strong>: The permalink as a path, or as an absolute link for the request’s host when a request is given.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id3">
-<div class="code-block-caption"><span class="caption-text">reference/permalinks.py</span><a class="headerlink" aria-label="Link to this code: reference/permalinks.py" href="#id3" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id4">
+<div class="code-block-caption"><span class="caption-text">reference/permalinks.py</span><a class="headerlink" aria-label="Link to this code: reference/permalinks.py" href="#id4" title="Link to this code">¶</a></div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">build_links</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">fairdm.views.permalink</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_permalink</span>
 
@@ -555,8 +562,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>Signature</strong>: Simple tag, <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">permalink</span> <span class="pre">record</span> <span class="pre">as</span> <span class="pre">permalink</span> <span class="pre">%}</span></code>, loaded with <code class="docutils literal notranslate"><span class="pre">{%</span> <span class="pre">load</span> <span class="pre">fairdm</span> <span class="pre">%}</span></code>.</p></li>
 <li><p><strong>What it does</strong>: Returns <code class="docutils literal notranslate"><span class="pre">get_permalink(record,</span> <span class="pre">request)</span></code> for the request in the template context. The overview page calls it for the identifiers card and again for the Share menu, so a block that replaces <code class="docutils literal notranslate"><span class="pre">overview.details</span></code> or <code class="docutils literal notranslate"><span class="pre">overview.actions</span></code> without <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">block.super</span> <span class="pre">}}</span></code> loses the Permalink row or the Share link unless it calls the tag.</p></li>
 </ul>
-<div class="literal-block-wrapper docutils container" id="id4">
-<div class="code-block-caption"><span class="caption-text">reference/templates/reference/permalinks.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/permalinks.html" href="#id4" title="Link to this code">¶</a></div>
+<div class="literal-block-wrapper docutils container" id="id5">
+<div class="code-block-caption"><span class="caption-text">reference/templates/reference/permalinks.html</span><a class="headerlink" aria-label="Link to this code: reference/templates/reference/permalinks.html" href="#id5" title="Link to this code">¶</a></div>
 <div class="highlight-django notranslate"><div class="highlight"><pre><span></span><span class="c">{# example: permalink-tag #}</span>
 <span class="cp">{%</span> <span class="k">load</span> <span class="nv">fairdm</span> <span class="cp">%}</span>
 <span class="cp">{%</span> <span class="k">permalink</span> <span class="nv">record</span> <span class="k">as</span> <span class="nv">permalink</span> <span class="cp">%}</span>

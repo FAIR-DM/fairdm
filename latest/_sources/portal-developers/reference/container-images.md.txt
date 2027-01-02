@@ -60,7 +60,7 @@ The images carry these OCI labels: `org.opencontainers.image.title`, `descriptio
 | --- | --- | --- |
 | `FAIRDM_START_DIR` | `/docker-entrypoint.d` | The directory the `web` command takes [start steps](#start-steps) from |
 | `WSGI_APP` | `config.wsgi:application` | The WSGI application gunicorn serves |
-| `CELERY_APP` | `config` | The application the `worker` and `beat` commands run. Celery finds the Celery instance in that module. |
+| `CELERY_APP` | `fairdm.conf.celery` | The application the `worker` and `beat` commands run. Celery finds the Celery instance in that module. |
 | `PORT` | `8000` | Read by gunicorn for its address |
 
 ## Variables a production portal needs
@@ -72,6 +72,7 @@ The `web` command starts the portal on the production baseline, so [the producti
 | [`DJANGO_SECRET_KEY`](settings.md#django_secret_key) | Yes | At least 50 characters, with no default |
 | [`DJANGO_SITE_DOMAIN`](settings.md#django_site_domain) | Yes, or `DJANGO_ALLOWED_HOSTS` | Added to `ALLOWED_HOSTS` |
 | [`DJANGO_ALLOWED_HOSTS`](settings.md#django_allowed_hosts) | No | A comma-separated list of further hosts |
+| [`DJANGO_SITE_NAME`](settings.md#django_site_name) | Yes | The portal's name. The default, "FairDM Demo", is refused |
 | [`POSTGRES_HOST`](settings.md#postgres_host), [`POSTGRES_DB`](settings.md#postgres_db), [`POSTGRES_USER`](settings.md#postgres_user), [`POSTGRES_PASSWORD`](settings.md#postgres_password) | Yes, or `DATABASE_URL` | [`POSTGRES_PORT`](settings.md#postgres_port) defaults to `5432` |
 | [`DATABASE_URL`](settings.md#database_url) | Yes, or the `POSTGRES_*` variables | |
 | [`REDIS_URL`](settings.md#redis_url) | Yes | The cache, on its database, and the Celery broker and results, on databases `1` and `2`. [`CELERY_BROKER_URL`](settings.md#celery_broker_url) and [`CELERY_RESULT_BACKEND`](settings.md#celery_result_backend) take their place when set |

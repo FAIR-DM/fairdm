@@ -424,7 +424,6 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun.FRESH_CHUNK"><code class="docutils literal notranslate"><span class="pre">ImportRun.FRESH_CHUNK</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun.PROGRESS_EVERY"><code class="docutils literal notranslate"><span class="pre">ImportRun.PROGRESS_EVERY</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun.PROGRESS_SECONDS"><code class="docutils literal notranslate"><span class="pre">ImportRun.PROGRESS_SECONDS</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun.UNTRACKED"><code class="docutils literal notranslate"><span class="pre">ImportRun.UNTRACKED</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun.progress_key"><code class="docutils literal notranslate"><span class="pre">ImportRun.progress_key</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun.progress"><code class="docutils literal notranslate"><span class="pre">ImportRun.progress()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun.write_progress"><code class="docutils literal notranslate"><span class="pre">ImportRun.write_progress()</span></code></a></li>
@@ -516,8 +515,7 @@ job: The import job.
 CHUNK: How many rows are written to the database at once.
 FRESH_CHUNK: How many written records are read back at once.
 PROGRESS_EVERY: After how many rows the progress is written to the cache.
-PROGRESS_SECONDS: How long a progress figure stays in the cache.
-UNTRACKED: The fields an undo never puts back, as the save sets them.</p>
+PROGRESS_SECONDS: How long a progress figure stays in the cache.</p>
 <p class="rubric">Initialization</p>
 <p>Keep the job.</p>
 <p>Args:
@@ -544,12 +542,6 @@ job: The import job.</p>
 <dt class="sig sig-object py" id="fairdm.contrib.import_export.runner.ImportRun.PROGRESS_SECONDS">
 <span class="sig-name descname"><span class="pre">PROGRESS_SECONDS</span></span><a class="headerlink" aria-label="Link to this definition: PROGRESS_SECONDS" href="#fairdm.contrib.import_export.runner.ImportRun.PROGRESS_SECONDS" title="Link to this definition">¶</a></dt>
 <dd><p>3600</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="fairdm.contrib.import_export.runner.ImportRun.UNTRACKED">
-<span class="sig-name descname"><span class="pre">UNTRACKED</span></span><a class="headerlink" aria-label="Link to this definition: UNTRACKED" href="#fairdm.contrib.import_export.runner.ImportRun.UNTRACKED" title="Link to this definition">¶</a></dt>
-<dd><p>(‘modified’,)</p>
 </dd></dl>
 
 <dl class="py property">
@@ -718,7 +710,8 @@ record: The record as read back after it.</p>
 <p>Returns:
 The text of each replaced value, by attribute name, written with
 <code class="docutils literal notranslate"><span class="pre">field.value_to_string</span></code> so a restore reads it with <code class="docutils literal notranslate"><span class="pre">field.to_python</span></code>.
-An empty value is <code class="docutils literal notranslate"><span class="pre">None</span></code>, which a restore puts back as it is.</p>
+An empty value is <code class="docutils literal notranslate"><span class="pre">None</span></code>, which a restore puts back as it is.
+<code class="docutils literal notranslate"><span class="pre">modified</span></code> is among them, so an undo puts back the time as well.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -788,7 +781,6 @@ message: What to tell the person, which says nothing was written.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun.FRESH_CHUNK"><code class="docutils literal notranslate"><span class="pre">ImportRun.FRESH_CHUNK</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun.PROGRESS_EVERY"><code class="docutils literal notranslate"><span class="pre">ImportRun.PROGRESS_EVERY</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun.PROGRESS_SECONDS"><code class="docutils literal notranslate"><span class="pre">ImportRun.PROGRESS_SECONDS</span></code></a></li>
-<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun.UNTRACKED"><code class="docutils literal notranslate"><span class="pre">ImportRun.UNTRACKED</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun.progress_key"><code class="docutils literal notranslate"><span class="pre">ImportRun.progress_key</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun.progress"><code class="docutils literal notranslate"><span class="pre">ImportRun.progress()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.import_export.runner.ImportRun.write_progress"><code class="docutils literal notranslate"><span class="pre">ImportRun.write_progress()</span></code></a></li>

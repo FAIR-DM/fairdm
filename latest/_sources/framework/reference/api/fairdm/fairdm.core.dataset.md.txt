@@ -13,6 +13,8 @@
 :titlesonly:
 :maxdepth: 1
 
+fairdm.core.dataset.receivers
+fairdm.core.dataset.managers
 fairdm.core.dataset.views
 fairdm.core.dataset.filters
 fairdm.core.dataset.admin

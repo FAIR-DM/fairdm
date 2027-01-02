@@ -37,41 +37,7 @@
     ```
 ````
 
-### Functions
-
-````{list-table}
-:class: autosummary longtable
-:align: left
-
-* - {py:obj}`block_base_sample_creation <fairdm.core.sample.models.block_base_sample_creation>`
-  - ```{autodoc2-docstring} fairdm.core.sample.models.block_base_sample_creation
-    :summary:
-    ```
-````
-
-### Data
-
-````{list-table}
-:class: autosummary longtable
-:align: left
-
-* - {py:obj}`BASE_SAMPLE_ERROR <fairdm.core.sample.models.BASE_SAMPLE_ERROR>`
-  - ```{autodoc2-docstring} fairdm.core.sample.models.BASE_SAMPLE_ERROR
-    :summary:
-    ```
-````
-
 ### API
-
-````{py:data} BASE_SAMPLE_ERROR
-:canonical: fairdm.core.sample.models.BASE_SAMPLE_ERROR
-:value: >
-   '_(...)'
-
-```{autodoc2-docstring} fairdm.core.sample.models.BASE_SAMPLE_ERROR
-```
-
-````
 
 ``````{py:class} Sample(*args, **kwargs)
 :canonical: fairdm.core.sample.models.Sample
@@ -319,17 +285,10 @@ Bases: {py:obj}`fairdm.core.abstract.BasePolymorphicModel`, {py:obj}`fairdm.core
 
 ``````
 
-````{py:function} block_base_sample_creation(sender, instance, **kwargs)
-:canonical: fairdm.core.sample.models.block_base_sample_creation
-
-```{autodoc2-docstring} fairdm.core.sample.models.block_base_sample_creation
-```
-````
-
 `````{py:class} SampleDescription(*args, **kwargs)
 :canonical: fairdm.core.sample.models.SampleDescription
 
-Bases: {py:obj}`fairdm.core.abstract.AbstractDescription`
+Bases: {py:obj}`fairdm.core.abstract.VocabularyGuardedSave`, {py:obj}`fairdm.core.abstract.AbstractDescription`
 
 ```{autodoc2-docstring} fairdm.core.sample.models.SampleDescription
 ```
@@ -365,7 +324,7 @@ Bases: {py:obj}`fairdm.core.abstract.AbstractDescription`
 `````{py:class} SampleDate(*args, **kwargs)
 :canonical: fairdm.core.sample.models.SampleDate
 
-Bases: {py:obj}`fairdm.core.abstract.AbstractDate`
+Bases: {py:obj}`fairdm.core.abstract.VocabularyGuardedSave`, {py:obj}`fairdm.core.abstract.AbstractDate`
 
 ```{autodoc2-docstring} fairdm.core.sample.models.SampleDate
 ```
@@ -401,7 +360,7 @@ Bases: {py:obj}`fairdm.core.abstract.AbstractDate`
 ``````{py:class} SampleIdentifier(*args, **kwargs)
 :canonical: fairdm.core.sample.models.SampleIdentifier
 
-Bases: {py:obj}`fairdm.core.abstract.AbstractIdentifier`
+Bases: {py:obj}`fairdm.core.abstract.VocabularyGuardedSave`, {py:obj}`fairdm.core.abstract.CheckedIdentifierSave`, {py:obj}`fairdm.core.abstract.AbstractIdentifier`
 
 ```{autodoc2-docstring} fairdm.core.sample.models.SampleIdentifier
 ```

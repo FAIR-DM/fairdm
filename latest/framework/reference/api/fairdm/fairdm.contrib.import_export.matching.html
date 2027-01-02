@@ -456,9 +456,10 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">HeadingMatcher</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">schema</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: HeadingMatcher" href="#fairdm.contrib.import_export.matching.HeadingMatcher" title="Link to this definition">¶</a></dt>
 <dd><p>Finds the column each heading of a file means.</p>
 <p>A heading matches a column by its name, its label, its label without a unit in
-brackets or one of its aliases, ignoring case, spaces and punctuation. Where two
-columns claim the same words the first column of the schema keeps them, so
-<code class="docutils literal notranslate"><span class="pre">Sample</span> <span class="pre">ID</span></code> is the Local ID, never a measurement’s sample.</p>
+brackets or one of its aliases, ignoring case, spaces and punctuation. A heading
+that is a column’s field name always means that column. Where two columns claim the
+same label or alias the first column of the schema keeps it, so <code class="docutils literal notranslate"><span class="pre">Sample</span> <span class="pre">ID</span></code> is the
+Local ID, never a measurement’s sample.</p>
 <p>Args:
 schema: The <code class="docutils literal notranslate"><span class="pre">TableSchema</span></code> of the record type the file is imported as.</p>
 <p>Attributes:

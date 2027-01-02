@@ -420,7 +420,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#sheet-title"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sheet_title()</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#cells-that-would-run-as-formulas">Cells that would run as formulas</a></li>
+<li><a class="daisy-toc-link reference internal" href="#cells-read-as-formulas">Cells read as formulas</a></li>
 <li><a class="daisy-toc-link reference internal" href="#what-a-file-holds">What a file holds</a></li>
 <li><a class="daisy-toc-link reference internal" href="#recordexportmixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordExportMixin</span></code></a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#get"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get()</span></code></a></li>
@@ -490,7 +490,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tsv</span></code></p></td>
 <td><p>TSV</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">text/tab-separated-values;</span> <span class="pre">charset=utf-8</span></code></p></td>
-<td><p>UTF-8, tab-separated. A cell that starts with <code class="docutils literal notranslate"><span class="pre">=</span></code>, <code class="docutils literal notranslate"><span class="pre">+</span></code>, <code class="docutils literal notranslate"><span class="pre">-</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>, a tab or a carriage return is written with a single quote in front, so a spreadsheet never runs it as a formula; an import takes that quote off again</p></td>
+<td><p>UTF-8, tab-separated. A cell that starts with <code class="docutils literal notranslate"><span class="pre">=</span></code>, <code class="docutils literal notranslate"><span class="pre">+</span></code>, <code class="docutils literal notranslate"><span class="pre">-</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>, a tab or a carriage return is written with a single quote in front, so a spreadsheet never runs it as a formula. An import takes that quote off again</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">json</span></code></p></td>
 <td><p>JSON</p></td>
@@ -578,8 +578,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 </div>
 </section>
 </section>
-<section id="cells-that-would-run-as-formulas">
-<h2>Cells that would run as formulas<a class="headerlink" aria-label="Link to this heading: Cells that would run as formulas" href="#cells-that-would-run-as-formulas" title="Link to this heading">¶</a></h2>
+<section id="cells-read-as-formulas">
+<h2>Cells read as formulas<a class="headerlink" aria-label="Link to this heading: Cells read as formulas" href="#cells-read-as-formulas" title="Link to this heading">¶</a></h2>
 <p><a class="reference internal" href="api/fairdm/fairdm.contrib.import_export.formulas.html#fairdm.contrib.import_export.formulas.FormulaGuard" title="fairdm.contrib.import_export.formulas.FormulaGuard"><code class="xref py py-class docutils literal notranslate"><span class="pre">FormulaGuard</span></code></a> keeps a CSV or TSV cell from running as a formula. Its <code class="docutils literal notranslate"><span class="pre">TRIGGERS</span></code> are the characters <code class="docutils literal notranslate"><span class="pre">=</span></code>, <code class="docutils literal notranslate"><span class="pre">+</span></code>, <code class="docutils literal notranslate"><span class="pre">-</span></code>, <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>, a tab and a carriage return that start such a cell, and its <code class="docutils literal notranslate"><span class="pre">GUARD</span></code> is the single quote an export writes in front of one. All three methods are class methods.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">neutralise(value)</span></code> returns a text starting with a trigger, or with a guard followed by a trigger, with <code class="docutils literal notranslate"><span class="pre">GUARD</span></code> in front. Any other value is returned unchanged.</p></li>
@@ -704,7 +704,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#sheet-title"><code class="xref py py-meth docutils literal notranslate"><span class="pre">sheet_title()</span></code></a></li>
 </ul>
 </li>
-<li><a class="daisy-toc-link reference internal" href="#cells-that-would-run-as-formulas">Cells that would run as formulas</a></li>
+<li><a class="daisy-toc-link reference internal" href="#cells-read-as-formulas">Cells read as formulas</a></li>
 <li><a class="daisy-toc-link reference internal" href="#what-a-file-holds">What a file holds</a></li>
 <li><a class="daisy-toc-link reference internal" href="#recordexportmixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">RecordExportMixin</span></code></a><ul class="daisy-toc-list">
 <li><a class="daisy-toc-link reference internal" href="#get"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get()</span></code></a></li>

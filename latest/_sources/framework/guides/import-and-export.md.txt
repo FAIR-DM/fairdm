@@ -79,7 +79,7 @@ The check and the import run on the portal's Celery worker, as the tasks `check_
 
 Every row ends as one of five outcomes: `new`, `update`, `unchanged`, `skipped` (shown as left out, with a note) or `problem`. A row finds its record by portal ID first, then by Local ID inside the dataset, and never by name. A job with any problem row imports nothing, and each problem names its column and says why:
 
-```python
+```json
 {"column": "core_number", "message": "A Core number is needed here, and this cell is empty."}
 ```
 

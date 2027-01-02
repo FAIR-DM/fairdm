@@ -59,6 +59,10 @@
   - ```{autodoc2-docstring} fairdm.conf.checks.check_debug_false
     :summary:
     ```
+* - {py:obj}`check_site_name_set <fairdm.conf.checks.check_site_name_set>`
+  - ```{autodoc2-docstring} fairdm.conf.checks.check_site_name_set
+    :summary:
+    ```
 * - {py:obj}`check_email_verification_mandatory <fairdm.conf.checks.check_email_verification_mandatory>`
   - ```{autodoc2-docstring} fairdm.conf.checks.check_email_verification_mandatory
     :summary:
@@ -366,6 +370,13 @@ Bases: {py:obj}`django.core.checks.Tags`
 :canonical: fairdm.conf.checks.check_debug_false
 
 ```{autodoc2-docstring} fairdm.conf.checks.check_debug_false
+```
+````
+
+````{py:function} check_site_name_set(app_configs, **kwargs)
+:canonical: fairdm.conf.checks.check_site_name_set
+
+```{autodoc2-docstring} fairdm.conf.checks.check_site_name_set
 ```
 ````
 

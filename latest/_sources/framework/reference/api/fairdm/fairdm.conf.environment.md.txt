@@ -19,6 +19,10 @@
   - ```{autodoc2-docstring} fairdm.conf.environment.NON_PRODUCTION_ENVIRONMENTS
     :summary:
     ```
+* - {py:obj}`PLACEHOLDER_SITE_NAME <fairdm.conf.environment.PLACEHOLDER_SITE_NAME>`
+  - ```{autodoc2-docstring} fairdm.conf.environment.PLACEHOLDER_SITE_NAME
+    :summary:
+    ```
 * - {py:obj}`env <fairdm.conf.environment.env>`
   - ```{autodoc2-docstring} fairdm.conf.environment.env
     :summary:
@@ -33,6 +37,16 @@
    'frozenset(...)'
 
 ```{autodoc2-docstring} fairdm.conf.environment.NON_PRODUCTION_ENVIRONMENTS
+```
+
+````
+
+````{py:data} PLACEHOLDER_SITE_NAME
+:canonical: fairdm.conf.environment.PLACEHOLDER_SITE_NAME
+:value: >
+   'FairDM Demo'
+
+```{autodoc2-docstring} fairdm.conf.environment.PLACEHOLDER_SITE_NAME
 ```
 
 ````

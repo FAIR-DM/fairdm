@@ -75,6 +75,10 @@
   - ```{autodoc2-docstring} fairdm.contrib.import_export.exports.EXPORT_FORMATS
     :summary:
     ```
+* - {py:obj}`NUMERIC_KINDS <fairdm.contrib.import_export.exports.NUMERIC_KINDS>`
+  - ```{autodoc2-docstring} fairdm.contrib.import_export.exports.NUMERIC_KINDS
+    :summary:
+    ```
 ````
 
 ### API
@@ -223,6 +227,16 @@
 
 ````
 
+````{py:data} NUMERIC_KINDS
+:canonical: fairdm.contrib.import_export.exports.NUMERIC_KINDS
+:value: >
+   'frozenset(...)'
+
+```{autodoc2-docstring} fairdm.contrib.import_export.exports.NUMERIC_KINDS
+```
+
+````
+
 ````{py:function} format_for(key: str) -> fairdm.contrib.import_export.exports.ExportFormat | None
 :canonical: fairdm.contrib.import_export.exports.format_for
 
@@ -278,6 +292,15 @@
 :canonical: fairdm.contrib.import_export.exports.TableExport.write_text
 
 ```{autodoc2-docstring} fairdm.contrib.import_export.exports.TableExport.write_text
+```
+
+````
+
+````{py:method} number_or_text(value)
+:canonical: fairdm.contrib.import_export.exports.TableExport.number_or_text
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contrib.import_export.exports.TableExport.number_or_text
 ```
 
 ````

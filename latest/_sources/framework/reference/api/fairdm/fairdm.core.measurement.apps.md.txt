@@ -21,48 +21,7 @@
     ```
 ````
 
-### Functions
-
-````{list-table}
-:class: autosummary longtable
-:align: left
-
-* - {py:obj}`block_base_measurement_creation <fairdm.core.measurement.apps.block_base_measurement_creation>`
-  - ```{autodoc2-docstring} fairdm.core.measurement.apps.block_base_measurement_creation
-    :summary:
-    ```
-````
-
-### Data
-
-````{list-table}
-:class: autosummary longtable
-:align: left
-
-* - {py:obj}`BASE_MEASUREMENT_ERROR <fairdm.core.measurement.apps.BASE_MEASUREMENT_ERROR>`
-  - ```{autodoc2-docstring} fairdm.core.measurement.apps.BASE_MEASUREMENT_ERROR
-    :summary:
-    ```
-````
-
 ### API
-
-````{py:data} BASE_MEASUREMENT_ERROR
-:canonical: fairdm.core.measurement.apps.BASE_MEASUREMENT_ERROR
-:value: >
-   '_(...)'
-
-```{autodoc2-docstring} fairdm.core.measurement.apps.BASE_MEASUREMENT_ERROR
-```
-
-````
-
-````{py:function} block_base_measurement_creation(sender, instance, **kwargs)
-:canonical: fairdm.core.measurement.apps.block_base_measurement_creation
-
-```{autodoc2-docstring} fairdm.core.measurement.apps.block_base_measurement_creation
-```
-````
 
 `````{py:class} FairDMMeasurementConfig(app_name, app_module)
 :canonical: fairdm.core.measurement.apps.FairDMMeasurementConfig

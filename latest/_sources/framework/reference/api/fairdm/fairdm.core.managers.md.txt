@@ -214,7 +214,7 @@ Bases: {py:obj}`fairdm.core.managers.RecordQuerySet`, {py:obj}`fairdm.db.models.
 
 `````
 
-````{py:class} DatasetRecordQuerySet(model=None, query=None, using=None, hints=None)
+`````{py:class} DatasetRecordQuerySet(model=None, query=None, using=None, hints=None)
 :canonical: fairdm.core.managers.DatasetRecordQuerySet
 
 Bases: {py:obj}`fairdm.core.managers.RecordVisibilityMixin`, {py:obj}`fairdm.core.managers.PolymorphicRecordQuerySet`
@@ -228,7 +228,15 @@ Bases: {py:obj}`fairdm.core.managers.RecordVisibilityMixin`, {py:obj}`fairdm.cor
 ```{autodoc2-docstring} fairdm.core.managers.DatasetRecordQuerySet.__init__
 ```
 
+````{py:method} bulk_create(objs, *args, child_rows_follow=False, **kwargs)
+:canonical: fairdm.core.managers.DatasetRecordQuerySet.bulk_create
+
+```{autodoc2-docstring} fairdm.core.managers.DatasetRecordQuerySet.bulk_create
+```
+
 ````
+
+`````
 
 `````{py:class} ReleasedRecordsManager
 :canonical: fairdm.core.managers.ReleasedRecordsManager

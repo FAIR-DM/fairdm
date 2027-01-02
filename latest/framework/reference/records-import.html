@@ -1232,7 +1232,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 </pre></div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">CHUNK</span></code> is 1,000, <code class="docutils literal notranslate"><span class="pre">FRESH_CHUNK</span></code> 500, <code class="docutils literal notranslate"><span class="pre">PROGRESS_EVERY</span></code> 10 and <code class="docutils literal notranslate"><span class="pre">PROGRESS_SECONDS</span></code> 3,600, and <code class="docutils literal notranslate"><span class="pre">UNTRACKED</span></code> is <code class="docutils literal notranslate"><span class="pre">(&quot;modified&quot;,)</span></code>. The count is written to the cache every tenth row, so a cleared cache loses the count and nothing else.</p>
+<p><code class="docutils literal notranslate"><span class="pre">CHUNK</span></code> is 1,000, <code class="docutils literal notranslate"><span class="pre">FRESH_CHUNK</span></code> 500, <code class="docutils literal notranslate"><span class="pre">PROGRESS_EVERY</span></code> 10 and <code class="docutils literal notranslate"><span class="pre">PROGRESS_SECONDS</span></code> 3,600. A changed row’s values before the import include <code class="docutils literal notranslate"><span class="pre">modified</span></code>, so an undo puts the time back too. The count is written to the cache every tenth row, so a cleared cache loses the count and nothing else.</p>
 </section>
 </section>
 <section id="importundo">

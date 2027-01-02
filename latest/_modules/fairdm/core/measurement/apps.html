@@ -545,36 +545,6 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.apps</span><span class="w"> </span><span class="kn">import</span> <span class="n">AppConfig</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">django.utils.translation</span><span class="w"> </span><span class="kn">import</span> <span class="n">gettext_lazy</span> <span class="k">as</span> <span class="n">_</span>
 
-<span class="c1">#: Mirrors the message `Measurement.clean()` raises.</span>
-<span class="n">BASE_MEASUREMENT_ERROR</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span>
-    <span class="s2">"Cannot create base Measurement instances directly. Please use a specific "</span>
-    <span class="s2">"measurement type subclass."</span>
-<span class="p">)</span>
-
-
-<div class="viewcode-block" id="block_base_measurement_creation">
-<a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.core.measurement.apps.html#fairdm.core.measurement.apps.block_base_measurement_creation">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">block_base_measurement_creation</span><span class="p">(</span><span class="n">sender</span><span class="p">,</span> <span class="n">instance</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Refuse to save a bare ``Measurement`` row, by any route.</span>
-
-<span class="sd">    ``Measurement.objects.create()`` and a bare ``Measurement().save()`` reach the database</span>
-<span class="sd">    without calling ``clean()``. This is connected with ``sender=Measurement`` because a subclass</span>
-<span class="sd">    instance sends its own class on save, so it never fires for a registered measurement type.</span>
-<span class="sd">    ``pre_save`` also covers fixture loading.</span>
-
-<span class="sd">    Args:</span>
-<span class="sd">        sender: The model class being saved.</span>
-<span class="sd">        instance: The instance being saved.</span>
-<span class="sd">        **kwargs: Additional signal arguments.</span>
-
-<span class="sd">    Raises:</span>
-<span class="sd">        ValidationError: Always, since a bare ``Measurement`` cannot be saved.</span>
-<span class="sd">    """</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">django.core.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ValidationError</span>
-
-    <span class="k">raise</span> <span class="n">ValidationError</span><span class="p">(</span><span class="n">BASE_MEASUREMENT_ERROR</span><span class="p">)</span></div>
-
-
 
 <div class="viewcode-block" id="FairDMMeasurementConfig">
 <a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.core.measurement.apps.html#fairdm.core.measurement.apps.FairDMMeasurementConfig">[docs]</a>
@@ -589,12 +559,25 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="FairDMMeasurementConfig.ready">
 <a class="viewcode-back" href="../../../../framework/reference/api/fairdm/fairdm.core.measurement.apps.html#fairdm.core.measurement.apps.FairDMMeasurementConfig.ready">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">ready</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Connect the guard that blocks saving a bare ``Measurement``."""</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">pre_save</span>
+<span class="w">        </span><span class="sd">"""Connect the guards on saving a bare row and deleting a published one."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models.signals</span><span class="w"> </span><span class="kn">import</span> <span class="n">pre_delete</span><span class="p">,</span> <span class="n">pre_save</span>
 
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..dataset.receivers</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+            <span class="n">prevent_published_record_deletion</span><span class="p">,</span>
+            <span class="n">refuse_base_record</span><span class="p">,</span>
+        <span class="p">)</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Measurement</span>
 
-        <span class="n">pre_save</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">block_base_measurement_creation</span><span class="p">,</span> <span class="n">sender</span><span class="o">=</span><span class="n">Measurement</span><span class="p">)</span></div>
+        <span class="n">pre_save</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+            <span class="n">refuse_base_record</span><span class="p">,</span>
+            <span class="n">sender</span><span class="o">=</span><span class="n">Measurement</span><span class="p">,</span>
+            <span class="n">dispatch_uid</span><span class="o">=</span><span class="s2">"fairdm.refuse_base_measurement"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">pre_delete</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span>
+            <span class="n">prevent_published_record_deletion</span><span class="p">,</span>
+            <span class="n">sender</span><span class="o">=</span><span class="n">Measurement</span><span class="p">,</span>
+            <span class="n">dispatch_uid</span><span class="o">=</span><span class="s2">"fairdm.prevent_published_measurement_deletion"</span><span class="p">,</span>
+        <span class="p">)</span></div>
 </div>
 
 </pre></div>
