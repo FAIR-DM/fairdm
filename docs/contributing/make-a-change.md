@@ -37,7 +37,7 @@ You have a [development checkout](set-up-a-development-checkout.md). A bug fix, 
    git push origin fix-measurement-filter
    ```
 
-8. Open a pull request against `main` on [FAIR-DM/fairdm](https://github.com/FAIR-DM/fairdm), with **Allow edits by maintainers** left on. Its description names the issue it closes, such as `Closes #123`, and says what changed, who it affects and how you checked it.
+8. Open a pull request against `main` on [FAIR-DM/fairdm](https://github.com/FAIR-DM/fairdm), with **Allow edits by maintainers** left on. Its description names the issue it closes with its full address, such as `Closes https://github.com/FAIR-DM/fairdm/issues/123`, and says what changed, who it affects, how you checked it and what you didn't check.
 
 ## Record a change in the changelog
 
