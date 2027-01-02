@@ -300,6 +300,24 @@ public API is what `fairdm/plugins/__init__.py` exports: `Plugin`, `register`, `
 A plugin is shown as a tab on its record's page. Plugin groups were removed from this system. Do
 not reintroduce the term.
 
+### Addon
+
+A Python package a portal switches on by naming it in `fairdm.setup(addons=[...])`. It defines
+`__fdm_setup_module__`, the dotted path of a setup module that FairDM runs with the portal's
+settings in scope, so the addon brings its own apps, settings, pages and addresses without the
+portal copying them. A capability that only some portals need is an addon, in a repository of its
+own, rather than part of FairDM.
+
+Loaded by `fairdm/conf/addons.py`.
+
+### Schema package
+
+An addon that holds one community's sample types, measurement types and pages, and announces
+itself in the `fairdm.schemas` entry point group, so a portal that installs it has it without
+naming it. Domain schemas belong in schema packages and portals, never in FairDM.
+
+Discovered by `fairdm/conf/addons.py`. `examples/fairdm-example-schema/` is a working one.
+
 ### Metadata format
 
 One way to write a record for a reader or a program, such as JSON, JSON-LD, DataCite XML or
