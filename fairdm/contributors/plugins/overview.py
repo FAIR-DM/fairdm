@@ -6,7 +6,6 @@ pages share the record overview skeleton (``overview/page.html``) and its cards 
 open, so a profile never names a private record.
 """
 
-from django.urls import reverse
 from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
@@ -228,9 +227,8 @@ class Overview(FormatRedirectMixin, OverviewPlugin):
             return None
         return {
             "on": organization.ror_sync,
-            "url": reverse(
-                "contributor:overview-sync-with-ror",
-                kwargs={"uuid": organization.uuid},
+            "url": safe_reverse(
+                "contributor:overview-sync-with-ror", uuid=organization.uuid
             ),
         }
 

@@ -1652,6 +1652,7 @@ class Organization(Contributor):  # type: ignore[django-manager-missing]
 
     ror_sync = models.BooleanField(
         default=True,
+        db_default=True,
         verbose_name=_("follows ROR"),
         help_text=_(
             "Whether the weekly refresh keeps the city, country and map point in step "

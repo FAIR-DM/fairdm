@@ -11,6 +11,7 @@ class Migration(migrations.Migration):
             model_name="organization",
             name="ror_sync",
             field=models.BooleanField(
+                db_default=True,
                 default=True,
                 help_text="Whether the weekly refresh keeps the city, country and map point in step with ROR. Saving a changed place on the editing page turns it off.",
                 verbose_name="follows ROR",

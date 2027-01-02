@@ -25,7 +25,7 @@ class SyncWithRor(Plugin, View):
     http_method_names = ["post"]
 
     @staticmethod
-    def check(request, contributor):  # type: ignore[override]
+    def check(request, contributor):
         """Say whether the request's user keeps the record of an organization.
 
         Args:
