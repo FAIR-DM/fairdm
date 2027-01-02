@@ -194,6 +194,7 @@ class TestParlerLanguagesCheck:
             "DJANGO_ROOT_URLCONF": "fairdm.conf.urls",
             "DJANGO_SECRET_KEY": "b" * 60,
             "DJANGO_SITE_DOMAIN": "example.com",
+            "DJANGO_SITE_NAME": "Example Portal",
             "DJANGO_ALLOWED_HOSTS": "example.com",
             "DATABASE_URL": "postgresql://portal:portal@localhost:5432/portal",
             "REDIS_URL": "redis://localhost:6379/0",

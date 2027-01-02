@@ -34,6 +34,7 @@ A check that runs always runs on a plain `manage.py check`, and before `migrate`
 | `fairdm.E004` | Error | With `--deploy` | Yes |
 | `fairdm.E005` | Error | With `--deploy` | Yes |
 | `fairdm.E006` | Error | Always | No |
+| `fairdm.E007` | Error | With `--deploy` | Yes |
 | `fairdm.E100` | Error | With `--deploy` | Yes |
 | `fairdm.E101` | Error | With `--deploy` | Yes |
 | `fairdm.E102` | Error | With `--deploy` | Yes |
@@ -163,6 +164,12 @@ These checks confirm your portal has the database, cache and storage a live port
 ## Email and background tasks
 
 These checks confirm your portal can send email and run work in the background.
+
+### `fairdm.E007`
+
+- **Reports**: The portal is called "FairDM Demo", the name FairDM gives when `DJANGO_SITE_NAME` is not set. Every email is sent in that name, and pages use it wherever no name is saved on the portal identity.
+- **Fix**: Whoever deploys your portal sets [`DJANGO_SITE_NAME`](../../portal-developers/reference/settings.md#django_site_name) to the portal's name.
+- **Example**: `SITE_NAME is 'FairDM Demo', the placeholder FairDM gives an unset DJANGO_SITE_NAME.`
 
 ### `fairdm.E801`
 

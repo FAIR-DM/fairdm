@@ -940,7 +940,6 @@ class TestDictionaries:
             DEFAULT_FORMATS,
             ODS,
             TSV,
-            XLS,
             XLSX,
         )
 
@@ -948,7 +947,7 @@ class TestDictionaries:
 
         settings = production()
         assert settings["IMPORT_EXPORT_FORMATS"] == [LaTex, *DEFAULT_FORMATS]
-        assert settings["IMPORT_FORMATS"] == [CSV, TSV, XLS, XLSX, ODS]
+        assert settings["IMPORT_FORMATS"] == [CSV, TSV, XLSX, ODS]
 
     def test_rest_framework_table(self):
         framework = production()["REST_FRAMEWORK"]

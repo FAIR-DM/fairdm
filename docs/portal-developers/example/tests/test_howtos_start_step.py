@@ -132,7 +132,9 @@ class TestTheStartSequence:
 
         result = start(tmp_path, command, FAIRDM_START_DIR=str(steps))
 
-        assert result.stdout.splitlines() == [f"celery --app config {command}"]
+        assert result.stdout.splitlines() == [
+            f"celery --app fairdm.conf.celery {command}"
+        ]
 
     def test_the_default_folder_is_the_one_the_page_names(self):
         text = ENTRYPOINT.read_text()

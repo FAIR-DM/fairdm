@@ -99,6 +99,7 @@ class TestTemplateAndStaticPrecedence:
             # "qa" ships no override module, so it boots on the production baseline and the guard applies.
             # The guard reads configuration and never connects, so the values only have to be well-formed.
             "DJANGO_SECRET_KEY": "x" * 64,
+            "DJANGO_SITE_NAME": "Example Portal",
             "DJANGO_ALLOWED_HOSTS": "portal.example.org",
             "DJANGO_DEBUG": "False",
             "DATABASE_URL": "postgres://portal:portal@localhost:5432/portal",

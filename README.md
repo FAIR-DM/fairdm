@@ -78,40 +78,9 @@ Where the framework is headed is a separate question from what it is. That lives
 
 ## 🚀 Quick Start
 
-### Prerequisites
+To build a portal of your own, follow the tutorial, [Build your first portal](https://docs.fairdm.org/latest/portal-developers/tutorial/). It starts from an empty folder and ends with a portal running on a server. You need Docker and nothing else installed.
 
-- **Python 3.13+**
-- **uv** for dependency management
-- **PostgreSQL** (recommended) or SQLite for development
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/FAIR-DM/fairdm.git
-cd fairdm
-
-# Install dependencies with uv
-uv sync
-
-# Activate the virtual environment
-source .venv/bin/activate
-
-# Name the development environment. manage.py does not choose one, and without
-# this it runs as production and refuses to start on a fresh checkout
-export DJANGO_ENV=development
-
-# Run database migrations
-uv run python manage.py migrate
-
-# Create a superuser
-uv run python manage.py createsuperuser
-
-# Run the development server
-uv run python manage.py runserver
-```
-
-Visit `http://localhost:8000` to see your portal!
+To work on FairDM itself, the [contributing guide](https://github.com/FAIR-DM/fairdm/blob/main/CONTRIBUTING.md) sets up a checkout. FairDM runs on PostgreSQL with PostGIS only.
 
 ---
 
@@ -156,8 +125,8 @@ The heart of FairDM is its **registry system**. Define your models, register the
 
 - ✅ Create/Read/Update/Delete views
 - ✅ List tables with sorting and filtering
-- ✅ Forms with Bootstrap 5 styling
-- ✅ REST API endpoints (optional)
+- ✅ Forms styled with Tailwind CSS and daisyUI
+- ✅ REST API endpoints
 - ✅ Import/Export functionality
 - ✅ Admin integration
 
@@ -165,8 +134,8 @@ The heart of FairDM is its **registry system**. Define your models, register the
 
 ```python
 # myapp/models.py
-from fairdm.core.models import Sample
-from django.db import models
+from fairdm.core.sample.models import Sample
+from fairdm.db import models
 
 class RockSample(Sample):
     """Custom sample type for geological specimens."""
@@ -201,7 +170,7 @@ That's it! You now have:
 - Sortable/filterable tables
 - Create/update/delete forms
 - Import/export to CSV/Excel
-- REST API endpoints (if enabled)
+- REST API endpoints
 
 ---
 
@@ -213,24 +182,23 @@ For every registered model, FairDM automatically generates:
 
 | Component | Library | Purpose |
 |-----------|---------|---------|
-| **Forms** | Django Forms + Crispy Forms | Create/edit with Bootstrap 5 styling |
+| **Forms** | Django Forms | Create/edit forms, styled with Tailwind CSS and daisyUI |
 | **Tables** | django-tables2 | Sortable, paginated lists |
 | **Filters** | django-filter | Advanced filtering UI |
 | **Serializers** | Django REST Framework | JSON API responses |
-| **Resources** | django-import-export | CSV/Excel import/export |
 | **Admin** | Django Admin | Optional admin interface |
 
 ### 🔐 Permissions & Access Control
 
-- **Object-level permissions** via django-guardian
-- Role-based access (viewer, editor, manager) at Project/Dataset level
+- A level on each contribution (can view, can edit, can manage) decides what a person may do with a project, dataset, sample or measurement, and the records below it
 - Public/private dataset visibility controls
 - Add contributors to a project or dataset, including unclaimed profiles for people without accounts yet
 
 ### 📊 Data Import/Export
 
-- **Formats**: CSV, Excel (XLSX), JSON, ODS
+- **Import formats**: CSV, tab-separated text, Excel (XLSX) and OpenDocument (ODS)
 - **Background processing**: Large imports via Celery tasks
+- **Undo**: An import can be undone while nobody has changed what it wrote
 - **Validation**: Automatic field validation and error reporting
 - **Templates**: Export sample templates for data collection
 
@@ -309,7 +277,7 @@ uv run pytest -n0
 
 ### Code Quality
 
-FairDM uses **Ruff** for linting and formatting:
+FairDM uses **Ruff** for linting and formatting, run through pre-commit:
 
 ```bash
 # Lint the codebase
@@ -318,8 +286,8 @@ uv run ruff check .
 # Format code
 uv run ruff format .
 
-# Check type hints with mypy
-uv run mypy fairdm
+# Run every check CI runs
+uv run pre-commit run --all-files
 ```
 
 ### Project Commands
@@ -330,14 +298,11 @@ Useful Invoke tasks (see `tasks.py`):
 # Show available tasks
 uv run invoke -l
 
-# Run database migrations
-uv run invoke migrate
+# Run the tests with coverage
+uv run invoke test
 
-# Create test data
-uv run invoke create-test-data
-
-# Build documentation
-uv run invoke docs
+# Install the git hooks that run the checks before a push
+uv run invoke install-hooks
 ```
 
 ---
@@ -348,13 +313,12 @@ uv run invoke docs
 
 - **Django 6.0** — Web framework
 - **Python 3.13+** — Programming language
-- **PostgreSQL** — Database (recommended)
+- **PostgreSQL with PostGIS** — Database
 - **Redis** — Caching and task queue
 
 ### Key Dependencies
 
 - **django-polymorphic** — Polymorphic model inheritance
-- **django-guardian** — Object-level permissions
 - **django-tables2** — Table rendering
 - **django-filter** — Filtering system
 - **django-import-export** — Data import/export
@@ -381,8 +345,8 @@ This project is licensed under the **MIT License** — see the [LICENSE](https:/
 We welcome contributions! See our [Contributing Guide](https://github.com/FAIR-DM/fairdm/blob/main/CONTRIBUTING.md) for:
 
 - **Development workflow**: Install git hooks to prevent CI failures
-- **Code style and conventions**: Ruff formatting (120 char lines)
-- **Testing requirements**: pytest with >80% coverage goal
+- **Code style and conventions**: Ruff formatting (88 character lines)
+- **Testing requirements**: pytest, with a coverage target of 90% overall and 85% of the lines a pull request changes
 - **Pull request process**: Pre-push validation ensures CI passes
 
 **Before your first push**, install git hooks to run CI checks locally:

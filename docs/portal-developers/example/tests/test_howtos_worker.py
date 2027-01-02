@@ -85,13 +85,13 @@ class TestFindingTheCeleryApp:
             assert imports[0].module == "fairdm.conf.celery"
             assert imports[0].names[0].asname == "celery_app"
 
-    def test_the_worker_starts_celery_with_the_config_app_and_your_arguments(
+    def test_the_worker_starts_celery_with_fairdms_app_and_your_arguments(
         self, tmp_path
     ):
         result = start(tmp_path, "worker", "--loglevel", "INFO", "--concurrency", "2")
 
         assert result.stdout.splitlines() == [
-            "celery --app config worker --loglevel INFO --concurrency 2"
+            "celery --app fairdm.conf.celery worker --loglevel INFO --concurrency 2"
         ]
         assert "`worker --loglevel INFO --concurrency 2`" in page()
 

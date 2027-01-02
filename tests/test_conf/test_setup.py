@@ -466,6 +466,7 @@ class TestBundledPortalBoots:
             "DJANGO_SETTINGS_MODULE": "config.settings",
             "DJANGO_SECRET_KEY": "b" * 60,
             "DJANGO_SITE_DOMAIN": "example.com",
+            "DJANGO_SITE_NAME": "Example Portal",
             "DJANGO_ALLOWED_HOSTS": "example.com",
             # Production refuses SQLite and a per-process cache, so both are supplied. Neither is connected to.
             "DATABASE_URL": "postgresql://portal:portal@localhost:5432/portal",
@@ -648,7 +649,7 @@ class TestPostSetupOverridesEveryBaselineModule:
     SETTING_BY_MODULE = {
         "addons": "SOLO_CACHE",
         "api": "FAIRDM_API_TITLE",
-        "apps": "WSGI_APPLICATION",
+        "apps": "CRISPY_TEMPLATE_PACK",
         "auth": "AUTH_USER_MODEL",
         "cache": "COLLECTFASTA_CACHE",
         "celery": "CELERY_TASK_SERIALIZER",

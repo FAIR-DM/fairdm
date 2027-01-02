@@ -60,7 +60,7 @@ The images carry these OCI labels: `org.opencontainers.image.title`, `descriptio
 | --- | --- | --- |
 | `FAIRDM_START_DIR` | `/docker-entrypoint.d` | The directory the `web` command takes [start steps](#start-steps) from |
 | `WSGI_APP` | `config.wsgi:application` | The WSGI application gunicorn serves |
-| `CELERY_APP` | `config` | The application the `worker` and `beat` commands run. Celery finds the Celery instance in that module. |
+| `CELERY_APP` | `fairdm.conf.celery` | The application the `worker` and `beat` commands run. Celery finds the Celery instance in that module. |
 | `PORT` | `8000` | Read by gunicorn for its address |
 
 ## Variables a production portal needs

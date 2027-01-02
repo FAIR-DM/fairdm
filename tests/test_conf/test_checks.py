@@ -565,7 +565,8 @@ class TestCheckCommandIntegration:
         from django.conf import settings
 
         with override_settings(
-            REST_FRAMEWORK={**settings.REST_FRAMEWORK, "NUM_PROXIES": 1}
+            REST_FRAMEWORK={**settings.REST_FRAMEWORK, "NUM_PROXIES": 1},
+            SITE_NAME="Test Portal",
         ):
             call_command("check", deploy=True)
 
@@ -1547,3 +1548,24 @@ class TestNewPortalCheckOutput:
         ]
 
         assert loud == ["literature_ui.W001"]
+
+
+class TestSiteNameSet:
+    """A production portal refuses the placeholder name an unset DJANGO_SITE_NAME gives."""
+
+    def test_the_placeholder_name_is_refused(self, settings):
+        from fairdm.conf.checks import check_site_name_set
+
+        settings.SITE_NAME = "FairDM Demo"
+
+        assert [error.id for error in check_site_name_set(app_configs=None)] == [
+            "fairdm.E007"
+        ]
+
+    def test_a_name_of_its_own_passes(self, settings):
+        from fairdm.conf.checks import check_site_name_set
+
+        settings.SITE_NAME = "Heat Flow Portal"
+
+        assert check_site_name_set(app_configs=None) == []
+
