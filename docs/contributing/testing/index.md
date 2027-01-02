@@ -75,7 +75,11 @@ uv run pytest -m e2e                              # only the browser tests
 ## The test database
 
 The suite builds its database straight from the models (`--no-migrations`) and keeps it between
-runs (`--reuse-db`). After changing a model, add `--create-db` once to rebuild it.
+runs (`--reuse-db`). Each run starts by checking that every column and index the models
+declare is in the kept database, and rebuilds the database when one is missing, so a model change
+needs no flag. It then empties every table and writes the seed data again, so rows a stopped run
+left behind never reach the next one. Add `--create-db` to rebuild the database from scratch
+regardless.
 
 `tests/test_smoke.py` is the exception: it runs the real migrations, so a model change without a
 migration fails there. It creates two empty databases on the same server for this and drops them

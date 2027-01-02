@@ -29,9 +29,9 @@ from tests.registry_models.models import ConcreteSample
 pytestmark = pytest.mark.django_db
 
 
-def public_project(name):
+def public_project(name, **fields):
     """Create a project everyone may open."""
-    return ProjectFactory(name=name, visibility=Visibility.PUBLIC)
+    return ProjectFactory(name=name, visibility=Visibility.PUBLIC, **fields)
 
 
 def names(records):
@@ -56,9 +56,11 @@ def kind_results(kind_name, term, user=None):
 class TestMatchingWordsMistypedOrCutShort:
     @pytest.fixture
     def projects(self):
+        # A portal ID is random letters and digits, and a search also reads it. Fixed
+        # IDs keep a short term such as "lt" from finding a project by chance.
         return [
-            public_project("Sediment cores of the northern lakes"),
-            public_project("Basalt flows"),
+            public_project("Sediment cores of the northern lakes", uuid="P-0001"),
+            public_project("Basalt flows", uuid="P-0002"),
         ]
 
     @pytest.mark.parametrize("term", ["sedim", "sedimnt", "SEDIMENT", "lakes cores"])
@@ -76,6 +78,11 @@ class TestMatchingWordsMistypedOrCutShort:
         found = listed(ProjectFilter, Project.all_objects.all(), "lt")
 
         assert names(found) == ["Basalt flows"]
+
+    def test_a_project_is_found_by_a_term_inside_its_portal_id(self):
+        project = public_project("Unrelated", uuid="P-ltx-0003")
+
+        assert project in listed(ProjectFilter, Project.all_objects.all(), "lt")
 
     def test_a_sample_is_found_by_its_local_id_cut_short(self):
         sample = ConcreteSampleFactory(

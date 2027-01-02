@@ -11,9 +11,11 @@ from types import SimpleNamespace
 import pytest
 import requests
 from bs4 import BeautifulSoup
+from django.apps import apps
 from django.contrib.sites.models import Site
 from django.core.management import call_command
 from django.core.signals import request_finished, request_started
+from django.db import OperationalError, connection
 
 from demo.factories import ExampleMeasurementFactory, RockSampleFactory
 from fairdm.contributors.models import Affiliation
@@ -60,10 +62,83 @@ def seed_session_data():
     call_command("sync_vocabularies", verbosity=0)
 
 
+def missing_from_database(connection):
+    """Name the columns and indexes the models declare and the database lacks.
+
+    A kept test database (``--reuse-db``) is built once and afterwards only gains
+    tables, so what a model has gained since, such as an index, is missing from it. A
+    test that reads the plan of a query then fails on the database, not on the code.
+
+    Args:
+        connection: The database connection to read.
+
+    Returns:
+        One entry for each missing part, such as ``"index sample_name_trgm"`` or
+        ``"column project_project.funding"``; empty when the database matches the
+        models.
+    """
+    missing = []
+    introspection = connection.introspection
+    with connection.cursor() as cursor:
+        for model in apps.get_models(include_auto_created=True):
+            if not model._meta.can_migrate(connection):
+                continue
+            table = model._meta.db_table
+            columns = {
+                column.name
+                for column in introspection.get_table_description(cursor, table)
+            }
+            missing += [
+                f"column {table}.{field.column}"
+                for field in model._meta.local_concrete_fields
+                if field.column not in columns
+            ]
+            constraints = introspection.get_constraints(cursor, table)
+            missing += [
+                f"index {index.name}"
+                for index in model._meta.indexes
+                if index.name not in constraints
+            ]
+    return missing
+
+
+def reset_kept_database():
+    """Empty every table, then write the session's data again.
+
+    A kept database still holds the rows a run left when it was stopped part way, for
+    instance inside a browser test, whose rows are committed. Every later run reads
+    them.
+    """
+    call_command("flush", interactive=False, verbosity=0, reset_sequences=False)
+    seed_session_data()
+
+
+@pytest.fixture(scope="session")
+def django_db_createdb(request, django_db_modify_db_settings, django_db_blocker):
+    """Rebuild a kept database that no longer matches the models, as ``--create-db``."""
+    if request.config.getvalue("create_db"):
+        return True
+    settings = connection.settings_dict
+    name = settings["NAME"]
+    settings["NAME"] = settings["TEST"].get("NAME") or f"test_{name}"
+    try:
+        with django_db_blocker.unblock():
+            connection.close()
+            return bool(missing_from_database(connection))
+    except OperationalError:
+        # There is no such database yet, so it is built from nothing.
+        return False
+    finally:
+        with django_db_blocker.unblock():
+            connection.close()
+        settings["NAME"] = name
+
+
 @pytest.fixture(scope="session")
 def django_db_setup(django_db_setup, django_db_blocker):
+    """Hand every worker a database that holds only the seed data."""
     with django_db_blocker.unblock():
-        seed_session_data()
+        reset_kept_database()
 
 
 @pytest.fixture
