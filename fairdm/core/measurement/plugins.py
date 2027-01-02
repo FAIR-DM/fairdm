@@ -310,4 +310,5 @@ class Overview(TypedOverviewPlugin):
 
 # `fairdm.core` is not an installed app, so plugin discovery does not reach its modules. This is
 # the last of the four record modules to load, so each record's overview stays first registered.
-import fairdm.core.editing  # noqa: E402, F401
+import fairdm.core.editing  # noqa: E402
+import fairdm.core.sample.adding  # noqa: E402, F401

@@ -52,6 +52,19 @@ from fairdm.registry import registry
 from fairdm.views import FairDMDeleteView, FairDMUpdateView
 
 
+def takes_request(form_class):
+    """Say whether a form's constructor names ``request`` or takes keyword arguments.
+
+    Args:
+        form_class: A form class.
+
+    Returns:
+        True when the form may be given the request.
+    """
+    parameters = inspect.signature(form_class).parameters.values()
+    return any(p.name == "request" or p.kind is p.VAR_KEYWORD for p in parameters)
+
+
 class RecordEditingPage(Plugin):
     """What every editing page shares: who may open it and where it leads afterwards.
 
@@ -263,8 +276,7 @@ class EditDetails(RecordEditingPage, FairDMUpdateView):
     def get_form_kwargs(self):
         """Pass the request to a form whose constructor names it or takes keyword arguments."""
         kwargs = super().get_form_kwargs()
-        parameters = inspect.signature(self.get_form_class()).parameters.values()
-        if any(p.name == "request" or p.kind is p.VAR_KEYWORD for p in parameters):
+        if takes_request(self.get_form_class()):
             kwargs["request"] = self.request
         return kwargs
 

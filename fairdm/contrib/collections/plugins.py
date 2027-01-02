@@ -40,6 +40,7 @@ from fairdm.core.dataset.plugins import dataset_records_visible
 from fairdm.core.measurement.filters import MeasurementFilter
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.project.models import Project
+from fairdm.core.sample.adding import add_sample_url
 from fairdm.core.sample.filters import SampleFilter
 from fairdm.core.sample.models import Sample
 from fairdm.core.sample.plugins import Overview as SampleOverview
@@ -529,7 +530,19 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
         context["holder"] = self.holder
         context["own_page"] = self.is_own_page()
         context.update(self.import_context())
+        context["add_sample_url"] = self.get_add_sample_url()
         return context
+
+    def get_add_sample_url(self):
+        """Give the address that adds a sample to the dataset, for a person who may add one.
+
+        Returns:
+            The address, or None on a page that is not a dataset's Samples tab or to a person
+            who may not add a sample to the dataset.
+        """
+        if self.holder != "dataset" or self.base_model is not Sample:
+            return None
+        return add_sample_url(self.request, self.base_object)
 
     def import_context(self):
         """Say where the Import button leads, for a person who may import here.
