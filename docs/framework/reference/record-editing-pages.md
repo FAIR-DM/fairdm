@@ -302,6 +302,11 @@ A measurement is added from a dataset's Measurements tab and from a sample's pag
 - **What it does**: Adds a measurement of the type the address names, with the form the type's registration builds (`ModelConfiguration.get_form_class`). From a dataset the `dataset` field is fixed to that dataset and the sample picker lists its samples first. From a sample the `sample` is chosen, and so is its dataset when the person may add to it. The dataset choices are the unpublished datasets the person may change. A refused value saves nothing and the form keeps what was entered. A valid measurement is saved, its page opens and the message `Added <name>.` is shown.
 - **Answers**: 404 for an address name that is not a registered measurement type.
 
+### {py:func}`~fairdm.core.measurement.adding.open_datasets`
+
+- **Signature**: `open_datasets(user)`
+- **Returns**: The datasets the person may change that are not published, which are the only ones a measurement is added to.
+
 ### {py:func}`~fairdm.core.measurement.adding.add_measurement_url`
 
 - **Signature**: `add_measurement_url(request, record)`

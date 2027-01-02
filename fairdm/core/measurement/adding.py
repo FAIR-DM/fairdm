@@ -157,7 +157,7 @@ class ChooseMeasurementType(AddingPage, FairDMTemplateView):
 
 @plugin_registry.register(Dataset, Sample, menu=False)
 class AddMeasurement(AddingPage, FairDMCreateView):
-    """Add a measurement of one registered type, with the form its registration builds."""
+    """Add a measurement of one registered type, with its registered form."""
 
     name = "add-measurement-type"
     url_path = "add-measurement/<slug:type>"
@@ -191,7 +191,7 @@ class AddMeasurement(AddingPage, FairDMCreateView):
         return registry.get_for_model(self.model).get_form_class()
 
     def get_form_kwargs(self):
-        """Start the measurement on the record the page belongs to, so the form validates it there."""
+        """Start the measurement on the page's record, so the form validates it there."""
         kwargs = super().get_form_kwargs()
         if self.sample is None:
             kwargs["instance"] = self.model(dataset=self.base_object)
@@ -202,14 +202,14 @@ class AddMeasurement(AddingPage, FairDMCreateView):
         return kwargs
 
     def get_form(self, form_class=None):
-        """Fix the dataset from a dataset, or offer the sample's dataset from a sample."""
+        """Fix the dataset, or offer the sample's dataset when starting from a sample."""
         form = super().get_form(form_class)
         datasets = open_datasets(self.request.user)
         if "dataset" in form.fields:
             field = form.fields["dataset"]
             field.queryset = field.queryset.filter(pk__in=datasets.values("pk"))
             if self.sample is None:
-                # The sample picker reads this field's value to list the dataset's samples first.
+                # The sample picker reads this value to list the dataset's samples first.
                 field.widget = HiddenInput()
                 field.disabled = True
             elif datasets.filter(pk=self.sample.dataset_id).exists():
