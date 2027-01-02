@@ -1,0 +1,4 @@
+### Added
+
+- A person who may change a dataset adds a sample to it from the dataset's page or its Samples tab with **Add a sample**. A portal with more than one registered sample type asks which to add, at `add-sample/` under the dataset, and the form of each type is at `add-sample/<type>/`. The form is the one the type's registration builds, less the dataset, which is the one the page belongs to. A valid sample is saved in the dataset and its page opens with a message that it was added. A refused value saves nothing, says what is wrong beside the field and keeps everything else entered.
+- A person who may not change the dataset is offered no **Add a sample** button, and is refused when they ask for the page: a visitor is sent to sign in, and a signed-in person gets a 403, or a 404 when they may not see the dataset. A published dataset takes no new sample, so it offers no button and refuses its editors too, as it refuses an import.
