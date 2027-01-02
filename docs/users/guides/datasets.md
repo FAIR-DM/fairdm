@@ -53,7 +53,7 @@ You can change the licence until the dataset is published. Settle it before then
 
 To find a record in your dataset, open its **Samples** or **Measurements** tab and choose the tab for the record's type. [Search, filter and sort](finding-records.md) the table as you would any list, and select a name to open the record.
 
-You add a sample with **Add a sample** on the dataset's page or its **Samples** tab, as [Samples](samples.md#add-samples) describes. You can't add a measurement one at a time through a form. You [import samples and measurements from a spreadsheet](importing-records.md) with **Import** on either tab, or **Import data** on the page of an empty dataset. You need the **Can edit** level to see those buttons, and a published dataset offers none of them.
+You add a sample with **Add a sample** on the dataset's page or its **Samples** tab, as [Samples](samples.md#add-samples) describes, and a measurement with **Add a measurement** on the dataset's **Measurements** tab, as [Measurements](measurements.md#add-measurements) describes. You [import samples and measurements from a spreadsheet](importing-records.md) with **Import** on either tab, or **Import data** on the page of an empty dataset. You need the **Can edit** level to see those buttons, and a published dataset offers none of them.
 
 Until your dataset is published, its records open only to people credited on it or on its project. Its own visibility decides who can open the dataset, whatever its project's visibility is. A visitor to a public dataset that isn't published sees no **Samples** or **Measurements** tab, and the counts and charts on its page leave the records out.
 

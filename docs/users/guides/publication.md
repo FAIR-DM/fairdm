@@ -56,7 +56,7 @@ Publishing also locks the dataset against three changes, because other people ma
 
 - **It stays public.** A published dataset can't be made private. The page refuses the change with **A published dataset stays public: other people may cite it. Only a granted takedown request can withdraw it.**
 - **Its records can't be deleted.** The samples and measurements of a published dataset have no delete option, and their delete page says they can't be deleted.
-- **Nothing more can be added to it.** A published dataset has no **Add a sample** or **Import** button, its add page answers that you may not use it, and **Undo this import** is no longer offered on its past imports. You can still read its past imports and download the type templates.
+- **Nothing more can be added to it.** A published dataset has no **Add a sample**, **Add a measurement** or **Import** button, its add page answers that you may not use it, and **Undo this import** is no longer offered on its past imports. You can still read its past imports and download the type templates.
 
 A dataset's project plays no part in this. A published dataset's records are open to everyone whether its project is public or private.
 

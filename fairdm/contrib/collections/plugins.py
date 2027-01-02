@@ -37,6 +37,7 @@ from fairdm.contrib.import_export.plugins import can_import, import_chooser
 from fairdm.contributors.models import Contributor
 from fairdm.core.dataset.models import Dataset
 from fairdm.core.dataset.plugins import dataset_records_visible
+from fairdm.core.measurement.adding import add_measurement_url
 from fairdm.core.measurement.filters import MeasurementFilter
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.project.models import Project
@@ -531,6 +532,7 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
         context["own_page"] = self.is_own_page()
         context.update(self.import_context())
         context["add_sample_url"] = self.get_add_sample_url()
+        context["add_measurement_url"] = self.get_add_measurement_url()
         return context
 
     def get_add_sample_url(self):
@@ -543,6 +545,17 @@ class RecordsTab(PrivateRecordNotFoundMixin, Plugin, DataTableView):
         if self.holder != "dataset" or self.base_model is not Sample:
             return None
         return add_sample_url(self.request, self.base_object)
+
+    def get_add_measurement_url(self):
+        """Give the address that adds a measurement, for a person who may add one.
+
+        Returns:
+            The address, or None on a page that is not a dataset's Measurements tab or
+            for a person who may not add a measurement to the dataset.
+        """
+        if self.holder != "dataset" or self.base_model is not Measurement:
+            return None
+        return add_measurement_url(self.request, self.base_object)
 
     def import_context(self):
         """Say where the Import button leads, for a person who may import here.

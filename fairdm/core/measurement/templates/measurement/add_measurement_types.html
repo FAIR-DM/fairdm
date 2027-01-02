@@ -1,0 +1,20 @@
+{% extends "page_view.html" %}
+{% load i18n %}
+{% comment %}
+  The page that asks which registered measurement type to add from a dataset or a sample. Each type
+  is a row with the link to its own form. Context: `types`, a list of dicts with `name`,
+  `description` and `url`.
+{% endcomment %}
+{% block page.content %}
+  <c-list label="{% translate 'Measurement types' %}">
+    {% for entry in types %}
+      <c-list.row class="items-center">
+        <div class="list-col-grow">
+          <div class="font-semibold">{{ entry.name }}</div>
+          {% if entry.description %}<p class="text-sm text-base-content/60">{{ entry.description }}</p>{% endif %}
+        </div>
+        <a class="btn btn-sm btn-primary" href="{{ entry.url }}" aria-label="{% blocktranslate with name=entry.name %}Add {{ name }}{% endblocktranslate %}">{% translate "Add" %}</a>
+      </c-list.row>
+    {% endfor %}
+  </c-list>
+{% endblock page.content %}

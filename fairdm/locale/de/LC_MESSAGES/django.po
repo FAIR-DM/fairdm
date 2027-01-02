@@ -11621,3 +11621,21 @@ msgstr "Das Portal hat keinen Probentyp mit diesem Namen."
 #, python-format
 msgid "Added %(name)s."
 msgstr "%(name)s wurde hinzugefügt."
+
+#: core/sample/templates/sample/sample_overview.html templates/record_lists/records.html
+#: core/measurement/adding.py
+msgid "Add a measurement"
+msgstr "Messung hinzufügen"
+
+#: core/measurement/adding.py
+#, python-format
+msgid "to %(record)s"
+msgstr "zu %(record)s"
+
+#: core/measurement/adding.py
+msgid "The portal registers no measurement type."
+msgstr "Das Portal registriert keinen Messungstyp."
+
+#: core/measurement/adding.py
+msgid "The portal has no measurement type of that name."
+msgstr "Das Portal hat keinen Messungstyp mit diesem Namen."
