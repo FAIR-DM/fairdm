@@ -29,6 +29,12 @@ A portal ID or a local ID only matches when you type it exactly. A near miss wou
 
 The count above the list says how many records match, or **No results** when nothing does.
 
+### How fast a search answers
+
+The first page of a search comes back within 2 seconds. That was measured on a portal holding 25,000 samples, the largest kind of list, searching by a name cut short, a name with a letter wrong, a local ID and a word no name holds. Smaller portals answer faster. A test in the suite repeats the measurement and fails when a search takes longer.
+
+The framework indexes the fields it searches for every kind of record. A field that a portal's own sample or measurement type adds to its search is not indexed, so searching it on a very large table is slower. Portal developers can index such a field: see the [portal developer guides](../../portal-developers/index.md).
+
 ## Filter a list
 
 Filters keep only the records you care about, such as the datasets under one licence or the people in one country.
