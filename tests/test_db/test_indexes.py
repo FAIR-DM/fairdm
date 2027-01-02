@@ -4,7 +4,7 @@ import pytest
 from django.db import connection
 from mvp.filters import SearchFilter
 
-from fairdm.contributors.models import Person
+from fairdm.contributors.models import Contributor
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.sample.models import Sample
 from fairdm.core.searching import SearchFields
@@ -28,7 +28,10 @@ class TestTrigramIndexes:
         searches = {
             Sample: SearchFields.sample,
             Measurement: SearchFields.measurement,
-            Person: SearchFields.person,
+            # A person's name fields sit on the contributor table. Searching through the
+            # person table adds a join whose own index scans change with the table's
+            # statistics, and would be counted as a field's.
+            Contributor: SearchFields.person,
         }
 
         unserved = {}

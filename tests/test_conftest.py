@@ -6,14 +6,21 @@ makes a test depend on the network without anyone noticing.
 """
 
 import pytest
+from django.db import connection
+from licensing.models import License
 from playwright.sync_api import expect
 
+from fairdm.core.project.models import Project
+from fairdm.core.sample.models import Sample
+from fairdm.factories import ProjectFactory
 from tests.conftest import (
     OFF_THIS_MACHINE,
     RequestsInFlight,
     _should_skip_browser_tests,
     answer_request,
+    missing_from_database,
     requires_browser,
+    reset_kept_database,
     wait_until,
     wait_until_still,
 )
@@ -119,3 +126,36 @@ class TestWaitUntilStill:
         wait_until_still(page)
 
         expect(page.locator("body")).not_to_have_class("htmx-request")
+
+
+@pytest.mark.django_db
+class TestMissingFromDatabase:
+    def test_a_database_built_from_the_current_models_lacks_nothing(self):
+        assert missing_from_database(connection) == []
+
+    def test_an_index_the_models_declare_and_the_database_lacks_is_named(self):
+        index = Sample._meta.indexes[0].name
+        with connection.cursor() as cursor:
+            cursor.execute(f'DROP INDEX "{index}"')
+
+        assert f"index {index}" in missing_from_database(connection)
+
+    def test_a_column_the_models_declare_and_the_database_lacks_is_named(self):
+        table = Project._meta.db_table
+        with connection.cursor() as cursor:
+            cursor.execute(f'ALTER TABLE "{table}" DROP COLUMN "funding"')
+
+        assert f"column {table}.funding" in missing_from_database(connection)
+
+
+@pytest.mark.django_db(transaction=True)
+class TestResetKeptDatabase:
+    def test_rows_an_earlier_run_left_are_removed_and_the_seed_data_is_back(
+        self, reseeded_after_flush
+    ):
+        ProjectFactory()
+
+        reset_kept_database()
+
+        assert not Project.all_objects.exists()
+        assert License.objects.exists()
