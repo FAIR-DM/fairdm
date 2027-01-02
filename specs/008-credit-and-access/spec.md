@@ -155,7 +155,9 @@ A principal investigator lets a new postdoc into a private dataset, raises them 
 10. **Given** a signed-in person who holds no level on a private record or above it and no portal role that reaches it, **When** they request the record, any of its tabs or any of its editing pages, **Then** they get the same answer as for a record that does not exist.
 11. **Given** a public project, or a public dataset in no private project, **When** anyone opens it, **Then** it opens whatever level they hold, and levels still decide who may change and manage it. A public dataset in a private project is US-18.
 
-### US-10 — A user managing a record sees that a level has not taken effect yet
+### US-10 — A user managing a record sees that a level has not taken effect yet — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1097
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/910
 
