@@ -42,7 +42,12 @@ def sync_contributor_identifier(self, identifier_pk: int) -> bool:
     Raises:
         requests.RequestException: The request failed, so Celery retries it.
     """
-    from .models import Contributor, ContributorIdentifier, WithheldProfile
+    from .models import (
+        Contributor,
+        ContributorIdentifier,
+        Organization,
+        WithheldProfile,
+    )
     from .services.registries import RegistryRateLimited, fetch_record
 
     try:
@@ -71,6 +76,9 @@ def sync_contributor_identifier(self, identifier_pk: int) -> bool:
         return False
 
     contributor = identifier.related.get_real_instance()
+    if isinstance(contributor, Organization) and not contributor.ror_sync:
+        logger.info(f"{identifier.value} does not follow ROR, so it was not synced")
+        return False
     try:
         data = fetch_record(address, headers=headers)
     except RegistryRateLimited as error:
@@ -107,6 +115,9 @@ def sync_contributor_identifier(self, identifier_pk: int) -> bool:
             )
             return False
         contributor = contributor.get_real_instance()
+        if isinstance(contributor, Organization) and not contributor.ror_sync:
+            logger.info(f"{identifier.value} stopped following ROR during the sync")
+            return False
         if registry == "ORCID":
             apply_orcid_record(data, contributor)
         else:
@@ -153,6 +164,8 @@ def apply_ror_record(data, organization):
 def refresh_all_contributors() -> int:
     """Queue a sync for up to 100 ORCID and ROR identifiers whose contributor is unsynced or older than 7 days.
 
+    An organisation whose place does not follow ROR is left out.
+
     Returns:
         The number of sync tasks queued.
     """
@@ -161,11 +174,15 @@ def refresh_all_contributors() -> int:
     from .models import ContributorIdentifier
 
     stale_threshold = timezone.now().date() - timedelta(days=7)
-    stale_identifiers = ContributorIdentifier.objects.filter(
-        type_id__in=[ORCID, ROR],
-    ).filter(
-        Q(related__last_synced__lt=stale_threshold)
-        | Q(related__last_synced__isnull=True)
+    stale_identifiers = (
+        ContributorIdentifier.objects.filter(
+            type_id__in=[ORCID, ROR],
+        )
+        .filter(
+            Q(related__last_synced__lt=stale_threshold)
+            | Q(related__last_synced__isnull=True)
+        )
+        .exclude(related__organizations__ror_sync=False)
     )
 
     count = 0

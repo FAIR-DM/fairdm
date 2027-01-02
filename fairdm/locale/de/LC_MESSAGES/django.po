@@ -1660,6 +1660,19 @@ msgid "Where the organization is, as a point in WGS 84."
 msgstr "Wo sich die Organisation befindet, als Punkt in WGS 84."
 
 #: contributors/models.py
+msgid "follows ROR"
+msgstr "folgt ROR"
+
+#: contributors/models.py
+msgid ""
+"Whether the weekly refresh keeps the city, country and map point in step "
+"with ROR. Saving a changed place on the editing page turns it off."
+msgstr ""
+"Ob die wöchentliche Aktualisierung Stadt, Land und Kartenpunkt mit ROR "
+"abgleicht. Wird ein geänderter Ort auf der Bearbeitungsseite gespeichert, "
+"wird sie ausgeschaltet."
+
+#: contributors/models.py
 msgid ""
 "An organization cannot be part of itself or of one of its own sub-"
 "organizations."
@@ -2245,6 +2258,17 @@ msgstr "Namen prüfen"
 msgid "Edit profile"
 msgstr "Profil bearbeiten"
 
+#: contributors/plugins/ror_sync.py
+msgid ""
+"ROR could not be reached, so the place is unchanged. Try again in a moment."
+msgstr ""
+"ROR war nicht erreichbar, der Ort bleibt unverändert. Versuchen Sie es in "
+"einem Moment erneut."
+
+#: contributors/plugins/ror_sync.py
+msgid "The place now follows ROR again."
+msgstr "Der Ort folgt wieder ROR."
+
 #: contributors/plugins/update.py
 msgid "Your changes were saved."
 msgstr "Ihre Änderungen wurden gespeichert."
@@ -2673,8 +2697,24 @@ msgid "Coming soon"
 msgstr "Demnächst verfügbar"
 
 #: contributors/templates/contributors/overview/organization.html
-msgid "Update from ROR"
-msgstr "Von ROR aktualisieren"
+msgid "Follows ROR"
+msgstr "Folgt ROR"
+
+#: contributors/templates/contributors/overview/organization.html
+msgid "The place follows ROR"
+msgstr "Der Ort folgt ROR"
+
+#: contributors/templates/contributors/overview/organization.html
+msgid "Set by hand, not from ROR"
+msgstr "Von Hand gesetzt, nicht von ROR"
+
+#: contributors/templates/contributors/overview/organization.html
+msgid "The place was set by hand and does not follow ROR"
+msgstr "Der Ort wurde von Hand gesetzt und folgt ROR nicht"
+
+#: contributors/templates/contributors/overview/organization.html
+msgid "Sync with ROR"
+msgstr "Mit ROR abgleichen"
 
 #: contributors/templates/contributors/overview/organization.html
 msgid "Request to join"

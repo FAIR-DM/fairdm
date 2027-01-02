@@ -460,6 +460,25 @@ class OrganizationProfileForm(ProfileForm):
         location = self.cleaned_data["location"]
         return location.point if location is not None else None
 
+    def save(self, commit=True):
+        """Save the organization, ending its following of ROR when the place changed.
+
+        A changed city, country or map point is a correction, so the weekly refresh
+        stops putting ROR's values back. Changing anything else leaves the setting as
+        it is, and so does an organization with no ROR ID.
+
+        Args:
+            commit: Whether to write the organization to the database.
+
+        Returns:
+            The organization.
+        """
+        if self.instance.follows_ror and {"city", "country", "location"} & set(
+            self.changed_data
+        ):
+            self.instance.ror_sync = False
+        return super().save(commit=commit)
+
     def clean(self):
         """Store the website first among the links, and no link twice.
 

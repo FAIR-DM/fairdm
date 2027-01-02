@@ -56,7 +56,7 @@ Delivered before this spec was written; described from the code in https://githu
 **Acceptance scenarios**
 
 1. **Given** an organisation open in the administration interface, **When** the page loads, **Then** its members are an editable list and its sub-organisations are listed.
-2. **Given** organisations selected in the list, **When** **Sync from ROR** is run, **Then** a fetch is queued for each that has a ROR ID, and the administrator is told how many.
+2. **Given** organisations selected in the list, **When** **Sync from ROR** is run, **Then** a fetch is queued for each that has a ROR ID and follows ROR, and the administrator is told how many.
 3. **Given** one organisation selected and a new owner chosen in the action bar, **When** **Transfer Ownership** is run by someone with `manage_organization` on it, **Then** the transfer happens. **Given** someone without it, **Then** it is refused.
 4. **Given** an organisation that has synced data from ROR, **When** it is opened, **Then** the fields that came from ROR are read-only there.
 
@@ -85,7 +85,7 @@ The owner or an administrator sees what the organisation's record still lacks, a
 
 **Acceptance scenarios**
 
-1. **Given** an owner or administrator on the page, **When** it is shown, **Then** they see a checklist (a ROR ID, a logo, the type, city and country, a description and a website, the logo and website marked optional) and a Manage menu with Edit details and Manage members working and Update from ROR not available yet. Nobody else sees either.
+1. **Given** an owner or administrator on the page, **When** it is shown, **Then** they see a checklist (a ROR ID, a logo, the type, city and country, a description and a website, the logo and website marked optional) and a Manage menu with Edit details and Manage members, and Sync with ROR while the place does not follow ROR. Nobody else sees either.
 2. **Given** an owner or administrator, **When** they follow Edit details, a checklist item or the prompt beside an empty description, **Then** they reach the editing page, at the field that fixes the item.
 3. **Given** changes saved, **When** they return to the page, **Then** they are told the change was saved, the new values show, and a project the organisation owns and its members' profiles show the new name and logo.
 4. **Given** the organisation itself or one beneath it chosen as parent, **When** it is saved, **Then** nothing is saved and the field says why. **Given** the parent cleared, **Then** the organisation is part of nothing and those beneath it are unchanged.
@@ -231,7 +231,7 @@ A reader wants to see what an organisation's members have produced over time, an
 
 - Saving or changing a ROR identifier queues `sync_contributor_identifier`. `refresh_all_contributors` queues up to 100 identifiers unsynced or older than seven days. The task stores the record through `record_fetch()` or the reason through `record_failed_fetch()`, the only writers of `sync_status`, `sync_error` and `last_synced`. It fills the organisation's `city`, `country` and `location` from the record's first location, and its name only when blank.
 - **Synchronisation is on or off for the whole organisation.** It is on by default for an organisation with a ROR ID. The weekly refresh writes only the place (`city`, `country`, `location`) and a blank name, so saving a changed city, country or map point on the editing page turns synchronisation off, and saving anything else leaves it on. While it is off, the refresh leaves the organisation untouched.
-- Only the organisation's managers see the state: a small synchronised or not-synchronised symbol next to the place on its page, with at most a short tooltip. While it is off, a manager is offered **Sync with ROR**, which puts back ROR's values for the place, turns synchronisation on and returns the organisation to the weekly refresh. It takes the place of the Manage menu's **Update from ROR**. The symbol's look is agreed with the maintainer before it is built (https://github.com/FAIR-DM/fairdm/issues/879).
+- Only the organisation's managers see the state: a small synchronised or not-synchronised symbol next to the place on its page, with at most a short tooltip. While it is off, a manager is offered **Sync with ROR**, which puts back ROR's values for the place, turns synchronisation on and returns the organisation to the weekly refresh. It is the one entry the Manage menu offers beyond Edit details and Manage members. `Organization.ror_sync` holds the switch, and `follows_ror` is true when the organisation has a ROR ID and the switch is on. The weekly refresh does not queue an organisation whose switch is off, and a sync that reaches one changes nothing. Sync with ROR asks ROR for the record again: when ROR does not answer, nothing changes and the manager is told.
 
 ### Pages and addresses
 
@@ -268,7 +268,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **Declining or removing a person removes their affiliation** rather than putting a false end date on it.
 - **The admin keeps its owner-only rule** for writing administrator affiliations; the portal follows the managers rule.
 - **The ROR ID is never typed into an editing page**; it comes from ROR when an organisation is added.
-- **Synchronisation with ROR is on or off for the whole organisation** (ruled 2026-12-16): "either you want to sync the record or you don't". Editing the place by hand turns it off, and Sync with ROR turns it back on. The code overwrites hand edits on every refresh until https://github.com/FAIR-DM/fairdm/issues/879 is built.
+- **Synchronisation with ROR is on or off for the whole organisation** (ruled 2026-12-16): "either you want to sync the record or you don't". Editing the place by hand turns it off, and Sync with ROR turns it back on.
 
 ## Out of scope
 

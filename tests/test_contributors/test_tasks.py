@@ -12,7 +12,7 @@ from django.utils import timezone
 from django_celery_beat.models import CrontabSchedule, PeriodicTask
 
 from fairdm.contributors.choices import SyncStatus
-from fairdm.contributors.models import ContributorIdentifier
+from fairdm.contributors.models import ContributorIdentifier, Organization
 from fairdm.contributors.receivers import REFRESH_TASK, seed_refresh_task
 from fairdm.contributors.services.registries import (
     RegistryRateLimited,
@@ -96,6 +96,37 @@ class TestRORSyncTask:
 
         organization.refresh_from_db()
         assert organization.name == "GFZ Helmholtz Centre for Geosciences"
+
+
+@pytest.mark.django_db
+class TestRORSyncSwitch:
+    # FS-005 US-13 scenario 3
+    def test_an_organization_that_does_not_follow_ror_is_left_untouched(
+        self, registry_network, recorded, organization, ror_identifier
+    ):
+        organization.city = "Hand Town"
+        organization.ror_sync = False
+        organization.save()
+        registry_network.answer(ROR_ADDRESS, recorded("ror-record"))
+
+        result = sync_contributor_identifier(ror_identifier.pk)
+
+        assert result is False
+        organization.refresh_from_db()
+        assert organization.city == "Hand Town"
+        assert not organization.synced_data
+        assert organization.last_synced is None
+
+    def test_the_weekly_refresh_does_not_queue_an_organization_that_does_not_follow_ror(
+        self, registry_network, recorded, organization, ror_identifier, orcid_identifier
+    ):
+        Organization.objects.filter(pk=organization.pk).update(ror_sync=False)
+        registry_network.answer(ORCID_ADDRESS, recorded("orcid-record"))
+
+        result = refresh_all_contributors()
+
+        assert result == 1
+        assert [call.url for call in registry_network.calls] == [ORCID_ADDRESS]
 
 
 @pytest.mark.django_db

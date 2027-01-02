@@ -52,3 +52,5 @@ As a superuser, open **Periodic Tasks**, then **Periodic tasks**. Check that **R
 The sync succeeded, but a person's name, biography or links still differ from their ORCID record, because a sync fills in a name only when it is blank and never touches the rest.
 
 Correct the profile by hand, as [People and profiles](../guides/people-and-profiles.md#correcting-a-profile) describes, or ask the person to once they have claimed it. For an organization, the sync updates its city, country and location, and its name only when blank. Its name, city and country are read-only once it holds synced data, so you correct a wrong name at ROR.
+
+If a city, country or point still differs from ROR's, its managers corrected the place by hand, and the sync leaves it alone from then on. They choose **Sync with ROR** from the **Manage** menu on the organization's page to take ROR's values back.

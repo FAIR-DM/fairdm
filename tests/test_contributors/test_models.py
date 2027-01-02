@@ -297,6 +297,30 @@ class TestOrganizationCreationAndValidation:
 
 
 @pytest.mark.django_db
+class TestFollowsRor:
+    # FS-005 US-13 scenario 1
+    @pytest.mark.parametrize(
+        ("has_ror_id", "ror_sync", "follows"),
+        [(True, True, True), (True, False, False), (False, True, False)],
+    )
+    def test_the_place_follows_ror_only_with_a_ror_id_and_the_setting_on(
+        self, organization, has_ror_id, ror_sync, follows
+    ):
+        if has_ror_id:
+            ContributorIdentifier.objects.create(
+                related=organization,
+                type_id=f"{IDENTIFIER_TYPES}/ror",
+                value="04z8jg394",
+            )
+        organization.ror_sync = ror_sync
+
+        assert organization.follows_ror is follows
+
+    def test_a_new_organization_has_synchronisation_on(self):
+        assert Organization.objects.create(name="Fresh Institute").ror_sync is True
+
+
+@pytest.mark.django_db
 class TestOrganizationFromRor:
     def test_creates_the_organization_from_its_ror_record(
         self, registry_network, recorded

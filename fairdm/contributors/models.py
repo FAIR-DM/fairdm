@@ -1578,6 +1578,8 @@ class Organization(Contributor):  # type: ignore[django-manager-missing]
         city: The city where the organisation is based.
         country: The country where the organisation is based.
         location: The point where the organisation is, in WGS 84.
+        ror_sync: Whether the city, country and map point follow ROR. The weekly refresh
+            leaves an organisation alone while it is off.
     """
 
     DEFAULT_IDENTIFIER = ROR
@@ -1647,6 +1649,26 @@ class Organization(Contributor):  # type: ignore[django-manager-missing]
         null=True,
         blank=True,
     )
+
+    ror_sync = models.BooleanField(
+        default=True,
+        verbose_name=_("follows ROR"),
+        help_text=_(
+            "Whether the weekly refresh keeps the city, country and map point in step "
+            "with ROR. Saving a changed place on the editing page turns it off."
+        ),
+    )
+
+    @property
+    def follows_ror(self) -> bool:
+        """Say whether the place follows ROR.
+
+        It does when the organisation has a ROR ID and ``ror_sync`` is on.
+
+        Returns:
+            True when the weekly refresh keeps the place in step with ROR.
+        """
+        return self.default_identifier is not None and self.ror_sync
 
     def domains(self):
         """Return the internet domains whose email addresses belong to the organization.
