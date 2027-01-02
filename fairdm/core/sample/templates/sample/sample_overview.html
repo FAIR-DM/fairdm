@@ -25,6 +25,11 @@
   samples), overview.people. Every other block is listed in `overview/page.html`.
 {% endcomment %}
 
+{% block overview.manage %}
+  {{ block.super }}
+  {% if add_measurement_url %}<a href="{{ add_measurement_url }}" class="btn btn-sm"><c-icon name="measurement" aria-hidden="true" only />{% translate "Add a measurement" %}</a>{% endif %}
+{% endblock overview.manage %}
+
 {% block overview.badges %}
   {% include "overview/includes/type_badge.html" with kind="sample" label=sample_type info=type_info id="about-sample-type" %}
   {% if status.variant %}

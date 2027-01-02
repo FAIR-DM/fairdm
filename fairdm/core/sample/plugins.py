@@ -133,6 +133,8 @@ class Overview(TypedOverviewPlugin):
 
     def get_context_data(self, **kwargs):
         """Add the sample and everything the overview page draws."""
+        # Read when asked: the adding pages import the editing pages, which import this.
+        from fairdm.core.measurement.adding import add_measurement_url
 
         context = super().get_context_data(**kwargs)
         sample = self.base_object
@@ -153,6 +155,7 @@ class Overview(TypedOverviewPlugin):
             {
                 "dataset_visible": dataset_visible,
                 "record": sample,
+                "add_measurement_url": add_measurement_url(self.request, sample),
                 "overview_icon": "sample",
                 "can_manage": has_perm(
                     self.request, "dataset.change_dataset", sample.dataset

@@ -13,9 +13,18 @@ A measurement is one result: a pH value, an XRF reading, a grain-size curve. Eac
 
 ## Add measurements
 
-You [import measurements from a spreadsheet](importing-records.md), one type to a file, and you can undo the whole import if something goes wrong.
+You add one measurement at a time on a form, or many at once from a spreadsheet. Adding one needs the **Can edit** level on a dataset that isn't [published](publication.md#once-its-published), because a published dataset takes no new measurement.
 
-You choose a type for every measurement when you import it. The types your portal offers are the kinds of measurement its community makes, and each adds the fields its result needs, such as a value, its uncertainty and its unit, or a detection limit. Where your portal describes a type, select the type's badge on a measurement's page to read about it, with the standard it follows and the protocol it cites.
+To add one measurement, select **Add a measurement** on a dataset's **Measurements** tab or on a sample's page. A portal with more than one measurement type asks which to add first. Then:
+
+1. Fill in the form. From a dataset, the dataset is already chosen and the form offers that dataset's samples first, and a sample from another dataset that you may see is accepted. From a sample, the sample is already chosen, and so is its dataset when you may add to it, otherwise you choose one of your datasets.
+2. Select **Save**.
+
+You land on the new measurement's page, with the message **Added** followed by its name. If a value is refused, you see the reason beside the field, nothing is saved, and everything else you entered is kept. Without the **Can edit** level you are offered no **Add a measurement** button, and the page itself answers that you may not use it.
+
+To add many, [import measurements from a spreadsheet](importing-records.md), one type to a file, and you can undo the whole import if something goes wrong.
+
+You choose a type for every measurement when you add or import it. The types your portal offers are the kinds of measurement its community makes, and each adds the fields its result needs, such as a value, its uncertainty and its unit, or a detection limit. Where your portal describes a type, select the type's badge on a measurement's page to read about it, with the standard it follows and the protocol it cites.
 
 Each row of your file names its sample in the [**Sample** column](../reference/import-file-columns.md), by the sample's **Local ID** when the sample is in the same dataset, or by its **Portal ID** when it's anywhere else. So import your samples before their measurements.
 

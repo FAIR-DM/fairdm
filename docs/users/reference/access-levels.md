@@ -23,7 +23,7 @@ For example, give the external examiner of a thesis **Can view** on the Lake Aur
 ## Can edit
 
 - On screen: **Also change this … and the data in it.**
-- What it allows: Everything **Can view** allows, and changing the record's details, descriptions, dates, identifiers and keywords. On a dataset, also adding a sample to it from its page, importing samples and measurements into it, opening its past imports and undoing an import. On a dataset or sample, also adding records under it through the API.
+- What it allows: Everything **Can view** allows, and changing the record's details, descriptions, dates, identifiers and keywords. On a dataset, also adding a sample or a measurement to it from its pages, importing samples and measurements into it, opening its past imports and undoing an import. On a dataset or sample, also adding records under it through the API.
 - What it doesn't: Changing who is credited, changing the record's visibility, moving it to another parent, or deleting it.
 
 For example, give the student who logs the cores **Can edit** on the dataset, so they can import each new batch of samples without being able to delete anything.

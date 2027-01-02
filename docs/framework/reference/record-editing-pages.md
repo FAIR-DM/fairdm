@@ -277,3 +277,33 @@ A sample is added to a dataset from the dataset's page and its Samples tab, thro
 
 - **Signature**: `takes_request(form_class)`
 - **Returns**: `True` when the form's constructor names `request` or takes keyword arguments, so a page passes the request only to a form that accepts it. `EditDetails` and `AddSample` use it.
+
+## Adding a measurement
+
+A measurement is added from a dataset's Measurements tab and from a sample's page, through two pages in `fairdm/core/measurement/adding.py` registered on both the dataset and the sample with `menu=False`. Researchers learn to use them from [the user guide on measurements](../../users/guides/measurements.md#add-measurements).
+
+| Class | Plugin name | Address of a dataset or a sample |
+|---|---|---|
+| {py:class}`~fairdm.core.measurement.adding.ChooseMeasurementType` | `add-measurement` | `/datasets/<uuid>/add-measurement/`, `/samples/<uuid>/add-measurement/` |
+| {py:class}`~fairdm.core.measurement.adding.AddMeasurement` | `add-measurement-type` | `.../add-measurement/<type>/` |
+
+`<type>` is the registered type's address name, which is its `get_slug()`. Both pages inherit {py:class}`~fairdm.core.measurement.adding.AddingPage`, which decides who may use them:
+
+- **From a dataset**: a person who may change it, while it is not published. A published dataset answers `REFUSED` to everyone, as it takes no import.
+- **From a sample**: a person who may open the sample and may change at least one unpublished dataset. Anyone who may not open the sample gets a 404.
+
+### {py:class}`~fairdm.core.measurement.adding.ChooseMeasurementType`
+
+- **What it does**: Lists the registered measurement types with the address of each one's form. It goes straight to the form when the portal registers one type, and answers 404 when it registers none.
+- **Context**: `types`, a list of dicts with `name`, `description` and `url`.
+
+### {py:class}`~fairdm.core.measurement.adding.AddMeasurement`
+
+- **What it does**: Adds a measurement of the type the address names, with the form the type's registration builds (`ModelConfiguration.get_form_class`). From a dataset the `dataset` field is fixed to that dataset and the sample picker lists its samples first. From a sample the `sample` is chosen, and so is its dataset when the person may add to it. The dataset choices are the unpublished datasets the person may change. A refused value saves nothing and the form keeps what was entered. A valid measurement is saved, its page opens and the message `Added <name>.` is shown.
+- **Answers**: 404 for an address name that is not a registered measurement type.
+
+### {py:func}`~fairdm.core.measurement.adding.add_measurement_url`
+
+- **Signature**: `add_measurement_url(request, record)`
+- **What it does**: Gives the address a dataset's Measurements tab and a sample's page draw as **Add a measurement**.
+- **Returns**: The address of `ChooseMeasurementType`, or `None` when the viewer may not add a measurement from the record or the portal registers no measurement type.
