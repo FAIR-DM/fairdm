@@ -1,13 +1,19 @@
 """Tests for Sample filtering and search functionality."""
 
+import time
+from io import StringIO
+
 import pytest
 from django.contrib.auth import get_user_model
 from django.contrib.contenttypes.models import ContentType
+from django.db import connection
 from django.test import RequestFactory
+from django.urls import reverse
 
 from demo.factories import RockSampleFactory
 from demo.filters import RockSampleFilter
 from demo.models import RockSample, WaterSample, XRFMeasurement
+from demo.seed.record_search import RecordSearchSeed
 from fairdm.core.models import Dataset, Sample
 from fairdm.core.sample.filters import SampleFilter, SampleFilterMixin
 from fairdm.core.vocabularies import DATE_TYPES, SAMPLE_STATUS
@@ -18,6 +24,22 @@ from fairdm.utils.choices import Visibility
 User = get_user_model()
 
 pytestmark = pytest.mark.django_db
+
+#: The longest the first page of a search may take, in seconds, as the user guide
+#: (``docs/users/guides/finding-records.md``) states it. Change both together.
+FIRST_PAGE_SECONDS = 2.0
+
+#: How many samples the portal holds when the time is measured, as the user guide
+#: states it.
+SAMPLE_COUNT = 25_000
+
+#: How many times each search is asked. The fastest answer counts, so a moment when
+#: the machine is busy with other tests does not fail a search that is fast.
+ATTEMPTS = 3
+
+#: Searches of the kinds a person types: a name cut short, a name with a letter
+#: wrong, a local ID, and a word that no name holds.
+TIMED_TERMS = ["Core sample 0501", "Core sampel 050123", "LC-050123", "granite"]
 
 
 def request_for(user):
@@ -238,4 +260,45 @@ class TestSampleFilterMixin:
     def test_the_toolbar_names_only_filters_the_mixin_declares(self):
         assert set(SampleFilterMixin.toolbar_filters) <= set(
             SampleFilterMixin.declared_filters
+        )
+
+
+@pytest.mark.slow
+class TestSampleSearchFirstPageTime:
+    """The first page of a search comes back within the time the user guide states.
+
+    The check reads the clock, not a query plan, so it holds however a test run is
+    split across workers.
+    """
+
+    @staticmethod
+    def fastest_first_page(client, term):
+        """Return the shortest time, in seconds, the first page of a search took."""
+        url = reverse("rocksample-list")
+        times = []
+        for _ in range(ATTEMPTS):
+            started = time.perf_counter()
+            response = client.get(url, {"q": term})
+            times.append(time.perf_counter() - started)
+            assert response.status_code == 200
+        return min(times)
+
+    def test_it_comes_back_within_the_stated_time(self, client):
+        RecordSearchSeed(stdout=StringIO()).large_dataset(count=SAMPLE_COUNT)
+        with connection.cursor() as cursor:
+            # What autovacuum does on a portal that has held the records a while.
+            cursor.execute("ANALYZE")
+
+        answers = {
+            term: self.fastest_first_page(client, term) for term in TIMED_TERMS
+        }
+
+        too_slow = {
+            term: f"{seconds:.2f} s"
+            for term, seconds in answers.items()
+            if seconds > FIRST_PAGE_SECONDS
+        }
+        assert not too_slow, (
+            f"Over the stated {FIRST_PAGE_SECONDS:g} s on {SAMPLE_COUNT:,} samples: "
+            f"{too_slow}"
         )

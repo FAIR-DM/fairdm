@@ -807,11 +807,14 @@ class OrganizationAdmin(admin.ModelAdmin):
 
     @admin.action(description="Sync from ROR")
     def sync_from_ror(self, request, queryset):
-        """Queue a ROR sync for each selected organisation that has a ROR identifier."""
+        """Queue a ROR sync for each selected organisation that has a ROR identifier.
+
+        An organisation whose place does not follow ROR is left out.
+        """
         from fairdm.contributors.tasks import sync_contributor_identifier
 
         synced_count = 0
-        for org in queryset:
+        for org in queryset.filter(ror_sync=True):
             ror_identifier = org.identifiers.filter(type_id=ROR).first()
 
             if ror_identifier:
@@ -827,7 +830,7 @@ class OrganizationAdmin(admin.ModelAdmin):
         else:
             self.message_user(
                 request,
-                "No organizations with ROR identifiers found.",
+                "No selected organization has a ROR identifier and follows ROR.",
                 level="warning",
             )
 

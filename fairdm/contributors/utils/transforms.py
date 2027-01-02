@@ -905,7 +905,8 @@ class RORTransform(BaseTransform[Organization]):
 
         Attempts to find an Organization matching the provided kwargs or with an
         identifier value matching the given ROR ID. If found and not recently synced
-        (or force=True), updates the Organization with latest ROR API data. If not
+        (or force=True), updates the Organization with latest ROR API data. An
+        Organization whose place does not follow ROR is returned as it is. If not
         found, creates a new Organization.
 
         Args:
@@ -927,7 +928,7 @@ class RORTransform(BaseTransform[Organization]):
         clean_id = cls.clean_ror_id(ror_id)
         try:
             obj = Organization.objects.get(Q(**kwargs) | Q(identifiers__value=clean_id))
-            if (
+            if obj.ror_sync and (
                 force
                 or not obj.last_synced
                 or obj.last_synced < timezone.now().date() - timedelta(days=1)

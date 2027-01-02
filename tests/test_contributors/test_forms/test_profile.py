@@ -795,6 +795,79 @@ class TestOrganizationProfileFormLocation:
         assert organization.location.equals(here)
 
 
+@pytest.fixture
+def followed(organization):
+    """An organization with a ROR ID, a place, and synchronisation on."""
+    ContributorIdentifier.objects.create(
+        related=organization,
+        type_id=f"{IDENTIFIER_TYPES}/ror",
+        value="04z8jg394",
+    )
+    organization.city = "Potsdam"
+    organization.country = "DE"
+    organization.location = Point(13.06566, 52.39886, srid=4326)
+    organization.save()
+    return organization
+
+
+def saved_place(organization, profile_data, **changes):
+    """Save the editing form with the stored place and ``changes``, then reload it."""
+    data = {
+        **profile_data,
+        "city": "Potsdam",
+        "country": "DE",
+        "location_first": "52.39886",
+        "location_second": "13.06566",
+        **changes,
+    }
+    form = OrganizationProfileForm(data, instance=organization)
+    assert form.is_valid(), form.errors
+    form.save()
+    organization.refresh_from_db()
+    return organization
+
+
+@pytest.mark.django_db
+class TestOrganizationProfileFormRorSync:
+    # FS-005 US-13 scenario 2
+    @pytest.mark.parametrize(
+        "change",
+        [
+            {"city": "Berlin"},
+            {"country": "FR"},
+            {"location_first": "48.9353", "location_second": "8.4021"},
+        ],
+        ids=["city", "country", "map point"],
+    )
+    def test_saving_a_changed_place_turns_synchronisation_off(
+        self, followed, organization_profile_data, change
+    ):
+        saved = saved_place(followed, organization_profile_data, **change)
+
+        assert saved.ror_sync is False
+
+    def test_saving_anything_else_leaves_synchronisation_on(
+        self, followed, organization_profile_data
+    ):
+        saved = saved_place(
+            followed,
+            organization_profile_data,
+            name="Renamed Institute",
+            profile="A new description.",
+        )
+
+        assert saved.name == "Renamed Institute"
+        assert saved.ror_sync is True
+
+    def test_an_organization_without_a_ror_id_keeps_the_default_when_its_place_changes(
+        self, organization, organization_profile_data
+    ):
+        saved = saved_place(organization, organization_profile_data, city="Berlin")
+
+        assert saved.city == "Berlin"
+        assert saved.ror_sync is True
+
+
 @pytest.mark.django_db
 class TestOrganizationProfileParentField:
     def test_the_chosen_parent_is_saved(

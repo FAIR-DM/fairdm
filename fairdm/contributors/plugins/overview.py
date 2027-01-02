@@ -17,6 +17,7 @@ from fairdm.core.plugins import OverviewPlugin
 
 from ..models import Contributor
 from ..profiles import active_then_recent, checklist, fill_slots, ranked_shares
+from .ror_sync import SyncWithRor
 from .update import Update
 
 
@@ -35,7 +36,7 @@ class Overview(FormatRedirectMixin, OverviewPlugin):
     """
 
     url_path = None
-    extra_views = [Update]
+    extra_views = [Update, SyncWithRor]
     collaborators_shown = 18
     records_shown = 5
     member_slots = 10
@@ -211,6 +212,26 @@ class Overview(FormatRedirectMixin, OverviewPlugin):
 
     # ------------------------------------------------------------ organization
 
+    def get_ror_sync(self, organization, can_manage):
+        """Say whether the place follows ROR, and where Sync with ROR is posted.
+
+        Args:
+            organization: The organization the page is about.
+            can_manage: Whether the viewer keeps its record.
+
+        Returns:
+            None for anyone but a manager and for an organization with no ROR ID, else
+            whether it follows ROR and the address of the action.
+        """
+        if not can_manage or organization.default_identifier is None:
+            return None
+        return {
+            "on": organization.ror_sync,
+            "url": safe_reverse(
+                "contributor:overview-sync-with-ror", uuid=organization.uuid
+            ),
+        }
+
     def get_organization_context(self):
         """Everything the organization page draws."""
         organization = self.base_object
@@ -250,6 +271,7 @@ class Overview(FormatRedirectMixin, OverviewPlugin):
                 "hierarchy": organization.get_hierarchy(),
                 "location_text": organization.get_location_display(),
                 "has_map": organization.location is not None,
+                "ror_sync": self.get_ror_sync(organization, can_manage),
             }
         )
         if can_manage:

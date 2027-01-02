@@ -624,11 +624,15 @@ def _join_actions(page):
 
 
 def _management_menu(page):
-    return [
-        item
-        for item in page.select("li.menu-disabled")
-        if item.find_parent(attrs={"data-card": True}) is None
-    ]
+    """The entries of the Manage menu outside every card, none without such a menu."""
+    for menu in page.select("ul.menu"):
+        if (
+            menu.find_parent(attrs={"data-card": True}) is None
+            and menu.select_one("a[href$='/update/']")
+            and menu.select_one("a[href$='/people/']")
+        ):
+            return menu.find_all("li", recursive=False)
+    return []
 
 
 def _join(organization, name, kind=Affiliation.MembershipType.MEMBER, **kwargs):
@@ -1015,10 +1019,9 @@ class TestOrganizationOverview:
             organization.get_absolute_url(), viewer=keeper_world.admin
         )
 
-        disabled = _management_menu(page)
-        menu = disabled[0].find_parent("ul")
-        entries = menu.find_all("li", recursive=False)
-        assert len(disabled) == len(entries) - 2
+        entries = _management_menu(page)
+        menu = entries[0].find_parent("ul")
+        assert len(entries) == 2
         assert [a["href"] for a in menu.select("a[href]")] == [
             organization.get_update_url(),
             reverse(
@@ -1435,3 +1438,73 @@ class TestCommunityManagerOverview:
 
             assert page.select(f"a[href^='{contributor.get_update_url()}']") == []
             assert response.context["can_edit"] is False
+
+
+def ror_organization(ror_sync=True, **kwargs):
+    """An organization with a ROR ID whose place follows ROR or not."""
+    organization = OrganizationFactory(ror_sync=ror_sync, **kwargs)
+    ContributorIdentifier.objects.create(
+        related=organization,
+        type_id=f"{IDENTIFIER_TYPES}/ror",
+        value="04z8jg394",
+    )
+    return organization
+
+
+@pytest.mark.django_db
+class TestOrganizationRorSync:
+    # FS-005 US-13 scenario 4
+    @pytest.mark.parametrize(("ror_sync", "state"), [(True, "on"), (False, "off")])
+    def test_a_manager_sees_whether_the_place_follows_ror(
+        self, get_page, ror_sync, state
+    ):
+        organization = ror_organization(ror_sync=ror_sync, city="Potsdam")
+        manager = _join(organization, "Manager", Affiliation.MembershipType.ADMIN)
+
+        _, page = get_page(organization.get_absolute_url(), viewer=manager)
+
+        (symbol,) = page.select("[data-ror-sync]")
+        assert symbol["data-ror-sync"] == state
+
+    @pytest.mark.parametrize("who", ["visitor", "member"])
+    def test_a_visitor_or_a_member_sees_no_symbol_and_no_action(self, get_page, who):
+        organization = ror_organization(ror_sync=False, city="Potsdam")
+        member = _join(organization, "Member", Affiliation.MembershipType.MEMBER)
+
+        _, page = get_page(
+            organization.get_absolute_url(),
+            viewer=member if who == "member" else None,
+        )
+
+        assert page.select("[data-ror-sync]") == []
+        assert page.select("button[form='ror-sync-form']") == []
+
+    def test_an_organization_without_a_ror_id_shows_a_manager_no_symbol_and_no_action(
+        self, get_page
+    ):
+        organization = OrganizationFactory(city="Potsdam")
+        manager = _join(organization, "Manager", Affiliation.MembershipType.OWNER)
+
+        _, page = get_page(organization.get_absolute_url(), viewer=manager)
+
+        assert page.select("[data-ror-sync]") == []
+        assert page.select("button[form='ror-sync-form']") == []
+
+    # FS-005 US-13 scenario 5
+    @pytest.mark.parametrize(("ror_sync", "offered"), [(False, True), (True, False)])
+    def test_a_manager_is_offered_sync_with_ror_only_while_it_is_off(
+        self, get_page, ror_sync, offered
+    ):
+        organization = ror_organization(ror_sync=ror_sync, city="Potsdam")
+        manager = _join(organization, "Manager", Affiliation.MembershipType.ADMIN)
+
+        _, page = get_page(organization.get_absolute_url(), viewer=manager)
+
+        assert bool(page.select("button[form='ror-sync-form']")) is offered
+        if offered:
+            (form,) = page.select("form#ror-sync-form")
+            assert form["method"] == "post"
+            assert form["action"] == reverse(
+                "contributor:overview-sync-with-ror",
+                kwargs={"uuid": organization.uuid},
+            )
