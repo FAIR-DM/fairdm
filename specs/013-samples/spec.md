@@ -129,7 +129,9 @@ A researcher who entered a sample twice deletes the copy from the last line of i
 5. **Given** a sample and the measurements made on it deleted in one operation, such as when their dataset is deleted, **When** it runs, **Then** both go. **Given** a dataset whose sample is measured in another dataset, **Then** deleting the dataset is refused (FS-012).
 6. **Given** a sample deleted, **When** the deletion completes, **Then** the person lands on the dataset it belonged to, or on the list of datasets when they may not open that dataset.
 
-### US-10 — A user on a dataset's team adds a sample from the portal's pages
+### US-10 — A user on a dataset's team adds a sample from the portal's pages — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1093
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/896
 
