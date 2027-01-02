@@ -1,10 +1,10 @@
 """The pages that add a measurement from a dataset or a sample in the portal.
 
-``add-measurement/`` under a dataset or a sample asks which registered measurement type to
-add, and ``add-measurement/<type>/`` is the form of one type. Opened from a dataset, the
-form has the dataset set and no choice of one. Opened from a sample, it has the sample chosen
-and the sample's dataset chosen too, where the person may add to it. A published dataset takes
-no new measurement, as it takes no import.
+``add-measurement/`` under a dataset or a sample asks which registered measurement
+type to add, and ``add-measurement/<type>/`` is the form of one type. Opened from a
+dataset, the form has the dataset set and no choice of one. Opened from a sample, it
+has the sample chosen and the sample's dataset chosen too, where the person may add
+to it. A published dataset takes no new measurement, as it takes no import.
 """
 
 from typing import ClassVar
@@ -54,7 +54,7 @@ def open_datasets(user):
 
 
 def add_measurement_url(request, record):
-    """Give the address that adds a measurement from a dataset or a sample, for someone who may use it.
+    """Give the address that adds a measurement, for someone who may use it.
 
     Args:
         request: The current request.
@@ -74,9 +74,10 @@ def add_measurement_url(request, record):
 class AddingPage(RecordEditingPage):
     """What both pages share: who may add, whichever record they start from.
 
-    Someone may add from a dataset when they may change it and it is not published, and from
-    a sample when they may see it and may add to some dataset. A published dataset is refused
-    to everyone, so a person who may change it is offered no way to add to it.
+    Someone may add from a dataset when they may change it and it is not published,
+    and from a sample when they may see it and may add to some dataset. A published
+    dataset is refused to everyone, so a person who may change it is offered no way
+    to add to it.
     """
 
     access: ClassVar[str] = "change"
@@ -84,7 +85,7 @@ class AddingPage(RecordEditingPage):
 
     @classmethod
     def verdict(cls, request, record, may_see=None):
-        """Decide what the viewer is told, by the kind of record the page starts from."""
+        """Decide what the viewer is told, by the kind of record the page is on."""
         if RecordAccess(record).model is Dataset:
             verdict = super().verdict(request, record, may_see)
             if verdict == cls.OPEN and record.published:
@@ -191,7 +192,7 @@ class AddMeasurement(AddingPage, FairDMCreateView):
         return registry.get_for_model(self.model).get_form_class()
 
     def get_form_kwargs(self):
-        """Start the measurement on the page's record, so the form validates it there."""
+        """Start the measurement on the page's record, so the form checks it there."""
         kwargs = super().get_form_kwargs()
         if self.sample is None:
             kwargs["instance"] = self.model(dataset=self.base_object)
@@ -202,14 +203,14 @@ class AddMeasurement(AddingPage, FairDMCreateView):
         return kwargs
 
     def get_form(self, form_class=None):
-        """Fix the dataset, or offer the sample's dataset when starting from a sample."""
+        """Fix the dataset, or offer the sample's dataset from a sample."""
         form = super().get_form(form_class)
         datasets = open_datasets(self.request.user)
         if "dataset" in form.fields:
             field = form.fields["dataset"]
             field.queryset = field.queryset.filter(pk__in=datasets.values("pk"))
             if self.sample is None:
-                # The sample picker reads this value to list the dataset's samples first.
+                # The sample picker reads this to list the dataset's samples first.
                 field.widget = HiddenInput()
                 field.disabled = True
             elif datasets.filter(pk=self.sample.dataset_id).exists():
