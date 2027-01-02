@@ -1603,6 +1603,25 @@ Bases: {py:obj}`fairdm.contributors.models.Contributor`
 
 ````
 
+````{py:attribute} ror_sync
+:canonical: fairdm.contributors.models.Organization.ror_sync
+:value: >
+   'BooleanField(...)'
+
+```{autodoc2-docstring} fairdm.contributors.models.Organization.ror_sync
+```
+
+````
+
+````{py:property} follows_ror
+:canonical: fairdm.contributors.models.Organization.follows_ror
+:type: bool
+
+```{autodoc2-docstring} fairdm.contributors.models.Organization.follows_ror
+```
+
+````
+
 ````{py:method} domains()
 :canonical: fairdm.contributors.models.Organization.domains
 

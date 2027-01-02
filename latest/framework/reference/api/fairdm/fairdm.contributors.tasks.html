@@ -515,6 +515,7 @@ organization: The organization it belongs to.</p>
 <dt class="sig sig-object py" id="fairdm.contributors.tasks.refresh_all_contributors">
 <span class="sig-name descname"><span class="pre">refresh_all_contributors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" aria-label="Link to this definition: refresh_all_contributors" href="#fairdm.contributors.tasks.refresh_all_contributors" title="Link to this definition">¶</a></dt>
 <dd><p>Queue a sync for up to 100 ORCID and ROR identifiers whose contributor is unsynced or older than 7 days.</p>
+<p>An organisation whose place does not follow ROR is left out.</p>
 <p>Returns:
 The number of sync tasks queued.</p>
 </dd></dl>

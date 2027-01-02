@@ -414,6 +414,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#lat"><code class="docutils literal notranslate"><span class="pre">lat</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#lon"><code class="docutils literal notranslate"><span class="pre">lon</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-location-display"><code class="docutils literal notranslate"><span class="pre">get_location_display()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#follows-ror"><code class="docutils literal notranslate"><span class="pre">follows_ror</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#summary"><code class="docutils literal notranslate"><span class="pre">summary</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#icon"><code class="docutils literal notranslate"><span class="pre">icon()</span></code></a></li>
 </ul>
@@ -532,6 +533,12 @@ commentsRunWhenDOMLoaded(addUtterances);
 <td><p>Yes, yes</p></td>
 <td><p>Where the organization is, as a point in WGS 84.</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ror_sync</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BooleanField</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>No, no</p></td>
+<td><p>Whether the weekly refresh keeps the city, country and map point in step with ROR. Saving a changed place on the editing page turns it off.</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -616,6 +623,15 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><p><strong>What it does</strong>: Joins the city and the country name with a comma.</p></li>
 <li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">str</span></code>, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when both are empty.</p></li>
 </ul>
+</section>
+<section id="follows-ror">
+<span id="follows_ror"></span><h3><code class="docutils literal notranslate"><span class="pre">follows_ror</span></code><a class="headerlink" aria-label="Link to this heading: follows_ror" href="#follows-ror" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">follows_ror</span></code>, a property.</p></li>
+<li><p><strong>What it does</strong>: Says whether the place follows ROR. It does when the organization has a ROR ID and <code class="docutils literal notranslate"><span class="pre">ror_sync</span></code> is on. An organization without a ROR ID has nothing to follow, and the page shows it no symbol and no <strong>Sync with ROR</strong> action.</p></li>
+<li><p><strong>Returns</strong>: A <code class="docutils literal notranslate"><span class="pre">bool</span></code>.</p></li>
+</ul>
+<p>The weekly refresh queues an organization only while <code class="docutils literal notranslate"><span class="pre">ror_sync</span></code> is on, and a sync that reaches one with it off changes nothing. The organization’s editing page turns it off when a manager saves a changed city, country or map point, and <strong>Sync with ROR</strong> on the organization’s page fetches ROR’s record again, sets the city, country and map point from it and turns <code class="docutils literal notranslate"><span class="pre">ror_sync</span></code> on. <strong>Sync with ROR</strong> is <code class="docutils literal notranslate"><span class="pre">SyncWithRor</span></code>, an additional view of the overview plugin that takes a form post from an owner or an administrator of an organization that has a ROR ID, and answers 405 to a plain visit. Changing the place from code does not change <code class="docutils literal notranslate"><span class="pre">ror_sync</span></code>.</p>
 </section>
 <section id="summary">
 <h3><code class="docutils literal notranslate"><span class="pre">summary</span></code><a class="headerlink" aria-label="Link to this heading: summary" href="#summary" title="Link to this heading">¶</a></h3>
@@ -926,7 +942,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <span id="from_ror"></span><h3><code class="docutils literal notranslate"><span class="pre">from_ror()</span></code><a class="headerlink" aria-label="Link to this heading: from_ror()" href="#from-ror" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p><strong>Signature</strong>: <code class="docutils literal notranslate"><span class="pre">from_ror(ror)</span></code>, a class method.</p></li>
-<li><p><strong>What it does</strong>: Creates or updates an organization from a ROR record. A new identifier queues its own sync.</p></li>
+<li><p><strong>What it does</strong>: Creates or updates an organization from a ROR record. A new identifier queues its own sync. An organization held with <code class="docutils literal notranslate"><span class="pre">ror_sync</span></code> off is returned as it is, without asking ROR.</p></li>
 <li><p><strong>Accepts</strong>: <code class="docutils literal notranslate"><span class="pre">ror</span></code>, a ROR address such as <code class="docutils literal notranslate"><span class="pre">https://ror.org/04aj4c181</span></code>.</p></li>
 <li><p><strong>Returns</strong>: An <code class="docutils literal notranslate"><span class="pre">Organization</span></code>.</p></li>
 </ul>
@@ -1034,6 +1050,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#lat"><code class="docutils literal notranslate"><span class="pre">lat</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#lon"><code class="docutils literal notranslate"><span class="pre">lon</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#get-location-display"><code class="docutils literal notranslate"><span class="pre">get_location_display()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#follows-ror"><code class="docutils literal notranslate"><span class="pre">follows_ror</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#summary"><code class="docutils literal notranslate"><span class="pre">summary</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#icon"><code class="docutils literal notranslate"><span class="pre">icon()</span></code></a></li>
 </ul>

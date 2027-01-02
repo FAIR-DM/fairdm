@@ -849,7 +849,8 @@ org: The Organization to update; it is not saved</p>
 <dd><p>Update an existing Organization or create a new one using ROR data.</p>
 <p>Attempts to find an Organization matching the provided kwargs or with an
 identifier value matching the given ROR ID. If found and not recently synced
-(or force=True), updates the Organization with latest ROR API data. If not
+(or force=True), updates the Organization with latest ROR API data. An
+Organization whose place does not follow ROR is returned as it is. If not
 found, creates a new Organization.</p>
 <p>Args:
 ror_id: The ROR identifier to fetch data for

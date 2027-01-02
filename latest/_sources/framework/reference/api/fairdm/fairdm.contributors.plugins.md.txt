@@ -18,6 +18,7 @@ fairdm.contributors.plugins.person
 fairdm.contributors.plugins.tab_people
 fairdm.contributors.plugins.overview
 fairdm.contributors.plugins.tab_organizations
+fairdm.contributors.plugins.ror_sync
 fairdm.contributors.plugins.tab_credits
 fairdm.contributors.plugins.address
 fairdm.contributors.plugins.organisation

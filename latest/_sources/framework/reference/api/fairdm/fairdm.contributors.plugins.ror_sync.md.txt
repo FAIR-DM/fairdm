@@ -1,0 +1,85 @@
+# {py:mod}`fairdm.contributors.plugins.ror_sync`
+
+```{py:module} fairdm.contributors.plugins.ror_sync
+```
+
+```{autodoc2-docstring} fairdm.contributors.plugins.ror_sync
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`SyncWithRor <fairdm.contributors.plugins.ror_sync.SyncWithRor>`
+  - ```{autodoc2-docstring} fairdm.contributors.plugins.ror_sync.SyncWithRor
+    :summary:
+    ```
+````
+
+### API
+
+`````{py:class} SyncWithRor(**kwargs)
+:canonical: fairdm.contributors.plugins.ror_sync.SyncWithRor
+
+Bases: {py:obj}`fairdm.plugins.Plugin`, {py:obj}`django.views.View`
+
+```{autodoc2-docstring} fairdm.contributors.plugins.ror_sync.SyncWithRor
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.contributors.plugins.ror_sync.SyncWithRor.__init__
+```
+
+````{py:attribute} url_path
+:canonical: fairdm.contributors.plugins.ror_sync.SyncWithRor.url_path
+:value: >
+   'sync-with-ror'
+
+```{autodoc2-docstring} fairdm.contributors.plugins.ror_sync.SyncWithRor.url_path
+```
+
+````
+
+````{py:attribute} http_method_names
+:canonical: fairdm.contributors.plugins.ror_sync.SyncWithRor.http_method_names
+:value: >
+   ['post']
+
+```{autodoc2-docstring} fairdm.contributors.plugins.ror_sync.SyncWithRor.http_method_names
+```
+
+````
+
+````{py:method} check(request, contributor)
+:canonical: fairdm.contributors.plugins.ror_sync.SyncWithRor.check
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.contributors.plugins.ror_sync.SyncWithRor.check
+```
+
+````
+
+````{py:method} post(request, *args, **kwargs)
+:canonical: fairdm.contributors.plugins.ror_sync.SyncWithRor.post
+
+```{autodoc2-docstring} fairdm.contributors.plugins.ror_sync.SyncWithRor.post
+```
+
+````
+
+````{py:method} put_back(request, organization, ror_id)
+:canonical: fairdm.contributors.plugins.ror_sync.SyncWithRor.put_back
+
+```{autodoc2-docstring} fairdm.contributors.plugins.ror_sync.SyncWithRor.put_back
+```
+
+````
+
+`````

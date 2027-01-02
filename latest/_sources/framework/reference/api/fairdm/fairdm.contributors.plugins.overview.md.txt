@@ -143,6 +143,14 @@ Bases: {py:obj}`fairdm.contrib.formats.negotiation.FormatRedirectMixin`, {py:obj
 
 ````
 
+````{py:method} get_ror_sync(organization, can_manage)
+:canonical: fairdm.contributors.plugins.overview.Overview.get_ror_sync
+
+```{autodoc2-docstring} fairdm.contributors.plugins.overview.Overview.get_ror_sync
+```
+
+````
+
 ````{py:method} get_organization_context()
 :canonical: fairdm.contributors.plugins.overview.Overview.get_organization_context
 

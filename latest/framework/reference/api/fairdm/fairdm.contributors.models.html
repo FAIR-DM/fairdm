@@ -600,6 +600,8 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Organization.city"><code class="docutils literal notranslate"><span class="pre">Organization.city</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Organization.country"><code class="docutils literal notranslate"><span class="pre">Organization.country</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Organization.location"><code class="docutils literal notranslate"><span class="pre">Organization.location</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Organization.ror_sync"><code class="docutils literal notranslate"><span class="pre">Organization.ror_sync</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Organization.follows_ror"><code class="docutils literal notranslate"><span class="pre">Organization.follows_ror</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Organization.domains"><code class="docutils literal notranslate"><span class="pre">Organization.domains()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Organization.has_email_at"><code class="docutils literal notranslate"><span class="pre">Organization.has_email_at()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Organization.lat"><code class="docutils literal notranslate"><span class="pre">Organization.lat</span></code></a></li>
@@ -1997,7 +1999,9 @@ members: The people affiliated with the organisation.
 parent: The organisation this one is part of.
 city: The city where the organisation is based.
 country: The country where the organisation is based.
-location: The point where the organisation is, in WGS 84.</p>
+location: The point where the organisation is, in WGS 84.
+ror_sync: Whether the city, country and map point follow ROR. The weekly refresh
+leaves an organisation alone while it is off.</p>
 <p class="rubric">Initialization</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="fairdm.contributors.models.Organization.DEFAULT_IDENTIFIER">
@@ -2051,6 +2055,21 @@ location: The point where the organisation is, in WGS 84.</p>
 <dt class="sig sig-object py" id="fairdm.contributors.models.Organization.location">
 <span class="sig-name descname"><span class="pre">location</span></span><a class="headerlink" aria-label="Link to this definition: location" href="#fairdm.contributors.models.Organization.location" title="Link to this definition">¶</a></dt>
 <dd><p>‘PointField(…)’</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="fairdm.contributors.models.Organization.ror_sync">
+<span class="sig-name descname"><span class="pre">ror_sync</span></span><a class="headerlink" aria-label="Link to this definition: ror_sync" href="#fairdm.contributors.models.Organization.ror_sync" title="Link to this definition">¶</a></dt>
+<dd><p>‘BooleanField(…)’</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fairdm.contributors.models.Organization.follows_ror">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">follows_ror</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></span><a class="headerlink" aria-label="Link to this definition: follows_ror" href="#fairdm.contributors.models.Organization.follows_ror" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether the place follows ROR.</p>
+<p>It does when the organisation has a ROR ID and <code class="docutils literal notranslate"><span class="pre">ror_sync</span></code> is on.</p>
+<p>Returns:
+True when the weekly refresh keeps the place in step with ROR.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -2986,6 +3005,8 @@ details: Extra structured details.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Organization.city"><code class="docutils literal notranslate"><span class="pre">Organization.city</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Organization.country"><code class="docutils literal notranslate"><span class="pre">Organization.country</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Organization.location"><code class="docutils literal notranslate"><span class="pre">Organization.location</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Organization.ror_sync"><code class="docutils literal notranslate"><span class="pre">Organization.ror_sync</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Organization.follows_ror"><code class="docutils literal notranslate"><span class="pre">Organization.follows_ror</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Organization.domains"><code class="docutils literal notranslate"><span class="pre">Organization.domains()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Organization.has_email_at"><code class="docutils literal notranslate"><span class="pre">Organization.has_email_at()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.models.Organization.lat"><code class="docutils literal notranslate"><span class="pre">Organization.lat</span></code></a></li>

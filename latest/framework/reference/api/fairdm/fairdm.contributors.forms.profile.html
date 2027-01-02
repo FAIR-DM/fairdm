@@ -469,6 +469,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.profile.OrganizationProfileForm.sections"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.sections</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.profile.OrganizationProfileForm.parent_choices"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.parent_choices()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.profile.OrganizationProfileForm.clean_location"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.clean_location()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.profile.OrganizationProfileForm.save"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.save()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.profile.OrganizationProfileForm.clean"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.clean()</span></code></a></li>
 </ul>
 </li>
@@ -875,6 +876,19 @@ organizations the person keeps the record of, and the parent already stored.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contributors.forms.profile.OrganizationProfileForm.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">commit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: save" href="#fairdm.contributors.forms.profile.OrganizationProfileForm.save" title="Link to this definition">¶</a></dt>
+<dd><p>Save the organization, ending its following of ROR when the place changed.</p>
+<p>A changed city, country or map point is a correction, so the weekly refresh
+stops putting ROR’s values back. Changing anything else leaves the setting as
+it is, and so does an organization with no ROR ID.</p>
+<p>Args:
+commit: Whether to write the organization to the database.</p>
+<p>Returns:
+The organization.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contributors.forms.profile.OrganizationProfileForm.clean">
 <span class="sig-name descname"><span class="pre">clean</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: clean" href="#fairdm.contributors.forms.profile.OrganizationProfileForm.clean" title="Link to this definition">¶</a></dt>
 <dd><p>Store the website first among the links, and no link twice.</p>
@@ -963,6 +977,7 @@ organizations the person keeps the record of, and the parent already stored.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.profile.OrganizationProfileForm.sections"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.sections</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.profile.OrganizationProfileForm.parent_choices"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.parent_choices()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.profile.OrganizationProfileForm.clean_location"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.clean_location()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.profile.OrganizationProfileForm.save"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.save()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.forms.profile.OrganizationProfileForm.clean"><code class="docutils literal notranslate"><span class="pre">OrganizationProfileForm.clean()</span></code></a></li>
 </ul>
 </li>

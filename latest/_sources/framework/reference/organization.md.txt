@@ -21,6 +21,7 @@
 | `city` | `CharField(max_length=255)`, indexed | `None` | Yes, yes | The city where the organization is based. |
 | `country` | `CountryField`, indexed, blank label "(Select a country)" | `None` | Yes, yes | The country where the organization is based. |
 | `location` | `PointField`, SRID 4326 | `None` | Yes, yes | Where the organization is, as a point in WGS 84. |
+| `ror_sync` | `BooleanField` | `True` | No, no | Whether the weekly refresh keeps the city, country and map point in step with ROR. Saving a changed place on the editing page turns it off. |
 
 `type` takes one value of `OrganizationType`, which follows the `types` list of ROR schema 2.1 narrowed to a single choice.
 
@@ -66,6 +67,14 @@ The members below read where an organisation is.
 - **Signature**: `get_location_display()`
 - **What it does**: Joins the city and the country name with a comma.
 - **Returns**: A `str`, or `None` when both are empty.
+
+### `follows_ror`
+
+- **Signature**: `follows_ror`, a property.
+- **What it does**: Says whether the place follows ROR. It does when the organization has a ROR ID and `ror_sync` is on. An organization without a ROR ID has nothing to follow, and the page shows it no symbol and no **Sync with ROR** action.
+- **Returns**: A `bool`.
+
+The weekly refresh queues an organization only while `ror_sync` is on, and a sync that reaches one with it off changes nothing. The organization's editing page turns it off when a manager saves a changed city, country or map point, and **Sync with ROR** on the organization's page fetches ROR's record again, sets the city, country and map point from it and turns `ror_sync` on. **Sync with ROR** is `SyncWithRor`, an additional view of the overview plugin that takes a form post from an owner or an administrator of an organization that has a ROR ID, and answers 405 to a plain visit. Changing the place from code does not change `ror_sync`.
 
 ### `summary`
 
@@ -264,7 +273,7 @@ The members below check an organisation and build one from ROR.
 ### `from_ror()`
 
 - **Signature**: `from_ror(ror)`, a class method.
-- **What it does**: Creates or updates an organization from a ROR record. A new identifier queues its own sync.
+- **What it does**: Creates or updates an organization from a ROR record. A new identifier queues its own sync. An organization held with `ror_sync` off is returned as it is, without asking ROR.
 - **Accepts**: `ror`, a ROR address such as `https://ror.org/04aj4c181`.
 - **Returns**: An `Organization`.
 

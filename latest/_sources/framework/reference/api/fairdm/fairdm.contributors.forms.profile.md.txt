@@ -475,6 +475,14 @@ Bases: {py:obj}`fairdm.contributors.forms.profile.ProfileForm`
 
 ````
 
+````{py:method} save(commit=True)
+:canonical: fairdm.contributors.forms.profile.OrganizationProfileForm.save
+
+```{autodoc2-docstring} fairdm.contributors.forms.profile.OrganizationProfileForm.save
+```
+
+````
+
 ````{py:method} clean()
 :canonical: fairdm.contributors.forms.profile.OrganizationProfileForm.clean
 

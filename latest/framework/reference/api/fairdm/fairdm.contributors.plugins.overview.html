@@ -429,6 +429,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.plugins.overview.Overview.get_readiness"><code class="docutils literal notranslate"><span class="pre">Overview.get_readiness()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.plugins.overview.Overview.get_shared_context"><code class="docutils literal notranslate"><span class="pre">Overview.get_shared_context()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.plugins.overview.Overview.get_person_context"><code class="docutils literal notranslate"><span class="pre">Overview.get_person_context()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.plugins.overview.Overview.get_ror_sync"><code class="docutils literal notranslate"><span class="pre">Overview.get_ror_sync()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.plugins.overview.Overview.get_organization_context"><code class="docutils literal notranslate"><span class="pre">Overview.get_organization_context()</span></code></a></li>
 </ul>
 </li>
@@ -556,6 +557,18 @@ The entries to show, how many more there are, and the total.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contributors.plugins.overview.Overview.get_ror_sync">
+<span class="sig-name descname"><span class="pre">get_ror_sync</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">organization</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">can_manage</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_ror_sync" href="#fairdm.contributors.plugins.overview.Overview.get_ror_sync" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether the place follows ROR, and where Sync with ROR is posted.</p>
+<p>Args:
+organization: The organization the page is about.
+can_manage: Whether the viewer keeps its record.</p>
+<p>Returns:
+None for anyone but a manager and for an organization with no ROR ID, else
+whether it follows ROR and the address of the action.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contributors.plugins.overview.Overview.get_organization_context">
 <span class="sig-name descname"><span class="pre">get_organization_context</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_organization_context" href="#fairdm.contributors.plugins.overview.Overview.get_organization_context" title="Link to this definition">¶</a></dt>
 <dd><p>Everything the organization page draws.</p>
@@ -603,6 +616,7 @@ The entries to show, how many more there are, and the total.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.plugins.overview.Overview.get_readiness"><code class="docutils literal notranslate"><span class="pre">Overview.get_readiness()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.plugins.overview.Overview.get_shared_context"><code class="docutils literal notranslate"><span class="pre">Overview.get_shared_context()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.plugins.overview.Overview.get_person_context"><code class="docutils literal notranslate"><span class="pre">Overview.get_person_context()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.plugins.overview.Overview.get_ror_sync"><code class="docutils literal notranslate"><span class="pre">Overview.get_ror_sync()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contributors.plugins.overview.Overview.get_organization_context"><code class="docutils literal notranslate"><span class="pre">Overview.get_organization_context()</span></code></a></li>
 </ul>
 </li>
