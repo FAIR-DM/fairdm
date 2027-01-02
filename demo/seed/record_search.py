@@ -305,7 +305,8 @@ class RecordSearchSeed:
                         polymorphic_ctype=rock_type,
                     )
                     for number in range(start, stop)
-                ]
+                ],
+                child_rows_follow=True,
             )
             with connection.cursor() as cursor:
                 cursor.execute(

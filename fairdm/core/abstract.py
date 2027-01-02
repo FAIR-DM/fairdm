@@ -379,6 +379,16 @@ class BasePolymorphicModel(  # type: ignore[misc]
         name = cls.__name__
         return ValidationError(BASE_RECORD_ERROR % {"name": name, "kind": name.lower()})
 
+    @classmethod
+    def typed_row_error(cls):
+        """Return the error for bulk-creating a typed base row with no child row.
+
+        Returns:
+            A ``ValidationError`` naming the model.
+        """
+        name = cls.__name__
+        return ValidationError(TYPED_ROW_ERROR % {"name": name, "kind": name.lower()})
+
     dataset = models.ForeignKey(
         "dataset.Dataset",
         verbose_name=_("dataset"),
@@ -428,6 +438,12 @@ class BasePolymorphicModel(  # type: ignore[misc]
 BASE_RECORD_ERROR = _(
     "Cannot create base %(name)s instances directly. Please use a specific %(kind)s "
     "type subclass."
+)
+
+TYPED_ROW_ERROR = _(
+    "Cannot bulk-create %(name)s rows that name a %(kind)s type: each would have no "
+    "row for that type's own fields. Pass child_rows_follow=True when the type's rows "
+    "are inserted straight after."
 )
 
 

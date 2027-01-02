@@ -189,13 +189,30 @@ class TestBaseSampleRefused:
 
         assert not Sample.all_objects.filter(name="Direct").exists()
 
-    def test_bulk_create_accepts_a_base_row_typed_as_a_registered_type(self, dataset):
+    def test_bulk_create_refuses_a_typed_base_row_unless_the_child_rows_follow(
+        self, dataset
+    ):
+        from django.contrib.contenttypes.models import ContentType
+
+        rock = ContentType.objects.get_for_model(RockSample)
+
+        with pytest.raises(ValidationError):
+            Sample.all_objects.bulk_create(
+                [Sample(name="Typed", dataset=dataset, polymorphic_ctype=rock)]
+            )
+
+        assert not Sample.all_objects.filter(name="Typed").exists()
+
+    def test_bulk_create_accepts_a_typed_base_row_when_the_child_rows_follow(
+        self, dataset
+    ):
         from django.contrib.contenttypes.models import ContentType
 
         rock = ContentType.objects.get_for_model(RockSample)
 
         Sample.all_objects.bulk_create(
-            [Sample(name="Typed", dataset=dataset, polymorphic_ctype=rock)]
+            [Sample(name="Typed", dataset=dataset, polymorphic_ctype=rock)],
+            child_rows_follow=True,
         )
 
         assert Sample.all_objects.filter(name="Typed").exists()
