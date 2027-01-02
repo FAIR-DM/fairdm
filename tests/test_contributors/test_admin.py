@@ -116,6 +116,24 @@ class TestOrganizationAdminRORSync:
         organization.refresh_from_db()
         assert organization.synced_data == recorded("ror-record")
 
+    # FS-005 US-13 scenario 3
+    def test_the_sync_action_leaves_an_organization_that_does_not_follow_ror_alone(
+        self, admin_client, organization, ror_identifier, registry_network
+    ):
+        organization.ror_sync = False
+        organization.save()
+
+        response = admin_client.post(
+            reverse("admin:contributors_organization_changelist"),
+            {"action": "sync_from_ror", "_selected_action": [organization.pk]},
+            follow=True,
+        )
+
+        assert response.status_code == 200
+        assert registry_network.calls == []
+        organization.refresh_from_db()
+        assert not organization.synced_data
+
 
 @pytest.mark.django_db
 class TestOwnershipTransferAction:

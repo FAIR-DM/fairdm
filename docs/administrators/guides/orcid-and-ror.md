@@ -41,7 +41,9 @@ Saving an ORCID or ROR identifier on a profile, or changing its value, queues a 
 
 On an organization's page you find them under **Synchronisation**, beside **Synced data**, the stored record. On a person's page they sit in the first section.
 
-A sync stores the record, dates it and clears the error, and does little more. It fills in a person's name only when the name is blank and leaves their biography, links and alternative names alone. For an organization it also sets the city, country and location from the first place in its ROR record. Once an organization holds a stored record, you can no longer change its name, city and country.
+A sync stores the record, dates it and clears the error, and does little more. It fills in a person's name only when the name is blank and leaves their biography, links and alternative names alone. For an organization it also sets the city, country and location from the first place in its ROR record, unless its managers have corrected the place by hand (see below). Once an organization holds a stored record, you can no longer change its name, city and country here.
+
+An organization with a ROR ID follows ROR for its place until a manager saves a changed city, country or map point on its editing page. From then on its syncs leave it alone, so the correction stays, and its page shows its managers a symbol saying the place no longer follows ROR. The managers choose **Sync with ROR** from the **Manage** menu to put ROR's place back and return the organization to the weekly refresh. Nobody else sees the symbol or the action.
 
 A failed fetch leaves one of these errors in **Sync error**, with the registry's name in front:
 
@@ -56,6 +58,6 @@ Each worker runs at most ten syncs a minute, so a large batch takes a while, and
 
 ## The weekly refresh
 
-The periodic task **Refresh profiles from ORCID and ROR** runs every Monday at 03:00 in your portal's time zone. Each run queues a sync for up to a hundred identified profiles that have never synced or last synced more than seven days ago, so a portal with more catches up over the following weeks.
+The periodic task **Refresh profiles from ORCID and ROR** runs every Monday at 03:00 in your portal's time zone. Each run queues a sync for up to a hundred identified profiles that have never synced or last synced more than seven days ago, so a portal with more catches up over the following weeks. It skips an organization whose place its managers have corrected by hand.
 
 As a superuser you open **Periodic Tasks**, then **Periodic tasks**, to reschedule it or switch it off by unticking **Enabled**. FairDM creates the task once and never changes it again, so a schedule you set stays. If you delete it, it comes back with the default schedule the next time the database is brought up to date.

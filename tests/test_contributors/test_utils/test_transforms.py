@@ -244,6 +244,34 @@ class TestRORRoundTrip:
 
 
 @pytest.mark.django_db
+class TestRORUpdateKeepsAPlaceSetByHand:
+    # FS-005 US-13: no way of refreshing from ROR overwrites a place set by hand
+    def test_an_organization_that_does_not_follow_ror_keeps_its_place_when_forced(
+        self, registry_network, recorded, organization
+    ):
+        ContributorIdentifier.objects.create(
+            related=organization,
+            type_id=f"{IDENTIFIER_TYPES}/ror",
+            value="04z8jg394",
+        )
+        organization.city = "Hand Town"
+        organization.ror_sync = False
+        organization.save()
+        registry_network.answer(
+            "https://api.ror.org/v2/organizations/04z8jg394", recorded("ror-record")
+        )
+
+        held, created = RORTransform.update_or_create(
+            "https://ror.org/04z8jg394", force=True
+        )
+
+        assert created is False
+        held.refresh_from_db()
+        assert held.city == "Hand Town"
+        assert registry_network.calls == []
+
+
+@pytest.mark.django_db
 class TestTransformValidation:
     def test_a_mapping_is_valid_and_anything_else_is_not(self):
         transform = DataCiteTransform()

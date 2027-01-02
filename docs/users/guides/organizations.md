@@ -71,6 +71,14 @@ Only the owner and managers see the **Organization record** checklist on the org
 The website and the other links are kept as one list, with the website first. If you clear **Website** and save, the first of your other links becomes the website the next time you open the form.
 :::
 
+## Keep its place in step with ROR
+
+An organization that has a ROR ID takes its city, country and point on the map from ROR's record, and the portal checks ROR every week. While you manage it, a small symbol beside the place on its page says whether the place still follows ROR. Point at the symbol to read it in a few words. Visitors and members don't see it.
+
+If ROR's place is wrong for your organization, correct the **City**, **Country** or **Coordinates** on the editing page and save. The place stays as you set it and the weekly refresh leaves the organization alone, so the symbol changes to say the place no longer follows ROR. Changing anything else, such as the logo or the description, doesn't change that.
+
+To take ROR's place back, open the **Manage** menu and select **Sync with ROR**. It sets the city, country and point from ROR's record, and the weekly refresh looks after them again. The entry shows only while the place doesn't follow ROR. If ROR can't be reached when you select it, nothing changes and you can try again. An organization without a ROR ID has no symbol and no entry.
+
 ## Decide who belongs
 
 When people say on their profile that they work at your organization, their request waits for you, and so do requests from people who want to help look after the page.

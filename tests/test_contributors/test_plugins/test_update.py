@@ -546,6 +546,46 @@ class TestOrganizationUpdate:
         shown = browser.get(organization.get_absolute_url()).context["organization"]
         assert shown.name == "Potsdam Research Institute"
 
+    # FS-005 US-13 scenario 2
+    def test_saving_a_changed_place_turns_off_following_ror(
+        self, signed_in, kept_organization, organization_profile_data
+    ):
+        organization = kept_organization.organization
+        ContributorIdentifier.objects.create(
+            related=organization,
+            type_id=f"{IDENTIFIER_TYPES}/ror",
+            value="04z8jg394",
+        )
+
+        signed_in(kept_organization.admin).post(
+            _update_url(organization), organization_profile_data
+        )
+
+        organization.refresh_from_db()
+        assert organization.city == "Potsdam"
+        assert organization.ror_sync is False
+
+    def test_saving_something_else_leaves_following_ror_on(
+        self, signed_in, kept_organization, organization_profile_data
+    ):
+        organization = kept_organization.organization
+        ContributorIdentifier.objects.create(
+            related=organization,
+            type_id=f"{IDENTIFIER_TYPES}/ror",
+            value="04z8jg394",
+        )
+        organization.city = "Potsdam"
+        organization.country = "DE"
+        organization.save()
+
+        signed_in(kept_organization.admin).post(
+            _update_url(organization), organization_profile_data
+        )
+
+        organization.refresh_from_db()
+        assert organization.name == "Potsdam Research Institute"
+        assert organization.ror_sync is True
+
     def test_the_form_is_the_organization_form_opened_with_what_is_stored(
         self, signed_in, kept_organization
     ):
