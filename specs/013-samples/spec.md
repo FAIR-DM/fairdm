@@ -129,7 +129,9 @@ A researcher who entered a sample twice deletes the copy from the last line of i
 5. **Given** a sample and the measurements made on it deleted in one operation, such as when their dataset is deleted, **When** it runs, **Then** both go. **Given** a dataset whose sample is measured in another dataset, **Then** deleting the dataset is refused (FS-012).
 6. **Given** a sample deleted, **When** the deletion completes, **Then** the person lands on the dataset it belonged to, or on the list of datasets when they may not open that dataset.
 
-### US-10 — A user on a dataset's team adds a sample from the portal's pages
+### US-10 — A user on a dataset's team adds a sample from the portal's pages — **delivered**
+
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1093
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/896
 
@@ -142,6 +144,7 @@ A researcher on a dataset's team adds a specimen to it from the dataset's page, 
 3. **Given** a valid sample, **When** it is saved, **Then** it belongs to the dataset, the person lands on its page and is told it was added.
 4. **Given** a value a field does not accept, or a required one left out, **When** it is saved, **Then** nothing is saved, the field says what is wrong and everything else entered is kept.
 5. **Given** someone who may not change the dataset, **When** they request the add page directly, **Then** they are refused, as for the editing pages (FS-009).
+6. **Given** a published dataset, **When** anyone opens its page or its Samples tab, or requests the add page directly, **Then** no way to add a sample is offered and the page is refused, even to someone who may change the dataset, as a published dataset takes no import (FS-016).
 
 ### US-11 — A user browses one type's samples across the portal — **delivered**
 
@@ -247,7 +250,7 @@ Delivered before this spec was written; described from the code in https://githu
 
 ### Adding a sample
 
-- No portal page adds a sample: there is no create page for a sample type and no Add control on a dataset. Samples reach a portal through the administration interface, an import into a dataset (FS-018) or the API (FS-020). US-10 is the portal page still to build.
+- A dataset's page and its Samples tab offer **Add a sample** to a person who may change the dataset, while it is not published. `ChooseSampleType` at `add-sample/` under the dataset asks which registered type to add and goes straight to its form when the portal registers one; `AddSample` at `add-sample/<type>/` is the form the type's registration creates records with, less the `dataset` field, on a sample already in the dataset, so the model is validated there. A valid sample is saved and its page opens with a message that it was added; a refused value saves nothing and the form keeps what was entered. Both pages answer as the editing pages do (`RecordEditingPage.verdict`): 404 to someone who may not see the dataset, a sign-in for a visitor and 403 for a signed-in person who may not change it, and 403 for everyone once the dataset is published. Samples also reach a portal through the administration interface, an import into a dataset (FS-018) or the API (FS-020).
 
 ### Where samples are listed
 
@@ -272,6 +275,8 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - **No access means no access**: a viewer who may not see a public, unpublished dataset's records gets no Samples tab and no sample count (ruled 2026-11-03).
 - **A sample that measurements were made on cannot be deleted on its own**, so another team's results are never left without the specimen they describe.
 
+- **A published dataset takes no new sample** (decided 2027-01-02): a sample added to a published dataset is released the moment it is saved, so the page is refused to everyone once the dataset is published, as an import is (FS-016).
+
 ## Out of scope
 
 - What every record carries, including a sample's descriptions, dates and identifiers, IGSN validation, the portal ID and its permalink, and keywords: FS-007.
@@ -289,6 +294,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 - `fairdm/core/sample/plugins.py` (`Overview`, `OverviewRedirect`), `fairdm/core/sample/templates/sample/sample_overview.html`, `fairdm/core/sample/urls.py`, `fairdm/core/plugins.py` (`TypedOverviewPlugin`)
 - `fairdm/core/sample/filters.py` (`SampleFilterMixin`, `SampleFilter`)
 - `fairdm/core/editing.py` (`DeleteRecord`), `fairdm/core/measurement/models.py` (`Measurement.sample`)
+- `fairdm/core/sample/adding.py` (`ChooseSampleType`, `AddSample`, `add_sample_url`), `fairdm/core/sample/templates/sample/add_sample_types.html`
 - `fairdm/contrib/collections/views.py` (`DataTableView`), `tables.py` (`BaseTable`, `SampleTable`), `plugins.py` (`RecordsTab`, `Samples`, `type_counts`, `all_types`, `type_rows`, `FallbackType`, `records_are_offered`), `fairdm/contrib/collections/templates/collections/listing.html`, `fairdm/templates/record_lists/records.html`, `fairdm/templates/cotton/list/type_tabs.html`; `fairdm/contrib/contributors/models.py` (`get_associated_records`)
-- Tests: `tests/test_core/test_sample/`, `tests/test_contrib/test_collections/`, `tests/test_core/test_editing.py` (`TestDeleteRecord`)
-- Docs: `docs/users/samples/` (`sample.md`, `samples.md`, `edit-details.md`, `delete-a-sample.md`), `docs/users/collections.md`, `docs/users/datasets/browse-samples-and-measurements.md`, `docs/framework/guides/records.md`, `docs/portal-developers/tutorial/4-add-your-records.md`, `fairdm/contrib/collections/README.md`
+- Tests: `tests/test_core/test_sample/` (`test_adding.py`), `tests/test_contrib/test_collections/`, `tests/test_core/test_editing.py` (`TestDeleteRecord`)
+- Docs: `docs/users/samples/` (`sample.md`, `samples.md`, `edit-details.md`, `delete-a-sample.md`), `docs/users/collections.md`, `docs/users/datasets/browse-samples-and-measurements.md`, `docs/users/guides/samples.md`, `docs/framework/guides/records.md`, `docs/portal-developers/tutorial/4-add-your-records.md`, `fairdm/contrib/collections/README.md`

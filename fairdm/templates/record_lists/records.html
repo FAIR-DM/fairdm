@@ -9,7 +9,7 @@
 {% block page.toolbar %}{% if record_state == "listed" %}{{ block.super }}{% endif %}{% endblock page.toolbar %}
 
 {% block page.toolbar_actions %}
-  {% if export_menu or import_url or import_chooser %}
+  {% if export_menu or import_url or import_chooser or add_sample_url %}
     <div class="ie-tools">
       <c-import.export-menu :menu="export_menu" />
       {% if import_url %}
@@ -18,6 +18,7 @@
         {% translate "Import" as import_label %}
         <c-import.import-menu :chooser="import_chooser" label="{{ import_label }}" />
       {% endif %}
+      {% if add_sample_url %}<a class="btn btn-sm" href="{{ add_sample_url }}"><i class="bi bi-plus-lg" aria-hidden="true"></i> {% translate "Add a sample" %}</a>{% endif %}
     </div>
   {% endif %}
 {% endblock page.toolbar_actions %}

@@ -32,6 +32,11 @@
   {% if primary_identifier %}<li><span class="ov-facts__label">{{ primary_identifier.type }}</span><a href="{{ primary_identifier.link }}" class="ov-mono">{{ primary_identifier.value }}</a></li>{% endif %}
 {% endblock overview.facts %}
 
+{% block overview.manage %}
+  {{ block.super }}
+  {% if add_sample_url %}<a href="{{ add_sample_url }}" class="btn btn-sm"><c-icon name="sample" aria-hidden="true" only />{% translate "Add a sample" %}</a>{% endif %}
+{% endblock overview.manage %}
+
 {% block overview.readiness %}
   {% if readiness %}
     <c-overview.readiness :readiness="readiness">
@@ -126,6 +131,7 @@
               {% translate "Import data" as label %}
               <c-import.import-menu :chooser="import_chooser" label="{{ label }}" />
             {% endif %}
+            {% if add_sample_url %}<a href="{{ add_sample_url }}" class="btn btn-sm"><c-icon name="sample" aria-hidden="true" only />{% translate "Add a sample" %}</a>{% endif %}
           {% else %}
             <p class="ov-empty">{% translate "No samples or measurements have been added to this dataset yet." %}</p>
           {% endif %}

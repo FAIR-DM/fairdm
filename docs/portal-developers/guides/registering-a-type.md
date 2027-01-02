@@ -31,7 +31,7 @@ From one registration the registry builds five parts, each with the library that
 
 | Part | Built with | Used by |
 |---|---|---|
-| Form | Django forms and crispy-forms | The **Edit details** page of a record |
+| Form | Django forms and crispy-forms | The page that adds a sample to a dataset, and the **Edit details** page of a record |
 | Table | django-tables2 | The type's listing |
 | Filter set | django-filter | The listing and the API |
 | Serializer | Django REST Framework | The API and its documentation |
@@ -42,10 +42,11 @@ The portal then adds the type to the pages around those parts. For the sediment 
 - a listing at `/collections/samples/sedimentsample/`, under **Samples** in the menu, with a tab for each other sample type
 - API endpoints at `/api/v1/samples/sediment-samples/`, named after the model's `verbose_name_plural`
 - an administration page in the group named after the app
+- a page on each dataset for adding one sediment sample, with the form the registration builds and the dataset already set
 - a page on each dataset for importing a file of sediment samples, and the columns that file holds
 - a row in the list of types on the landing page, with the number of records a visitor can see
 
-A listing shows only records in published datasets, to everyone alike. A portal with a registered type and no published dataset has an empty listing, and signing in changes nothing. Records arrive through the administration pages, the API or a file imported into a dataset, because the portal has no page that creates one sample at a time.
+A listing shows only records in published datasets, to everyone alike. A portal with a registered type and no published dataset has an empty listing, and signing in changes nothing. A sample is added on its dataset's page, through the administration pages, through the API or by a file imported into a dataset. A measurement is added through the administration pages, the API or a file.
 
 :::{admonition} The plural name is an address
 :class: warning

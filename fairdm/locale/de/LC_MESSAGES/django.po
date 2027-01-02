@@ -11593,3 +11593,31 @@ msgstr "Dashboard"
 #: views/search.py
 msgid "Too many searches. Try again in a moment."
 msgstr "Zu viele Suchanfragen. Versuchen Sie es gleich noch einmal."
+
+#: core/dataset/templates/dataset/dataset_detail.html core/sample/adding.py
+#: templates/record_lists/records.html
+msgid "Add a sample"
+msgstr "Probe hinzufügen"
+
+#: core/sample/adding.py
+#, python-format
+msgid "Add %(verbose_name)s"
+msgstr "%(verbose_name)s hinzufügen"
+
+#: core/sample/adding.py
+#, python-format
+msgid "to %(dataset)s"
+msgstr "zu %(dataset)s"
+
+#: core/sample/adding.py
+msgid "The portal registers no sample type."
+msgstr "Das Portal registriert keinen Probentyp."
+
+#: core/sample/adding.py
+msgid "The portal has no sample type of that name."
+msgstr "Das Portal hat keinen Probentyp mit diesem Namen."
+
+#: core/sample/adding.py
+#, python-format
+msgid "Added %(name)s."
+msgstr "%(name)s wurde hinzugefügt."

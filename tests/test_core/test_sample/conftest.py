@@ -72,3 +72,17 @@ def sample_hierarchy_chain(db, dataset):
     SampleRelationFactory(source=parent, target=grandparent, type="child_of")
     SampleRelationFactory(source=child, target=parent, type="child_of")
     return grandparent, parent, child
+
+
+@pytest.fixture
+def person_at(db):
+    """Make a person who can sign in, credited on a record at a level, or on none."""
+    from fairdm.factories import ContributionFactory
+
+    def make(record=None, level=None):
+        person = PersonFactory(is_active=True, is_claimed=True, password="x")
+        if level is not None:
+            ContributionFactory(content_object=record, contributor=person, level=level)
+        return person
+
+    return make

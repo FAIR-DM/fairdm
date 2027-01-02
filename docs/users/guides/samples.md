@@ -13,9 +13,18 @@ A sample is the thing your team looked at: a rock, a slice of a sediment core, a
 
 ## Add samples
 
-You [import samples from a spreadsheet](importing-records.md), one type to a file, and you can undo the whole import if something goes wrong.
+You add one sample at a time on a form, or many at once from a spreadsheet. Either way the dataset must not be [published](publication.md#once-its-published), because a published dataset takes no new sample, and you need the **Can edit** level on it.
 
-You choose a type for every sample when you import it, such as sediment sample or water sample. The types your portal offers are the ones its research community collects, and each adds the fields that community needs, such as a depth or a grain size. Where your portal describes a type, select the type's badge on a sample's page to read about it, with the standard it follows and the protocol it cites.
+To add one sample, open its dataset and select **Add a sample**, on the dataset's page or on its **Samples** tab. A portal with more than one sample type asks which to add first. Then:
+
+1. Fill in the form. It holds the sample's name and the fields its type adds, and it leaves out the dataset, which is the one you came from.
+2. Select **Save**.
+
+You land on the new sample's page, with the message **Added** followed by its name. If a value is refused, or a required field is empty, you see the reason beside the field, nothing is saved, and everything else you entered is kept. Without the **Can edit** level you are offered no **Add a sample** button, and the page itself answers that you may not use it.
+
+To add many, [import samples from a spreadsheet](importing-records.md), one type to a file, and you can undo the whole import if something goes wrong.
+
+You choose a type for every sample when you add or import it, such as sediment sample or water sample. The types your portal offers are the ones its research community collects, and each adds the fields that community needs, such as a depth or a grain size. Where your portal describes a type, select the type's badge on a sample's page to read about it, with the standard it follows and the protocol it cites.
 
 Give each sample a **Local ID**, the label your lab already uses for it, such as `C-14-30`. It only needs to be unique within its dataset. It lets you correct a file and import it again without adding the samples twice, and it's how a measurement file names the sample each measurement was made on.
 
