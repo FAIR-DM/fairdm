@@ -196,14 +196,6 @@ Bases: {py:obj}`fairdm.contributors.plugins.shared.ContributionPage`
 
 ````
 
-````{py:method} level_pending(person)
-:canonical: fairdm.contributors.plugins.tab_base.ContributorsBase.level_pending
-
-```{autodoc2-docstring} fairdm.contributors.plugins.tab_base.ContributorsBase.level_pending
-```
-
-````
-
 ````{py:method} organizations(people)
 :canonical: fairdm.contributors.plugins.tab_base.ContributorsBase.organizations
 
