@@ -6,19 +6,27 @@ are accepted, and what each one has to carry. It is the one place those rules ar
 up a checkout and make the change is in the
 [contributor documentation](docs/contributing/index.md).
 
-Changes written with a coding agent are welcome, and are held to the same rules as any other. The
-person who opens the pull request answers for it. An agent working in this repository reads
-[AGENTS.md](AGENTS.md) first.
+The rules apply in the same way to people and to the coding agents they work with. An agent
+working in this repository reads [AGENTS.md](AGENTS.md) first, which is the short version of this
+page.
+
+## Read these first
+
+1. The [Scope & philosophy](README.md#scope--philosophy) section of the README: what FairDM is, what
+   it deliberately is not, and the principles that settle a close call.
+2. [GOALS.md](GOALS.md): the directions a new feature has to serve.
+3. This page.
+4. [CONSTITUTION.md](CONSTITUTION.md) and the standards it makes binding, listed under
+   [Standards](#standards) below.
+5. [CONTEXT.md](CONTEXT.md): the glossary.
 
 ## What FairDM is
 
 FairDM is a Django framework that research communities build their data portals on. It owns the
 core model (projects, datasets, samples, measurements and contributors), the registry that turns
 a registered model into pages, forms, tables, filters and an API, the portal's settings, and the
-extension points that addons and plugins attach to. What it is and what it deliberately is not are
-set out in the [Scope & philosophy](README.md#scope--philosophy) section of the README. Read that
-section before proposing a feature, because most declined requests are declined for a reason
-written there.
+extension points that addons and plugins attach to. Most declined requests are declined for a
+reason written in the README's Scope & philosophy section or in GOALS.md.
 
 ## Where a change belongs
 
@@ -53,8 +61,8 @@ one portal is usually better met by subclassing or overriding in that portal.
 **Open an issue first, and wait for a maintainer to add the `ready` label before writing code,
 for:**
 
-- A new or changed setting, view attribute, component attribute, slot, template block or
-  registration option.
+- A new or changed setting, view attribute, Cotton component, component attribute, slot, template
+  block or registration option.
 - Any change to how something is meant to behave. A change counts as a change of behaviour if a
   portal built on FairDM would notice it.
 - A new extension point for an addon or plugin.
@@ -63,8 +71,9 @@ for:**
 - A new runtime dependency.
 - A change to the look of a page: styling, layout, or a new visual pattern.
 
-Most requests of this kind are declined, to keep the core small. The issue says what a portal
-developer or a user is trying to do, and why a portal, a plugin or an addon can't do it.
+While it waits for that decision, the issue carries `needs-approval`. Most requests of this kind
+are declined, to keep the core small. The issue says what a portal developer or a user is trying
+to do, and why a portal, a plugin or an addon can't do it.
 
 **Improvements** that leave the public surface and the output identical, and pass the existing
 tests unedited, are welcome as part of a fix. On their own they need an issue first.
@@ -73,6 +82,13 @@ tests unedited, are welcome as part of a fix. On their own they need an issue fi
 
 - Refactors with no linked issue.
 - Options that serve a single portal.
+- Features that serve none of the goals in GOALS.md, or that the README lists as out of scope.
+  These belong in a package of their own.
+- Refactors, renames or reformatting done in passing inside another change.
+- Hand edits to `fairdm/static/css/fairdm-tailwind.css`. It is rebuilt, as
+  [Rebuilding the stylesheet](docs/contributing/rebuild-the-stylesheet.md) sets out.
+- Dependency version bumps. Dependabot makes them. A pull request that needs a newer version of a
+  dependency to fix a bug raises the lower bound and says why.
 - Domain-specific models, fields or vocabularies. These belong in a portal or a schema package.
 - Changes to `.github/`, the release workflows or the portal template's CI, unless a maintainer
   asked for them on an issue.
@@ -92,7 +108,8 @@ tests unedited, are welcome as part of a fix. On their own they need an issue fi
 - A question went unanswered for 30 days.
 
 Keep each pull request to one issue or one topic. Several small fixes to the same thing can share
-one pull request. Don't open many pull requests at once: each one costs a review.
+one pull request. More than about 400 hand-written lines usually means it should be split. Keep
+at most three pull requests open until the first has been reviewed: each one costs a review.
 
 ### Scope decisions
 
@@ -100,8 +117,8 @@ Cases a maintainer has ruled on. Each one refines the rules above. None have bee
 
 ## What a pull request carries
 
-- **The issue it closes**, as `Closes #123`, or for a bug fix with no issue, the failure described
-  in the pull request.
+- **The issue it closes**, as `Closes` and the issue's full address, or for a bug fix with no
+  issue, the failure described in the pull request.
 - **A test.** A bug fix adds a test that fails without it. New behaviour adds tests that describe
   it. Existing tests are never weakened, skipped or deleted to make a change pass. The
   [testing standard](docs/contributing/standards/testing.md) sets what gets a test and where.
@@ -115,23 +132,43 @@ Cases a maintainer has ruled on. Each one refines the rules above. None have bee
   squashed before review, and every new field has a translated `verbose_name` and `help_text`.
 - **Translatable text.** Every string a person reads in the package is marked for translation.
 - **A description a reviewer can read without the diff**: what was wrong or missing, what changed,
-  who it affects, and how you checked it. Say what you ran and what you saw. Never claim a check
-  you didn't run.
+  who it affects, how you checked it and what you didn't check, in your own words.
 
 Pull requests are opened from a branch that maintainers can push to. On a fork, leave **Allow
 edits by maintainers** switched on.
 
+## Code written with AI tools
+
+Pull requests written with a coding agent or another AI tool are welcome, need no label, and are
+held to the same rules as any other. The person who opens the pull request answers for it:
+
+- Read every line before opening it, and be able to answer questions about it in review yourself.
+- Report only results you have seen. Never claim a test, a check or a manual trial that didn't take
+  place.
+- Everything the change names, whether a setting, a class, a function, a file or a page, exists on
+  `main` or is added by the change. A pull request that names something that doesn't exist is
+  closed.
+- Don't ask for automated AI reviews on the pull request.
+
 ## Checks a pull request must pass
 
-[Make a change and open a pull request](docs/contributing/make-a-change.md) gives the commands.
-Before you push, these pass on your machine:
+These are the checks continuous integration runs. The tests need PostGIS and Redis:
+[Set up a development checkout](docs/contributing/set-up-a-development-checkout.md) runs everything
+in Docker, and [Run FairDM outside Docker](docs/contributing/run-fairdm-outside-docker.md) runs it
+with `uv sync --group docs` on your own machine. Before you push, these pass:
 
 - `uv run pre-commit run --all-files`: Ruff's linter and formatter, mypy, deptry, import-linter
-  and a few file hygiene hooks. This is the same set continuous integration runs.
-  `uv run invoke install-hooks` runs it before every push.
-- `uv run pytest`.
+  and a few file hygiene hooks. A bare `uv run ruff check .` covers a wider set of files and is
+  not the gate. `uv run invoke install-hooks` runs the hooks before every push, and
+  `uv run invoke format` fixes what the formatter and linter can fix.
+- `uv run pytest`. It runs in parallel by default. Add `-n0` to run one test in a single process,
+  and name a file or directory to run part of the suite.
 - `uv run sphinx-build -W --keep-going -b html docs docs/_build/html`, when the change touches
   `docs/` or a docstring.
+- `uv build`, when the change touches packaging.
+
+[Make a change and open a pull request](docs/contributing/make-a-change.md) walks through them, and
+through the changelog entry, in order.
 
 ## Standards
 
@@ -150,6 +187,10 @@ Before you push, these pass on your machine:
   [writing style](docs/contributing/standards/writing-style.md).
 - The reasons behind the design are in the [decision records](docs/adr/). A change that
   contradicts one says which, and why it should be reopened.
+
+## Questions
+
+Open an issue with the **General question** form.
 
 ## Security
 

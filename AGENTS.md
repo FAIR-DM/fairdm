@@ -11,15 +11,15 @@ that file wins if the two ever disagree.
 
 ## Read first
 
-1. [CONTRIBUTING.md](CONTRIBUTING.md): which changes belong in FairDM and which belong in a portal,
-   a plugin or an addon, which pull requests are accepted, and what a pull request carries.
-2. The [Scope & philosophy](README.md#scope--philosophy) section of the README: what FairDM is and
-   deliberately is not.
-3. [CONTEXT.md](CONTEXT.md): the glossary. Use its terms in code, tests, issues and documentation.
-4. The [decision records](docs/adr/) for the area you are changing.
-5. The `specs/NNN-slug/spec.md` that describes the behaviour you are changing, if there is one.
-6. [CONSTITUTION.md](CONSTITUTION.md) and the standards it points to in
-   `docs/contributing/standards/`.
+1. [CONTRIBUTING.md](CONTRIBUTING.md), *Which pull requests are accepted* and *What a pull request
+   carries*: which changes belong in FairDM and which belong in a portal, a plugin or an addon.
+2. The issue the change comes from.
+3. [CONTEXT.md](CONTEXT.md), the glossary, and the [decision records](docs/adr/) for the area you
+   are changing. Use the glossary's terms in code, tests, issues and documentation.
+4. [CONSTITUTION.md](CONSTITUTION.md) and the standard in `docs/contributing/standards/` for the
+   code you touch.
+5. The `docs/` page for what you are changing, and the `specs/NNN-slug/spec.md` that describes it,
+   if there is one.
 
 ## Rules
 
@@ -35,6 +35,8 @@ that file wins if the two ever disagree.
   exception or a changed threshold.
 - **Leave these alone:** `.github/`, `CONSTITUTION.md`, `GOALS.md`, `docs/ROADMAP.md` and the
   release configuration. A change to any of them is proposed in an issue.
+- **Never hand-edit `fairdm/static/css/fairdm-tailwind.css`.** Rebuild it, as
+  [Rebuilding the stylesheet](docs/contributing/rebuild-the-stylesheet.md) sets out.
 - **Add no runtime dependency** without an approved issue. `uv.lock` changes only through `uv`.
 - **`fairdm.core` never imports `fairdm.contrib`** ([ADR 0059](docs/adr/0059-the-core-never-imports-a-contrib-app.md)).
   import-linter enforces it.
@@ -48,29 +50,19 @@ that file wins if the two ever disagree.
   say why it should be reopened.
 - **Don't triage.** Don't label, close or comment on issues and pull requests you didn't open.
   `docs/agents/` describes the maintainers' own tooling and grants nothing to anyone else.
+- **Name only what exists.** Every setting, class, function, file and page the change mentions
+  exists on `main` or is added by the change.
 - **Report only what happened.** The pull request description lists the checks that were run and
-  what they showed. Never claim a test, a check or a manual trial that didn't take place.
+  what they showed, and the ones that weren't. Never claim a test, a check or a manual trial that
+  didn't take place.
 - **Commit nothing private:** no secrets, `.env` files, local databases, media or coverage output.
 
 ## Local checks
 
-Run these before opening a pull request. They are the same checks continuous integration runs.
-
-- **Install:** `uv sync --group docs`. The tests need PostGIS and Redis:
-  `docker compose up -d postgres redis` starts both.
-  [Run FairDM outside Docker](docs/contributing/run-fairdm-outside-docker.md) has the details, and
-  [Set up a development checkout](docs/contributing/set-up-a-development-checkout.md) runs
-  everything in Docker instead.
-- **Lint and type-check:** `uv run pre-commit run --all-files`. This runs Ruff, mypy, deptry,
-  import-linter and the file hygiene hooks, and is the gate CI enforces. A bare
-  `uv run ruff check .` covers a wider set of files and is not the gate.
-- **Test:** `uv run pytest`. It runs in parallel by default. Add `-n0` to run one test in a single
-  process, and name a file or directory to run part of the suite.
-- **Documentation:** `uv run sphinx-build -W --keep-going -b html docs docs/_build/html`, when the
-  change touches `docs/` or a docstring.
-- **Format:** `uv run invoke format`.
-- **Changelog:** `uvx scriv create` makes the entry in `changelog.d/`.
-- **Build:** `uv build`.
+The commands are in CONTRIBUTING.md, under
+[Checks a pull request must pass](CONTRIBUTING.md#checks-a-pull-request-must-pass). Run them all
+before opening a pull request, and report which ran and which didn't. `uvx scriv create` makes
+the changelog entry.
 
 Development tooling comes from the `mvp-shared[dev,test]` bundle pinned in `pyproject.toml`,
 so `uv run <tool>` and the pre-commit hooks always agree on versions.
@@ -103,8 +95,9 @@ package to PyPI.
 
 ## How features are specified
 
-Maintainers specify features before they are built, with a `specs/NNN-slug/` directory per
-feature. Each folder keeps `spec.md`, `research.md`, `decisions.md` and, where there is one,
+Specs are the maintainers'. Outside contributors don't write new ones, and a change to specified
+behaviour updates that feature's `spec.md`. Maintainers specify features before they are built,
+with a `specs/NNN-slug/` directory per feature. Each folder keeps `spec.md`, `research.md`, `decisions.md` and, where there is one,
 `planning-notes.md`. Plans, task lists and the other working files are removed when the feature
 merges, and git history keeps them. Specs are kept current: when how a feature is meant to work
 changes, its `spec.md` is edited in the same pull request so it reads as the new version.
