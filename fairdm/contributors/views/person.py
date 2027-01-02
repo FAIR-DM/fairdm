@@ -12,13 +12,18 @@ from ..models import Person
 
 
 class PersonListView(FairDMListView):
-    """List people, excluding superusers and deactivated accounts."""
+    """List people, excluding superusers and deactivated accounts.
+
+    With no sort chosen, people are listed by name, and people of one name by primary
+    key, as the name sort orders them.
+    """
 
     model = Person
     page_title = _("People")
     page_icon = "people"
     filterset_class = PersonFilter
     queryset = Person.objects.real().active()
+    ordering = ["name", "pk"]
     list_item_template = "contributors/contributor_card.html"
     grid = {"md": 2, "xl": 3}
     show_create_action = False
