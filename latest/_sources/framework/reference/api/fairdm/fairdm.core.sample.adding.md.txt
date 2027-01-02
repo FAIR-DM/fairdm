@@ -1,0 +1,309 @@
+# {py:mod}`fairdm.core.sample.adding`
+
+```{py:module} fairdm.core.sample.adding
+```
+
+```{autodoc2-docstring} fairdm.core.sample.adding
+:allowtitles:
+```
+
+## Module Contents
+
+### Classes
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`AddingPage <fairdm.core.sample.adding.AddingPage>`
+  - ```{autodoc2-docstring} fairdm.core.sample.adding.AddingPage
+    :summary:
+    ```
+* - {py:obj}`ChooseSampleType <fairdm.core.sample.adding.ChooseSampleType>`
+  - ```{autodoc2-docstring} fairdm.core.sample.adding.ChooseSampleType
+    :summary:
+    ```
+* - {py:obj}`AddSample <fairdm.core.sample.adding.AddSample>`
+  - ```{autodoc2-docstring} fairdm.core.sample.adding.AddSample
+    :summary:
+    ```
+````
+
+### Functions
+
+````{list-table}
+:class: autosummary longtable
+:align: left
+
+* - {py:obj}`registered_types <fairdm.core.sample.adding.registered_types>`
+  - ```{autodoc2-docstring} fairdm.core.sample.adding.registered_types
+    :summary:
+    ```
+* - {py:obj}`add_sample_url <fairdm.core.sample.adding.add_sample_url>`
+  - ```{autodoc2-docstring} fairdm.core.sample.adding.add_sample_url
+    :summary:
+    ```
+````
+
+### API
+
+````{py:function} registered_types()
+:canonical: fairdm.core.sample.adding.registered_types
+
+```{autodoc2-docstring} fairdm.core.sample.adding.registered_types
+```
+````
+
+````{py:function} add_sample_url(request, dataset)
+:canonical: fairdm.core.sample.adding.add_sample_url
+
+```{autodoc2-docstring} fairdm.core.sample.adding.add_sample_url
+```
+````
+
+`````{py:class} AddingPage(**kwargs)
+:canonical: fairdm.core.sample.adding.AddingPage
+
+Bases: {py:obj}`fairdm.core.editing.RecordEditingPage`
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddingPage
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddingPage.__init__
+```
+
+````{py:attribute} access
+:canonical: fairdm.core.sample.adding.AddingPage.access
+:type: typing.ClassVar[str]
+:value: >
+   'change'
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddingPage.access
+```
+
+````
+
+````{py:attribute} part
+:canonical: fairdm.core.sample.adding.AddingPage.part
+:type: typing.ClassVar[str]
+:value: >
+   'add-sample'
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddingPage.part
+```
+
+````
+
+````{py:method} verdict(request, record, may_see=None)
+:canonical: fairdm.core.sample.adding.AddingPage.verdict
+:classmethod:
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddingPage.verdict
+```
+
+````
+
+````{py:property} dataset
+:canonical: fairdm.core.sample.adding.AddingPage.dataset
+:type: fairdm.core.dataset.models.Dataset
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddingPage.dataset
+```
+
+````
+
+`````
+
+`````{py:class} ChooseSampleType(**kwargs)
+:canonical: fairdm.core.sample.adding.ChooseSampleType
+
+Bases: {py:obj}`fairdm.core.sample.adding.AddingPage`, {py:obj}`fairdm.views.FairDMTemplateView`
+
+```{autodoc2-docstring} fairdm.core.sample.adding.ChooseSampleType
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.sample.adding.ChooseSampleType.__init__
+```
+
+````{py:attribute} name
+:canonical: fairdm.core.sample.adding.ChooseSampleType.name
+:value: >
+   'add-sample'
+
+```{autodoc2-docstring} fairdm.core.sample.adding.ChooseSampleType.name
+```
+
+````
+
+````{py:attribute} url_path
+:canonical: fairdm.core.sample.adding.ChooseSampleType.url_path
+:value: >
+   'add-sample'
+
+```{autodoc2-docstring} fairdm.core.sample.adding.ChooseSampleType.url_path
+```
+
+````
+
+````{py:attribute} page_title
+:canonical: fairdm.core.sample.adding.ChooseSampleType.page_title
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.core.sample.adding.ChooseSampleType.page_title
+```
+
+````
+
+````{py:attribute} template_name
+:canonical: fairdm.core.sample.adding.ChooseSampleType.template_name
+:value: >
+   'sample/add_sample_types.html'
+
+```{autodoc2-docstring} fairdm.core.sample.adding.ChooseSampleType.template_name
+```
+
+````
+
+````{py:method} get_page_lead()
+:canonical: fairdm.core.sample.adding.ChooseSampleType.get_page_lead
+
+```{autodoc2-docstring} fairdm.core.sample.adding.ChooseSampleType.get_page_lead
+```
+
+````
+
+````{py:method} type_entries()
+:canonical: fairdm.core.sample.adding.ChooseSampleType.type_entries
+
+```{autodoc2-docstring} fairdm.core.sample.adding.ChooseSampleType.type_entries
+```
+
+````
+
+````{py:method} get(request, *args, **kwargs)
+:canonical: fairdm.core.sample.adding.ChooseSampleType.get
+
+```{autodoc2-docstring} fairdm.core.sample.adding.ChooseSampleType.get
+```
+
+````
+
+````{py:method} get_context_data(**kwargs)
+:canonical: fairdm.core.sample.adding.ChooseSampleType.get_context_data
+
+```{autodoc2-docstring} fairdm.core.sample.adding.ChooseSampleType.get_context_data
+```
+
+````
+
+`````
+
+`````{py:class} AddSample(**kwargs)
+:canonical: fairdm.core.sample.adding.AddSample
+
+Bases: {py:obj}`fairdm.core.sample.adding.AddingPage`, {py:obj}`fairdm.views.FairDMCreateView`
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddSample
+```
+
+```{rubric} Initialization
+```
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddSample.__init__
+```
+
+````{py:attribute} name
+:canonical: fairdm.core.sample.adding.AddSample.name
+:value: >
+   'add-sample-type'
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddSample.name
+```
+
+````
+
+````{py:attribute} url_path
+:canonical: fairdm.core.sample.adding.AddSample.url_path
+:value: >
+   'add-sample/<slug:type>'
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddSample.url_path
+```
+
+````
+
+````{py:attribute} page_title
+:canonical: fairdm.core.sample.adding.AddSample.page_title
+:value: >
+   '_(...)'
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddSample.page_title
+```
+
+````
+
+````{py:method} dispatch(request, *args, **kwargs)
+:canonical: fairdm.core.sample.adding.AddSample.dispatch
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddSample.dispatch
+```
+
+````
+
+````{py:method} find_type(slug)
+:canonical: fairdm.core.sample.adding.AddSample.find_type
+:staticmethod:
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddSample.find_type
+```
+
+````
+
+````{py:method} get_form_class()
+:canonical: fairdm.core.sample.adding.AddSample.get_form_class
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddSample.get_form_class
+```
+
+````
+
+````{py:method} get_form_kwargs()
+:canonical: fairdm.core.sample.adding.AddSample.get_form_kwargs
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddSample.get_form_kwargs
+```
+
+````
+
+````{py:method} get_form(form_class=None)
+:canonical: fairdm.core.sample.adding.AddSample.get_form
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddSample.get_form
+```
+
+````
+
+````{py:method} get_success_message(cleaned_data)
+:canonical: fairdm.core.sample.adding.AddSample.get_success_message
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddSample.get_success_message
+```
+
+````
+
+````{py:method} get_success_url()
+:canonical: fairdm.core.sample.adding.AddSample.get_success_url
+
+```{autodoc2-docstring} fairdm.core.sample.adding.AddSample.get_success_url
+```
+
+````
+
+`````

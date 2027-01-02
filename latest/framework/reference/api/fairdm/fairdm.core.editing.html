@@ -417,6 +417,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.takes_request"><code class="docutils literal notranslate"><span class="pre">takes_request()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.RecordEditingPage"><code class="docutils literal notranslate"><span class="pre">RecordEditingPage</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.RecordEditingPage.OPEN"><code class="docutils literal notranslate"><span class="pre">RecordEditingPage.OPEN</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.RecordEditingPage.MISSING"><code class="docutils literal notranslate"><span class="pre">RecordEditingPage.MISSING</span></code></a></li>
@@ -564,7 +565,10 @@ changes, never from the tabs.</p>
 <h3>Functions<a class="headerlink" aria-label="Link to this heading: Functions" href="#functions" title="Link to this heading">¶</a></h3>
 <div aria-label="Table" class="daisy-sphinx-scroll" role="region" tabindex="0"><table class="autosummary longtable docutils align-left">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.editing.edit_links" title="fairdm.core.editing.edit_links"><code class="xref py py-obj docutils literal notranslate"><span class="pre">edit_links</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fairdm.core.editing.takes_request" title="fairdm.core.editing.takes_request"><code class="xref py py-obj docutils literal notranslate"><span class="pre">takes_request</span></code></a></p></td>
+<td><p>Say whether a form’s constructor names <code class="docutils literal notranslate"><span class="pre">request</span></code> or takes keyword arguments.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fairdm.core.editing.edit_links" title="fairdm.core.editing.edit_links"><code class="xref py py-obj docutils literal notranslate"><span class="pre">edit_links</span></code></a></p></td>
 <td><p>Find the editing pages the viewer may use on a record, keyed by the part each changes.</p></td>
 </tr>
 </tbody>
@@ -584,6 +588,16 @@ changes, never from the tabs.</p>
 </section>
 <section id="api">
 <h3>API<a class="headerlink" aria-label="Link to this heading: API" href="#api" title="Link to this heading">¶</a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="fairdm.core.editing.takes_request">
+<span class="sig-name descname"><span class="pre">takes_request</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">form_class</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: takes_request" href="#fairdm.core.editing.takes_request" title="Link to this definition">¶</a></dt>
+<dd><p>Say whether a form’s constructor names <code class="docutils literal notranslate"><span class="pre">request</span></code> or takes keyword arguments.</p>
+<p>Args:
+form_class: A form class.</p>
+<p>Returns:
+True when the form may be given the request.</p>
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="fairdm.core.editing.RecordEditingPage">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RecordEditingPage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: RecordEditingPage" href="#fairdm.core.editing.RecordEditingPage" title="Link to this definition">¶</a></dt>
@@ -1236,6 +1250,7 @@ record: A project, dataset, sample or measurement, of any registered type.</p>
 <li><a class="daisy-toc-link reference internal" href="#functions">Functions</a></li>
 <li><a class="daisy-toc-link reference internal" href="#data">Data</a></li>
 <li><a class="daisy-toc-link reference internal" href="#api">API</a><ul class="daisy-toc-list daisy-toc-deep">
+<li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.takes_request"><code class="docutils literal notranslate"><span class="pre">takes_request()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.RecordEditingPage"><code class="docutils literal notranslate"><span class="pre">RecordEditingPage</span></code></a><ul class="daisy-toc-list daisy-toc-deep">
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.RecordEditingPage.OPEN"><code class="docutils literal notranslate"><span class="pre">RecordEditingPage.OPEN</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.core.editing.RecordEditingPage.MISSING"><code class="docutils literal notranslate"><span class="pre">RecordEditingPage.MISSING</span></code></a></li>

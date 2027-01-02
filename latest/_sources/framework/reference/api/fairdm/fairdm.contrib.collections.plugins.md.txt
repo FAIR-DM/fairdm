@@ -597,6 +597,14 @@ Bases: {py:obj}`fairdm.plugins.mixins.PrivateRecordNotFoundMixin`, {py:obj}`fair
 
 ````
 
+````{py:method} get_add_sample_url()
+:canonical: fairdm.contrib.collections.plugins.RecordsTab.get_add_sample_url
+
+```{autodoc2-docstring} fairdm.contrib.collections.plugins.RecordsTab.get_add_sample_url
+```
+
+````
+
 ````{py:method} import_context()
 :canonical: fairdm.contrib.collections.plugins.RecordsTab.import_context
 

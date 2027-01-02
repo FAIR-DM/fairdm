@@ -51,6 +51,10 @@
 :class: autosummary longtable
 :align: left
 
+* - {py:obj}`takes_request <fairdm.core.editing.takes_request>`
+  - ```{autodoc2-docstring} fairdm.core.editing.takes_request
+    :summary:
+    ```
 * - {py:obj}`edit_links <fairdm.core.editing.edit_links>`
   - ```{autodoc2-docstring} fairdm.core.editing.edit_links
     :summary:
@@ -70,6 +74,13 @@
 ````
 
 ### API
+
+````{py:function} takes_request(form_class)
+:canonical: fairdm.core.editing.takes_request
+
+```{autodoc2-docstring} fairdm.core.editing.takes_request
+```
+````
 
 `````{py:class} RecordEditingPage(**kwargs)
 :canonical: fairdm.core.editing.RecordEditingPage

@@ -18,6 +18,7 @@ fairdm.core.sample.config
 fairdm.core.sample.filters
 fairdm.core.sample.admin
 fairdm.core.sample.apps
+fairdm.core.sample.adding
 fairdm.core.sample.forms
 fairdm.core.sample.plugins
 fairdm.core.sample.models

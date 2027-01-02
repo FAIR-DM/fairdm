@@ -482,6 +482,7 @@ commentsRunWhenDOMLoaded(addUtterances);
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.collections.plugins.RecordsTab.get_listing_entries"><code class="docutils literal notranslate"><span class="pre">RecordsTab.get_listing_entries()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.collections.plugins.RecordsTab.get_empty_state_heading"><code class="docutils literal notranslate"><span class="pre">RecordsTab.get_empty_state_heading()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.collections.plugins.RecordsTab.get_context_data"><code class="docutils literal notranslate"><span class="pre">RecordsTab.get_context_data()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.collections.plugins.RecordsTab.get_add_sample_url"><code class="docutils literal notranslate"><span class="pre">RecordsTab.get_add_sample_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.collections.plugins.RecordsTab.import_context"><code class="docutils literal notranslate"><span class="pre">RecordsTab.import_context()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.collections.plugins.RecordsTab.get_page_title"><code class="docutils literal notranslate"><span class="pre">RecordsTab.get_page_title()</span></code></a></li>
 </ul>
@@ -1017,6 +1018,15 @@ filterset: The filter set just built, before its form is.</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="fairdm.contrib.collections.plugins.RecordsTab.get_add_sample_url">
+<span class="sig-name descname"><span class="pre">get_add_sample_url</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: get_add_sample_url" href="#fairdm.contrib.collections.plugins.RecordsTab.get_add_sample_url" title="Link to this definition">¶</a></dt>
+<dd><p>Give the address that adds a sample, for a person who may add one.</p>
+<p>Returns:
+The address, or None on a page that is not a dataset’s Samples tab or
+for a person who may not add a sample to the dataset.</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="fairdm.contrib.collections.plugins.RecordsTab.import_context">
 <span class="sig-name descname"><span class="pre">import_context</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" aria-label="Link to this definition: import_context" href="#fairdm.contrib.collections.plugins.RecordsTab.import_context" title="Link to this definition">¶</a></dt>
 <dd><p>Say where the Import button leads, for a person who may import here.</p>
@@ -1276,6 +1286,7 @@ The tables, most numerous type first, each with its own query-string prefix.</p>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.collections.plugins.RecordsTab.get_listing_entries"><code class="docutils literal notranslate"><span class="pre">RecordsTab.get_listing_entries()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.collections.plugins.RecordsTab.get_empty_state_heading"><code class="docutils literal notranslate"><span class="pre">RecordsTab.get_empty_state_heading()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.collections.plugins.RecordsTab.get_context_data"><code class="docutils literal notranslate"><span class="pre">RecordsTab.get_context_data()</span></code></a></li>
+<li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.collections.plugins.RecordsTab.get_add_sample_url"><code class="docutils literal notranslate"><span class="pre">RecordsTab.get_add_sample_url()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.collections.plugins.RecordsTab.import_context"><code class="docutils literal notranslate"><span class="pre">RecordsTab.import_context()</span></code></a></li>
 <li><a class="daisy-toc-link reference internal" href="#fairdm.contrib.collections.plugins.RecordsTab.get_page_title"><code class="docutils literal notranslate"><span class="pre">RecordsTab.get_page_title()</span></code></a></li>
 </ul>
