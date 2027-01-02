@@ -3,9 +3,6 @@
 from controlled_vocabularies.fields import ConceptField
 from django.conf import settings
 from django.core.exceptions import ValidationError
-from django.db.models import Count
-from django.db.models.signals import pre_delete
-from django.dispatch import receiver
 from django.urls import reverse
 from django.utils.functional import cached_property
 from django.utils.translation import gettext
@@ -23,15 +20,17 @@ from ..abstract import (
     AbstractDate,
     AbstractDescription,
     AbstractIdentifier,
+    CheckedIdentifierSave,
     VisibleModel,
+    VocabularyGuardedSave,
 )
-from ..managers import RecordQuerySet, ReleasedRecordsManager
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
     DATE_TYPES,
     DESCRIPTION_TYPES,
     IDENTIFIER_TYPES,
 )
+from .managers import DatasetManager, DatasetQuerySet
 
 
 def get_default_license_pk():
@@ -126,94 +125,6 @@ class DatasetLiteratureRelation(models.Model):
     def __str__(self):
         """Show the dataset, the relation and the literature item."""
         return f"{self.dataset} {self.get_relationship_type_display()} {self.literature_item}"
-
-
-class DatasetQuerySet(RecordQuerySet):
-    """QuerySet for datasets, with helpers that load related records in a bounded number of queries.
-
-    None of the methods widens an already-narrowed query. ``Dataset.objects`` excludes private
-    datasets before a caller holds a queryset, so ``Dataset.all_objects`` is the route to every
-    dataset.
-    """
-
-    every_record_permissions = ("dataset.view_dataset",)
-
-    def released(self) -> "DatasetQuerySet":
-        """Return the public datasets, which anyone may open.
-
-        A dataset's own visibility decides; its project's has no bearing.
-
-        Returns:
-            The public datasets.
-        """
-        return self.filter(visibility=Visibility.PUBLIC)
-
-    def published(self) -> "DatasetQuerySet":
-        """Return the datasets whose ``published`` flag is set.
-
-        Call it on ``all_objects``, not ``objects``: the default manager excludes
-        private datasets, and a dataset published before publishing made it public may
-        still be private.
-
-        Returns:
-            The published datasets.
-        """
-        return self.filter(published=True)
-
-    def with_related(self) -> "DatasetQuerySet":
-        """Prefetch the project and contributors.
-
-        Returns:
-            The queryset with the prefetches applied.
-        """
-        return self.prefetch_related(
-            "project",
-            "contributors",
-        )
-
-    def with_contributors(self) -> "DatasetQuerySet":
-        """Prefetch only the contributors, which is lighter than ``with_related()``.
-
-        Returns:
-            The queryset with the prefetch applied.
-        """
-        return self.prefetch_related("contributors")
-
-    def with_list_data(self) -> "DatasetQuerySet":
-        """Load everything a dataset card draws, and annotate its sample and measurement counts.
-
-        The counts are not filtered: a sample or measurement is as visible as its dataset, and
-        this queryset is already narrowed to the datasets the visitor may see.
-
-        Returns:
-            The queryset with the related records and counts loaded.
-        """
-        # `distinct=True` is load-bearing: two counts in one query become two joins that
-        # multiply each other's rows.
-        # The contributor prefetch reaches the person, because a card names every contributor.
-        return (
-            self.select_related("project", "license")
-            .prefetch_related("keywords", "descriptions", "contributors__contributor")
-            .annotate(
-                sample_count=Count("samples", distinct=True),
-                measurement_count=Count("measurements", distinct=True),
-            )
-        )
-
-    def with_metadata(self) -> "DatasetQuerySet":
-        """Prefetch descriptions, dates, identifiers, contributions and keywords.
-
-        Returns:
-            The queryset with the prefetches applied.
-        """
-        return super().with_metadata().prefetch_related("contributors", "keywords")
-
-
-class DatasetManager(
-    ReleasedRecordsManager,
-    models.Manager.from_queryset(DatasetQuerySet),  # type: ignore[misc]
-):
-    """The default manager for ``Dataset``, which excludes private datasets."""
 
 
 class Dataset(VisibleModel):
@@ -449,45 +360,7 @@ class PublishedDatasetProtect(Exception):
         super().__init__(message)
 
 
-@receiver(pre_delete, sender=Dataset)
-def prevent_published_dataset_deletion(sender, instance, **kwargs):
-    """Block deleting a published dataset, however the deletion is reached.
-
-    The signal fires for a single delete, a queryset delete and a cascade from a
-    project, so the portal's pages and the API share this one rule.
-
-    Args:
-        sender: The Dataset model class.
-        instance: The dataset being deleted.
-        **kwargs: Additional signal arguments.
-
-    Raises:
-        PublishedDatasetProtect: The dataset is published.
-    """
-    if instance.published:
-        raise PublishedDatasetProtect(instance)
-
-
-def prevent_published_record_deletion(sender, instance, **kwargs):
-    """Block deleting a sample or measurement of a published dataset, by any route.
-
-    Connected to ``pre_delete`` for ``Sample`` and ``Measurement``. Every type a portal
-    registers deletes its base row too, so the one connection covers them all.
-
-    Args:
-        sender: The Sample or Measurement model class.
-        instance: The record being deleted.
-        **kwargs: Additional signal arguments.
-
-    Raises:
-        PublishedDatasetProtect: The record's dataset is published.
-    """
-    dataset = Dataset.all_objects.filter(pk=instance.dataset_id, published=True).first()
-    if dataset is not None:
-        raise PublishedDatasetProtect(dataset, record=instance)
-
-
-class DatasetDescription(AbstractDescription):
+class DatasetDescription(VocabularyGuardedSave, AbstractDescription):
     """Typed prose about a dataset, at most one description per type.
 
     A database constraint enforces it, and ``clean()`` names the type in the error a
@@ -531,7 +404,7 @@ class DatasetDescription(AbstractDescription):
                 )
 
 
-class DatasetDate(AbstractDate):
+class DatasetDate(VocabularyGuardedSave, AbstractDate):
     """Typed dates marking points in a dataset's life, at most one date per type.
 
     A database constraint enforces it, and a form reports a second one as a
@@ -561,7 +434,9 @@ class DatasetDate(AbstractDate):
     )
 
 
-class DatasetIdentifier(AbstractIdentifier):
+class DatasetIdentifier(
+    VocabularyGuardedSave, CheckedIdentifierSave, AbstractIdentifier
+):
     """Typed external identifier naming a dataset outside the portal, at most one per type.
 
     Enforced by a database constraint. The same value cannot name two records: the

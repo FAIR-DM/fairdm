@@ -22,7 +22,7 @@ A portal ID is the record's `uuid`, and the first letter says which kind of reco
 :language: python
 :caption: reference/permalinks.py
 :start-at: def matches_pattern
-:end-before: def follow_permalink
+:end-before: def prefix_of_a_dataset
 ```
 
 ### {py:func}`~fairdm.core.portal_ids.portal_id_prefix`
@@ -33,10 +33,11 @@ A portal ID is the record's `uuid`, and the first letter says which kind of reco
 - **Raises**: `ValueError` when the model is not one of the five that have a portal ID.
 - **What it does**: Reads the letter from `fairdm.core.portal_ids.CORE_MAPPING`, the one place the letters are declared. The `uuid` fields of the core models call it for their `prefix`.
 
-```python
-from fairdm.core.portal_ids import portal_id_prefix
-
-portal_id_prefix("dataset.Dataset")  # "d"
+```{literalinclude} ../example/reference/permalinks.py
+:language: python
+:caption: reference/permalinks.py
+:start-at: def prefix_of_a_dataset
+:end-before: def follow_permalink
 ```
 
 ### `OVERVIEW_URL_NAMES`

@@ -205,8 +205,9 @@ class TestTheStart:
         assert order == sorted(order)
 
     def test_the_worker_and_beat_commands(self):
-        assert 'exec celery --app "${CELERY_APP:-config}" worker "$@"' in ENTRYPOINT
-        assert 'exec celery --app "${CELERY_APP:-config}" beat "$@"' in ENTRYPOINT
+        default = "${CELERY_APP:-fairdm.conf.celery}"
+        assert f'exec celery --app "{default}" worker "$@"' in ENTRYPOINT
+        assert f'exec celery --app "{default}" beat "$@"' in ENTRYPOINT
         assert 'exec "$@"' in ENTRYPOINT
 
     def test_a_step_that_is_not_executable_is_skipped_with_a_line(self):

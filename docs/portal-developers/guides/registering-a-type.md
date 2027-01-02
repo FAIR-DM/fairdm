@@ -15,6 +15,8 @@ A registration lives in a module named `config.py` in the app. FairDM imports th
 :end-before: search_fields
 ```
 
+FairDM imports the `config` modules when its own app is ready, in the order of `INSTALLED_APPS`, and then each app's `plugins` module. The portal's apps come before FairDM's in that list, so every app's models are loaded and the portal's own apps are ready before the first `config` module is imported.
+
 The class extends the base configuration for its kind, `BaseSampleConfiguration` or `BaseMeasurementConfiguration`, and `@register` builds one instance of it and adds it to the registry. `model` names the type, and `fields` the fields every generated part is built from. Starting from the base list keeps the fields every sample has, such as its name, dataset and location.
 
 The registry checks the class as it is built. A field name that does not exist, a model registered twice or `Sample` registered by itself stops the portal at start-up, with a message that names the model, the option and what is wrong:

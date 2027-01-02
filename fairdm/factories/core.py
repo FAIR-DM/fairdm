@@ -390,12 +390,12 @@ class SampleFactory(ConceptFieldFactory):
     """Abstract factory for creating Sample instances.
 
     ``Sample`` is a polymorphic base that cannot be created directly (only a registered
-    specimen type can be) - see ``fairdm.core.sample.models.Sample``'s ``pre_save`` guard. This
-    factory declares the fields every specimen shares and is meant to be subclassed, never
-    instantiated on its own. A portal defines its own concrete subclasses in its own
-    factories module, alongside its own specimen types. The demo project in the FairDM
-    repository, not in the published package, has examples (``RockSampleFactory``,
-    ``WaterSampleFactory``, ``SoilSampleFactory``, ...).
+    specimen type can be): a ``pre_save`` guard and ``bulk_create`` both refuse a bare
+    row. This factory declares the fields every specimen shares and is meant to be
+    subclassed, never instantiated on its own. A portal defines its own concrete
+    subclasses in its own factories module, alongside its own specimen types. The demo
+    project in the FairDM repository, not in the published package, has examples
+    (``RockSampleFactory``, ``WaterSampleFactory``, ``SoilSampleFactory``, ...).
 
     To create descriptions/dates on a concrete subclass:
         RockSampleFactory(descriptions=2)
@@ -449,13 +449,13 @@ class MeasurementIdentifierFactory(ConceptFieldFactory):
 class MeasurementFactory(DjangoModelFactory):
     """Abstract factory for creating Measurement instances.
 
-    ``Measurement`` is a polymorphic base that cannot be created directly (only a registered
-    measurement type can be) - see ``fairdm.core.measurement.models.Measurement``'s ``clean``
-    guard. This factory declares the fields every measurement shares and is meant to be
-    subclassed, never instantiated on its own. A portal defines its own concrete
-    subclasses in its own factories module, alongside its own measurement types. The
-    demo project in the FairDM repository, not in the published package, has examples
-    (``ExampleMeasurementFactory``, ``XRFMeasurementFactory``, ...).
+    ``Measurement`` is a polymorphic base that cannot be created directly (only a
+    registered measurement type can be): a ``pre_save`` guard and ``bulk_create`` both
+    refuse a bare row. This factory declares the fields every measurement shares and is
+    meant to be subclassed, never instantiated on its own. A portal defines its own
+    concrete subclasses in its own factories module, alongside its own measurement
+    types. The demo project in the FairDM repository, not in the published package, has
+    examples (``ExampleMeasurementFactory``, ``XRFMeasurementFactory``, ...).
 
     By default, creates a minimal Measurement with only required fields. Dataset is
     auto-created if not provided, but ``sample`` has no default and must always be passed

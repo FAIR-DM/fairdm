@@ -12,7 +12,7 @@ from django.core.checks import Warning as CheckWarning
 from django.core.exceptions import ImproperlyConfigured
 from django.db.utils import OperationalError, ProgrammingError
 
-from fairdm.conf.environment import NON_PRODUCTION_ENVIRONMENTS
+from fairdm.conf.environment import NON_PRODUCTION_ENVIRONMENTS, PLACEHOLDER_SITE_NAME
 
 logger = logging.getLogger(__name__)
 
@@ -233,6 +233,25 @@ def check_debug_false(app_configs, **kwargs):
         )
 
     return errors
+
+
+@register(DeployTags.deploy, DeployTags.production_critical, deploy=True)
+def check_site_name_set(app_configs, **kwargs):
+    """Report fairdm.E007 when SITE_NAME is the placeholder FairDM gives by default.
+
+    The name is the sender of every email and heads pages wherever no name has been
+    saved on the portal identity.
+    """
+    if getattr(settings, "SITE_NAME", "") != PLACEHOLDER_SITE_NAME:
+        return []
+    return [
+        Error(
+            f"SITE_NAME is {PLACEHOLDER_SITE_NAME!r}, the placeholder FairDM gives an "
+            "unset DJANGO_SITE_NAME.",
+            hint="Set DJANGO_SITE_NAME to the portal's name.",
+            id="fairdm.E007",
+        )
+    ]
 
 
 @register(Tags.security, DeployTags.deploy, DeployTags.production_critical, deploy=True)

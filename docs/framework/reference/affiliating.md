@@ -148,7 +148,7 @@ It changes [the affiliations of a contributor](../guides/contributors-and-credit
 | Method | Refused with | When |
 |---|---|---|
 | `affiliate` | You are already affiliated with %(organization)s. | The person has an affiliation to it, of any type, or a concurrent one made it first |
-| `create_organization` | You cannot have left an organization you have just added. Leave Until empty. | `end` is given |
+| `create_organization` | An organization you add cannot already be left. Leave Until empty. | `end` is given |
 | `end` | This affiliation has already ended. | It has an end date |
 | `make_primary` | An affiliation that has ended cannot be your primary one. | It has an end date |
 | `end`, `remove`, `make_primary` | That affiliation is not yours to change. | The affiliation belongs to somebody else |

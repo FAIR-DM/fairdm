@@ -138,8 +138,10 @@ class FileReader:
             are passed on so a row keeps its line number, up to twice the limit.
 
         Raises:
-            FileProblem: With code ``too_many_rows`` when the file goes on past the
-                blank rows passed, so rows after them would be left out unseen.
+            FileProblem: With code ``too_many_rows`` when a row with a value comes
+                after the blank rows passed, so it would be left out unseen. Empty
+                rows at the end of the file, which a spreadsheet often carries, are
+                read past and never counted.
         """
         wanted = cls.MAX_ROWS + 2
         filled = 0
@@ -150,7 +152,7 @@ class FileReader:
             if filled >= wanted:
                 return
             if count >= 2 * wanted:
-                if next(rows, None) is not None:
+                if any(not all(cls.blank(cell) for cell in rest) for rest in rows):
                     raise cls.too_many_rows()
                 return
 

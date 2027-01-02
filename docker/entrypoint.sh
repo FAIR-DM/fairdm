@@ -33,11 +33,11 @@ case "${1:-web}" in
     ;;
   worker)
     shift
-    exec celery --app "${CELERY_APP:-config}" worker "$@"
+    exec celery --app "${CELERY_APP:-fairdm.conf.celery}" worker "$@"
     ;;
   beat)
     shift
-    exec celery --app "${CELERY_APP:-config}" beat "$@"
+    exec celery --app "${CELERY_APP:-fairdm.conf.celery}" beat "$@"
     ;;
   *)
     exec "$@"

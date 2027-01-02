@@ -23,10 +23,10 @@ from fairdm.contributors.services.crediting import Crediting
 from fairdm.core.sample.config import BaseSampleConfiguration
 from fairdm.core.vocabularies import DESCRIPTION_TYPES
 from fairdm.factories import (
+    DatasetDescriptionFactory,
     DatasetFactory,
     PersonFactory,
     ProjectFactory,
-    SampleDescriptionFactory,
 )
 from fairdm.portal_roles import PortalRoles
 from fairdm.registry import registry
@@ -320,18 +320,19 @@ def test_a_loans_purpose_is_rendered_as_markdown(sample):
 
 
 @pytest.mark.django_db
-def test_a_summary_is_plain_text_without_markup(sample):
-    SampleDescriptionFactory(
-        related=sample,
+def test_a_summary_is_plain_text_without_markup():
+    dataset = DatasetFactory()
+    DatasetDescriptionFactory(
+        related=dataset,
         type_id=f"{DESCRIPTION_TYPES}/abstract",
         value="## Background\n\nA core of **fine** silt.",
     )
     template = Template(
-        "{% with summary=sample.get_abstract_summary %}"
+        "{% with summary=dataset.get_abstract_summary %}"
         "{% if summary %}<p>{{ summary }}</p>{% endif %}{% endwith %}"
     )
 
-    assert template.render(Context({"sample": sample})) == (
+    assert template.render(Context({"dataset": dataset})) == (
         "<p>Background — A core of fine silt.</p>"
     )
 

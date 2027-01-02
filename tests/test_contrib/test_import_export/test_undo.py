@@ -417,3 +417,42 @@ class TestUndoOfEmptyValues:
         assert restored.hardness_mohs is None
         assert restored.weight_grams is None
         assert restored.location is None
+
+
+class TestUndoOfALaterImport:
+    """Undoing a later import of a record leaves an earlier one undoable."""
+
+    def test_the_earlier_import_has_no_conflict_after_the_later_is_undone(
+        self, make_job, open_dataset, editor_for_undo
+    ):
+        record = RockSampleFactory(
+            dataset=open_dataset, local_id="TWICE", rock_type="granite"
+        )
+
+        def imported(rock_type):
+            job = make_job(
+                [
+                    {
+                        "name": record.name,
+                        "local_id": "TWICE",
+                        "rock_type": rock_type,
+                        "collection_date": "2024-06-30",
+                    }
+                ]
+            )
+            ImportRun(job).check()
+            ImportJob.objects.filter(pk=job.pk).update(
+                status=ImportJob.Status.IMPORTING
+            )
+            ImportRun(job).perform(editor_for_undo)
+            job.refresh_from_db()
+            return job
+
+        earlier = imported("basalt")
+        later = imported("gneiss")
+        ImportJob.objects.filter(pk=later.pk).update(status=ImportJob.Status.UNDOING)
+        later.refresh_from_db()
+        ImportUndo(later).undo(None)
+
+        assert RockSample.all_objects.get(pk=record.pk).rock_type == "basalt"
+        assert ImportUndo(earlier).conflicts(lock=False)["entries"] == []

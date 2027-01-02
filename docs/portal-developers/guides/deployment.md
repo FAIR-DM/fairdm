@@ -34,6 +34,7 @@ COMPOSE_FILE=compose.production.yaml
 PORTAL_IMAGE=ghcr.io/<owner>/sediments
 PORTAL_IMAGE_TAG=main
 DJANGO_SITE_DOMAIN=cores.example.org
+DJANGO_SITE_NAME=Sediment Cores
 DJANGO_SECRET_KEY=<at least 50 random characters>
 NUM_PROXIES=1
 POSTGRES_PASSWORD=<a long random password>
@@ -103,15 +104,9 @@ Backups and other scheduled work run as Celery tasks, so the stack runs a worker
 :end-before: "  postgres:"
 ```
 
-The image's entrypoint takes `web`, the default, `worker` or `beat`, and passes the rest of the command to Celery. Both wait for `django`, which migrates the database before it is healthy. They find the Celery app in the portal's `config` package, which exposes FairDM's:
+The image's entrypoint takes `web`, the default, `worker` or `beat`, and passes the rest of the command to Celery. Both wait for `django`, which migrates the database before it is healthy. They run FairDM's Celery app, `fairdm.conf.celery`, which finds the tasks of every installed app, the portal's own included.
 
-```{literalinclude} ../example/config/__init__.py
-:language: python
-:caption: config/__init__.py
-:start-at: from fairdm
-```
-
-Set `CELERY_APP` if the app is elsewhere, and `WSGI_APP` if the WSGI application isn't `config.wsgi:application`. A worker builds the archive of uploaded files on its own disk before it sends it to the bucket, so give the server free disk of about twice the size of the files. [Running a background worker](../how-to/run-a-background-worker-in-a-container.md) adds a task of the portal's own.
+Set `CELERY_APP` to run a Celery app of the portal's own, and `WSGI_APP` if the WSGI application isn't `config.wsgi:application`. A worker builds the archive of uploaded files on its own disk before it sends it to the bucket, so give the server free disk of about twice the size of the files. [Running a background worker](../how-to/run-a-background-worker-in-a-container.md) adds a task of the portal's own.
 
 :::{admonition} One scheduler for each portal
 :class: warning

@@ -66,7 +66,7 @@ When the update moves the PostGIS tag to a new major version of PostgreSQL, the 
 Dependabot opens a pull request when FairDM publishes a release. Run `copier update` on that branch, as above, rather than merging the bump alone, which would move FairDM without its image and database.
 :::
 
-## Update code that uses a removed or moved name
+## Update removed or moved names
 
 A release can remove or move a name that a portal imports. Search the portal's code for each name below and change it.
 

@@ -10,6 +10,13 @@ def matches_pattern(sample):
     # True
 
 
+def prefix_of_a_dataset():
+    from fairdm.core.portal_ids import portal_id_prefix
+
+    return portal_id_prefix("dataset.Dataset")
+    # "d"
+
+
 def follow_permalink(client, sample):
     from fairdm.views.permalink import get_permalink
 

@@ -291,7 +291,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 
 ## Code
 
-- `fairdm/core/dataset/models.py` (`Dataset`, `DatasetManager`, `DatasetQuerySet`, `DatasetLiteratureRelation`, `DATACITE_RELATIONSHIP_TYPES`, `get_default_license_pk`), `fairdm/utils/choices.py` (`Visibility`)
+- `fairdm/core/dataset/models.py` (`Dataset`, `DatasetLiteratureRelation`, `DATACITE_RELATIONSHIP_TYPES`, `get_default_license_pk`), `fairdm/core/dataset/managers.py` (`DatasetManager`, `DatasetQuerySet`), `fairdm/utils/choices.py` (`Visibility`)
 - `fairdm/management/commands/seed_licenses.py`; `FAIRDM_DEFAULT_LICENSE` in `fairdm/conf/settings/addons.py`
 - `fairdm/core/dataset/views.py` (`DatasetCreateView`, `DatasetListView`), `fairdm/core/dataset/forms.py` (`DatasetForm`, `DatasetCreateForm`), `fairdm/core/dataset/filters.py` (`DatasetFilter`), `fairdm/core/dataset/urls.py`, `fairdm/core/forms.py` (`ManagerOnlyFieldsMixin`)
 - `fairdm/core/dataset/plugins.py` (`Overview`, `dataset_records_visible`), `fairdm/core/dataset/templates/dataset/dataset_detail.html`, `fairdm/core/dataset/templates/cotton/dataset/card.html`

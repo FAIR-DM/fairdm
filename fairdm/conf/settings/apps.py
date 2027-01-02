@@ -7,8 +7,6 @@ behind the Django contrib apps, which must load first. A portal adds its own mid
 template context processors after ``setup()`` returns.
 """
 
-import socket
-
 from fairdm.conf.environment import env
 
 BASE_DIR = globals()["BASE_DIR"]
@@ -172,9 +170,6 @@ TEMPLATES = [
 
 ROOT_URLCONF = env("DJANGO_ROOT_URLCONF")
 
-# Set by portal projects.
-WSGI_APPLICATION = None
-
 SITE_ID = env("DJANGO_SITE_ID")
 SITE_DOMAIN = env("DJANGO_SITE_DOMAIN")
 SITE_NAME = META_SITE_NAME = env("DJANGO_SITE_NAME")
@@ -193,7 +188,6 @@ TIME_ZONE = env("DJANGO_TIME_ZONE", default="UTC")
 USE_TZ = True
 LANGUAGE_CODE = "en"
 USE_I18N = True
-USE_L10N = True
 
 PARLER_DEFAULT_LANGUAGE_CODE = "en"
 PARLER_LANGUAGES = {
@@ -210,12 +204,6 @@ PARLER_LANGUAGES = {
 
 FIXTURE_DIRS = (str(BASE_DIR / "fixtures"),)
 LOCALE_PATHS = [str(BASE_DIR / "project" / "locale")]
-
-# The gateway address of each local network, for the debug toolbar.
-INTERNAL_IPS = [
-    ".".join(ip.split(".")[:-1] + ["1"])
-    for ip in socket.gethostbyname_ex(socket.gethostname())[2]
-]
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = ["daisyui"]
 CRISPY_TEMPLATE_PACK = "daisyui"

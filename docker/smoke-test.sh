@@ -82,6 +82,7 @@ portal_env() {
     printf '%s\n' \
         "DJANGO_SECRET_KEY=$secret_key" \
         "DJANGO_SITE_DOMAIN=localhost" \
+        "DJANGO_SITE_NAME=Smoke Portal" \
         "POSTGRES_HOST=${POSTGRES_HOST_OVERRIDE:-$db_host}" \
         "POSTGRES_PORT=$db_port" \
         "POSTGRES_DB=$db_name" \

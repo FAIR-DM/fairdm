@@ -271,7 +271,26 @@ project in `example/`.
 - Where the repository builds its documentation, the build treats warnings as errors, so a page
   left out of the contents, a broken cross-reference or a missing include fails it.
 - The running example's test runs with the rest of the suite.
-- Everything else, including that a subject is taught once, is checked in review.
+- `tests/test_docs/test_writing_rules.py` reads every page under `users/`, `portal-developers/`
+  and `framework/`, leaving out the generated API reference, and fails, naming the file and
+  line, on:
+  - a sentence whose only job is to point at a link, and a link in a page's lead,
+  - a lead that says what the page covers, such as "This page …",
+  - an admonition without a title, a bare note, warning or danger, and more than three notes on
+    a page,
+  - a heading of more than five words, and a heading followed directly by a subheading,
+  - "easily", "simply", "just", "merely", "straightforward" or "easy", and a semicolon, outside
+    code,
+  - a `literalinclude` with `:pyobject:`, and a Python block written on a page of a section that
+    has a running example,
+  - a management command run any way other than the one the project additions name,
+  - a tutorial part whose title doesn't start with its number, and a how-to guide without a
+    `## The result` section, troubleshooting entries aside.
+- A line the check reports wrongly ends with `<!-- writing-rules: allow -->`, which a reviewer
+  accepts as part of the change.
+- Everything else is checked in review, including that a subject is taught once, that a block's
+  imports are in the range included, that a sentence doesn't name the module a block imports
+  from, and that a how-to guide has one action to a step.
 
 ## Project additions
 

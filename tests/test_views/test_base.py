@@ -3,7 +3,9 @@
 import django_tables2 as tables
 import pytest
 from django.contrib.auth.models import AnonymousUser
+from django.contrib.messages.storage.fallback import FallbackStorage
 
+from fairdm.core.choices import ProjectStatus
 from fairdm.core.models import Project
 from fairdm.factories import ProjectFactory
 from fairdm.utils.choices import Visibility
@@ -104,6 +106,33 @@ class TestFairDMBaseViews:
                 failed.append(f"{name}: no meta in the context")
 
         assert not failed, "\n".join(failed)
+
+
+@pytest.mark.django_db
+class TestFairDMFormViewsPost:
+    def test_the_create_and_update_views_save_a_valid_post_and_redirect(self, rf, user):
+        data = {
+            "name": "Posted",
+            "status": ProjectStatus.CONCEPT,
+            "visibility": Visibility.PUBLIC,
+        }
+
+        def post(values):
+            request = rf.post("/", values)
+            request.user = user
+            request.session = {}
+            request._messages = FallbackStorage(request)
+            return request
+
+        created = ConcreteCreateView.as_view()(post(data))
+        project = Project.all_objects.get(name="Posted")
+        updated = ConcreteUpdateView.as_view()(
+            post({**data, "name": "Renamed"}), pk=project.pk
+        )
+
+        assert (created.status_code, updated.status_code) == (302, 302)
+        project.refresh_from_db()
+        assert project.name == "Renamed"
 
 
 @pytest.mark.django_db

@@ -322,16 +322,27 @@ class ImportUndo:
             self.advance(rows)
 
     def restore_updated(self):
-        """Put back the values each changed record held before the import."""
+        """Put back the values each changed record held before the import.
+
+        ``modified`` goes back too, so an earlier import's record of the values still
+        matches and that import can still be undone.
+        """
         model = self.job.model
         fields = {field.attname: field for field in model._meta.concrete_fields}
         for rows in self.chunks(ImportRow.Outcome.UPDATE):
             records = model.all_objects.in_bulk([row.record_pk for row in rows])
             for row in rows:
                 record = records[row.record_pk]
-                for attname, value in row.before.items():
+                before = dict(row.before)
+                modified = before.pop("modified", None)
+                for attname, value in before.items():
                     if value is not None:
                         value = fields[attname].to_python(value)
                     setattr(record, attname, value)
                 record.save()
+                if modified is not None:
+                    # save() sets ``modified`` to now, so the time is written after it.
+                    model.all_objects.filter(pk=record.pk).update(
+                        modified=fields["modified"].to_python(modified)
+                    )
             self.advance(rows)

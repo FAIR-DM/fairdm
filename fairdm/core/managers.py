@@ -264,6 +264,39 @@ class PolymorphicRecordQuerySet(RecordQuerySet, PrefetchPolymorphicQuerySet):
 class DatasetRecordQuerySet(RecordVisibilityMixin, PolymorphicRecordQuerySet):
     """The queryset of the records that sit in a dataset: samples and measurements."""
 
+    def bulk_create(self, objs, *args, child_rows_follow=False, **kwargs):
+        """Insert the rows, refusing any whose child row this call cannot vouch for.
+
+        ``bulk_create`` skips ``save()`` and its ``pre_save`` guard, and Django cannot
+        bulk-insert a child model's own fields through the base. A row is bare when its
+        type is unset or names the base model, and is always refused. A base row typed
+        as a registered type has no child row until the caller inserts one, so it is
+        refused unless the caller states that the child rows are inserted straight
+        after, as the demo's large-dataset seed does.
+
+        Args:
+            objs: The instances to insert.
+            *args: Passed on to ``QuerySet.bulk_create``.
+            child_rows_follow: Accept rows typed as a registered type; the caller
+                inserts their child rows in the same transaction.
+            **kwargs: Passed on to ``QuerySet.bulk_create``.
+
+        Returns:
+            The inserted instances.
+
+        Raises:
+            ValidationError: One of the rows is a bare base row, or is typed as a
+                registered type and ``child_rows_follow`` is not set.
+        """
+        objs = list(objs)
+        base = self.model.type_of
+        base_type = ContentType.objects.get_for_model(base, for_concrete_model=False)
+        if any(obj.polymorphic_ctype_id in (None, base_type.pk) for obj in objs):
+            raise base.base_row_error()
+        if objs and not child_rows_follow:
+            raise base.typed_row_error()
+        return super().bulk_create(objs, *args, **kwargs)
+
 
 class ReleasedRecordsManager:
     """The default manager of every record kind: what everyone may see.

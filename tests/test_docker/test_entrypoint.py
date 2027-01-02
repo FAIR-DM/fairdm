@@ -60,7 +60,7 @@ class TestWorkerAndPassThrough:
         process, calls = run_entrypoint("worker")
 
         assert process.returncode == 0
-        assert calls == ["celery --app config worker"]
+        assert calls == ["celery --app fairdm.conf.celery worker"]
 
     def test_celery_app_sets_the_application_the_worker_runs(self, run_entrypoint):
         process, calls = run_entrypoint("worker", CELERY_APP="portal.celery")
@@ -74,7 +74,9 @@ class TestWorkerAndPassThrough:
         )
 
         assert process.returncode == 0
-        assert calls == ["celery --app config worker --loglevel INFO --concurrency 2"]
+        assert calls == [
+            "celery --app fairdm.conf.celery worker --loglevel INFO --concurrency 2"
+        ]
 
     def test_any_other_command_runs_as_given_with_its_arguments(self, run_entrypoint):
         process, calls = run_entrypoint("tool", "shell", "--no-startup")
@@ -94,7 +96,7 @@ class TestBeat:
         process, calls = run_entrypoint("beat")
 
         assert process.returncode == 0
-        assert calls == ["celery --app config beat"]
+        assert calls == ["celery --app fairdm.conf.celery beat"]
 
     def test_celery_app_sets_the_application_beat_runs(self, run_entrypoint):
         process, calls = run_entrypoint("beat", CELERY_APP="portal.celery")
@@ -106,7 +108,7 @@ class TestBeat:
         process, calls = run_entrypoint("beat", "--loglevel", "INFO")
 
         assert process.returncode == 0
-        assert calls == ["celery --app config beat --loglevel INFO"]
+        assert calls == ["celery --app fairdm.conf.celery beat --loglevel INFO"]
 
     def test_beat_runs_no_start_steps(self, run_entrypoint, tmp_path):
         step = tmp_path / "10-first"
@@ -116,7 +118,7 @@ class TestBeat:
         process, calls = run_entrypoint("beat", FAIRDM_START_DIR=str(tmp_path))
 
         assert process.returncode == 0
-        assert calls == ["celery --app config beat"]
+        assert calls == ["celery --app fairdm.conf.celery beat"]
 
 
 class TestStartSteps:
@@ -216,4 +218,4 @@ class TestStartSteps:
         process, calls = run_entrypoint("worker", FAIRDM_START_DIR=str(start_dir))
 
         assert process.returncode == 0
-        assert calls == ["celery --app config worker"]
+        assert calls == ["celery --app fairdm.conf.celery worker"]

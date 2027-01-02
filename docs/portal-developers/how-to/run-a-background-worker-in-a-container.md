@@ -2,7 +2,7 @@
 
 Work that takes longer than a page should wait for runs as a Celery task on a worker, a container of the portal's own image.
 
-This guide writes a task of the portal's own and runs it on the worker. It builds on the [deployment guide](../guides/deployment.md#the-worker-and-the-scheduler), which starts the worker with the scheduler beside the portal and finds the Celery app in the portal's `config` package. FairDM's own tasks, such as the backups, run on the same worker.
+This guide writes a task of the portal's own and runs it on the worker. It builds on the [deployment guide](../guides/deployment.md#the-worker-and-the-scheduler), which starts the worker with the scheduler beside the portal and runs FairDM's Celery app. FairDM's own tasks, such as the backups, run on the same worker.
 
 ## Write a task
 
@@ -40,7 +40,7 @@ Pass a task the identifiers of records rather than the records themselves, since
 
 3. Commit and push. Once the workflow has published the new image, `docker compose pull` and `docker compose up --detach` on the server give the production worker the task too.
 
-In the production stack, everything after `worker` in the service's command goes to Celery, as in `worker --loglevel INFO --concurrency 2`. If the Celery app isn't in the `config` package, set `CELERY_APP` to the module that holds it.
+In the production stack, everything after `worker` in the service's command goes to Celery, as in `worker --loglevel INFO --concurrency 2`. To run a Celery app of the portal's own, set `CELERY_APP` to the module that holds it.
 
 :::{admonition} The worker needs the portal's settings
 :class: note

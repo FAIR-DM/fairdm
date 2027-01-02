@@ -40,9 +40,9 @@ from fairdm.views import FairDMTemplateView
 class OverviewPlugin(Plugin, FairDMTemplateView):
     """Reusable overview plugin for displaying object details.
 
-    This base class provides a standard overview/detail view for any model.
-    Portal developers can inherit from this and customize:
-    - menu: Configure tab label, icon, and order
+    This base class provides a standard overview/detail view for any model. The tab's
+    label, icon and order are given to ``plugins.register``. Portal developers can
+    inherit from this and customize:
     - template_name: Override the template (or use hierarchical resolution)
     - get_context_data(): Add custom context variables
     - permission: Set required permission for access
@@ -50,31 +50,28 @@ class OverviewPlugin(Plugin, FairDMTemplateView):
     Attributes:
         page_lead: The line under the page title.
         page_icon: The icon shown beside the page title.
-        menu: The tab label, icon and order.
 
     Example:
         ```python
+        from django.utils.translation import gettext_lazy as _
+
         from fairdm import plugins
         from fairdm.core.plugins import OverviewPlugin
 
 
-        @plugins.register(Sample)
-        class SampleOverview(OverviewPlugin):
-            menu = {"label": "Overview", "icon": "eye", "order": 0}
-            template_name = "samples/sample_overview.html"
+        @plugins.register(Station, label=_("Overview"), icon="overview", order=0)
+        class StationOverview(OverviewPlugin):
+            template_name = "stations/station_overview.html"
 
             def get_context_data(self, **kwargs):
                 context = super().get_context_data(**kwargs)
-                context["measurements"] = Measurement.all_objects.visible_to(
-                    self.request.user
-                ).filter(sample=self.base_object)
+                context["readings"] = self.base_object.readings.all()
                 return context
         ```
     """
 
     page_lead = _("Overview")
     page_icon = "overview"
-    menu = {"label": _("Overview"), "icon": "overview", "order": 0}
 
     def get_page_title(self):
         """Use the object's string representation as the page title."""

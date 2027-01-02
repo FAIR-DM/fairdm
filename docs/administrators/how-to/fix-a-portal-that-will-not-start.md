@@ -64,6 +64,12 @@ Debug mode is on, which shows your portal's code and settings to anyone who caus
 
 Whoever deploys your portal removes [`DJANGO_DEBUG`](../../portal-developers/reference/settings.md#django_debug) or sets it to `False`, and removes any `DEBUG = True` from the settings module.
 
+## The portal's name, fairdm.E007
+
+The portal is still called "FairDM Demo", the name FairDM gives when none is set. Every email would be sent in that name.
+
+Whoever deploys your portal sets [`DJANGO_SITE_NAME`](../../portal-developers/reference/settings.md#django_site_name) to the portal's name.
+
 ## Email verification, fairdm.E800
 
 Confirming an email address at sign-up is optional or switched off. A production portal needs it, because a sign-up with the address of an unclaimed profile takes that profile over.

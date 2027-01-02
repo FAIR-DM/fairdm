@@ -7,6 +7,7 @@ out can come back in.
 import io
 import re
 from dataclasses import dataclass
+from decimal import Decimal, InvalidOperation
 
 import tablib
 from django.http import HttpResponse
@@ -103,6 +104,10 @@ EXPORT_FORMATS: tuple[ExportFormat, ...] = (
     ),
 )
 """Every format, in the order the menu lists them."""
+
+
+#: The kinds of column whose cells a workbook holds as numbers rather than text.
+NUMERIC_KINDS = frozenset({"integer", "number", "quantity", "latitude", "longitude"})
 
 
 def format_for(key: str) -> ExportFormat | None:
@@ -258,6 +263,27 @@ class TableExport:
             cell.data_type = "s"
         return cell
 
+    @staticmethod
+    def number_or_text(value):
+        """Read a cell of a number column as a number, so a workbook stores it as one.
+
+        Args:
+            value: The cell as rendered, such as ``"12.5"``.
+
+        Returns:
+            An ``int`` or a ``Decimal`` with the digits written, or the value unchanged
+            when it is not a plain number.
+        """
+        if not isinstance(value, str) or not value.strip():
+            return value
+        try:
+            number = Decimal(value.strip())
+        except InvalidOperation:
+            return value
+        if not number.is_finite():
+            return value
+        return number if any(mark in value for mark in ".eE") else int(number)
+
     def write_data(self, sheet, rows):
         """Write the headings, their notes and the rows.
 
@@ -287,9 +313,12 @@ class TableExport:
             sheet.column_dimensions[get_column_letter(index)].width = max(
                 12, min(40, len(column.name) + 4)
             )
+        numeric = [column.kind in NUMERIC_KINDS for column in self.schema.columns]
         count = 0
         for count, row in enumerate(rows, start=1):
             for index, value in enumerate(row, start=1):
+                if numeric[index - 1]:
+                    value = self.number_or_text(value)
                 self.write_text(sheet, count + 1, index, value)
         sheet.freeze_panes = "A2"
         return count

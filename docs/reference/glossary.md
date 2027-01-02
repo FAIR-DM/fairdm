@@ -156,8 +156,13 @@ Project status
     collaborators.
 
 Published
-    A flag on a {term}`dataset` that says its data may be shown publicly. It is separate from
-    {term}`visibility`, which governs the metadata.
+    A flag on a {term}`dataset`. Publishing a dataset makes it public, and a published dataset
+    cannot be made private or deleted. Its samples and measurements are {term}`released` once it
+    is public and published.
+
+Released
+    Open to everyone. A project or dataset is released when it is public, and a sample or
+    measurement when its own dataset is public and published.
 
 Role (on a record)
     What a {term}`contributor` did on a record, such as Creator, Data Collector or Contact Person. It is listed in
@@ -179,8 +184,8 @@ Sample type
     fields a sample of that kind holds.
 
 Visibility
-    Whether a project, dataset, sample or measurement is Private or Public. A private record can
-    be opened only by people who hold a {term}`contribution level` on it and by holders of a
-    {term}`portal role` that grants the right.
+    Whether a project or dataset is Private or Public. A sample or measurement follows its own
+    dataset. A private record can be opened only by people who hold a {term}`contribution level`
+    on it and by holders of a {term}`portal role` that grants the right.
 
 :::

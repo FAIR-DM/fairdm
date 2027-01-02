@@ -10,3 +10,16 @@ class FairDMDatasetConfig(AppConfig):
     name = "fairdm.core.dataset"
     label = "dataset"
     verbose_name = _("Dataset")
+
+    def ready(self):
+        """Connect the guard on deleting a published dataset."""
+        from django.db.models.signals import pre_delete
+
+        from .models import Dataset
+        from .receivers import prevent_published_dataset_deletion
+
+        pre_delete.connect(
+            prevent_published_dataset_deletion,
+            sender=Dataset,
+            dispatch_uid="fairdm.prevent_published_dataset_deletion",
+        )

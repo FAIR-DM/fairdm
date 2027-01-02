@@ -10,6 +10,7 @@ from django.contrib.gis.measure import D
 from django.db import connection
 
 from demo.factories import ExampleMeasurementFactory, RockSampleFactory
+from demo.models import ExampleMeasurement, RockSample
 from fairdm.contributors.choices import ContributionLevel
 from fairdm.contributors.models import Contributor, Organization
 from fairdm.core.measurement.models import Measurement
@@ -371,11 +372,22 @@ class TestQueryPlan:
 
     @pytest.fixture
     def portal(self, released):
+        # Base rows typed as a registered type: bulk_create refuses a bare base row, and
+        # the plans read the base tables only, so these rows deliberately have no child
+        # row and say so with child_rows_follow.
+        rock = ContentType.objects.get_for_model(RockSample)
+        example = ContentType.objects.get_for_model(ExampleMeasurement)
         samples = Sample.all_objects.bulk_create(
             [
-                Sample(dataset=released, name=f"s{i}", location=self.place(i))
+                Sample(
+                    dataset=released,
+                    name=f"s{i}",
+                    location=self.place(i),
+                    polymorphic_ctype=rock,
+                )
                 for i in range(self.COUNT)
-            ]
+            ],
+            child_rows_follow=True,
         )
         Measurement.all_objects.bulk_create(
             [
@@ -384,9 +396,11 @@ class TestQueryPlan:
                     sample=sample,
                     name=f"m{i}",
                     location=self.place(i + 7) if i % 2 else None,
+                    polymorphic_ctype=example,
                 )
                 for i, sample in enumerate(samples)
-            ]
+            ],
+            child_rows_follow=True,
         )
         # Organization is a multi-table child of Contributor with an index of its own.
         contributors = Contributor.objects.bulk_create(

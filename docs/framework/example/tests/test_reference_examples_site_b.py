@@ -247,6 +247,9 @@ class TestPermalinkExamples:
     def test_a_portal_id_matches_the_pattern(self, sample):
         assert permalink_examples.matches_pattern(sample) is True
 
+    def test_a_datasets_portal_ids_start_with_d(self):
+        assert permalink_examples.prefix_of_a_dataset() == "d"
+
     def test_following_a_permalink_redirects_to_the_overview(self, client, sample):
         status, location = permalink_examples.follow_permalink(client, sample)
 

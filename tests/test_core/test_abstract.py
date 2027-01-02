@@ -5,7 +5,7 @@ from django.core.exceptions import ValidationError
 from django.db import connection
 
 from fairdm.core.abstract import DESCRIPTION_MAX_LENGTH
-from fairdm.core.dataset.models import DatasetDescription
+from fairdm.core.dataset.models import DatasetDescription, DatasetIdentifier
 from fairdm.core.measurement.models import Measurement
 from fairdm.core.project.models import ProjectDate
 from fairdm.core.sample.models import Sample
@@ -289,6 +289,33 @@ class TestIdentifierUniqueness:
 
         assert "value" in excinfo.value.message_dict
 
+    def test_a_direct_save_refuses_a_value_held_by_another_kind_of_record(self):
+        ProjectIdentifierFactory(
+            related=ProjectFactory(),
+            type_id=f"{IDENTIFIER_TYPES}/doi",
+            value="10.5555/shared",
+        )
+
+        with pytest.raises(ValidationError) as excinfo:
+            DatasetIdentifier.objects.create(
+                related=DatasetFactory(),
+                type_id=f"{IDENTIFIER_TYPES}/doi",
+                value="10.5555/shared",
+            )
+
+        assert "value" in excinfo.value.message_dict
+        assert not DatasetIdentifier.objects.filter(value="10.5555/shared").exists()
+
+    def test_a_direct_save_stores_the_value_normalised(self):
+        identifier = DatasetIdentifier.objects.create(
+            related=DatasetFactory(),
+            type_id=f"{IDENTIFIER_TYPES}/doi",
+            value="https://doi.org/10.5555/bare",
+        )
+
+        identifier.refresh_from_db()
+        assert identifier.value == "10.5555/bare"
+
     def test_a_stored_identifier_does_not_clash_with_itself(self):
         stored = ProjectIdentifierFactory(
             related=ProjectFactory(),
@@ -406,3 +433,37 @@ class TestGetApiUrl:
 
         assert sample.get_api_url() is None
         assert measurement.get_api_url() is None
+
+
+@pytest.mark.django_db
+class TestVocabularyGuardedSave:
+    """Any record's typed row refuses a type outside its collection on save."""
+
+    @pytest.mark.parametrize(
+        ("kind", "attribute", "vocabulary"),
+        [
+            (kind, attribute, vocabulary)
+            for kind in ("project", "dataset", "sample", "measurement")
+            for attribute, vocabulary in (
+                ("descriptions", DESCRIPTION_TYPES),
+                ("dates", DATE_TYPES),
+                ("identifiers", IDENTIFIER_TYPES),
+            )
+        ],
+    )
+    def test_a_type_outside_the_collection_is_refused(
+        self, record_chain, kind, attribute, vocabulary
+    ):
+        record = getattr(record_chain, kind)
+        model = getattr(type(record), attribute).rel.related_model
+        values = {"descriptions": "text", "dates": "2020", "identifiers": "10.5555/x"}
+
+        with pytest.raises(ValidationError) as excinfo:
+            model.objects.create(
+                related=record,
+                type_id=f"{vocabulary}/not-a-real-type",
+                value=values[attribute],
+            )
+
+        assert "not-a-real-type" in str(excinfo.value.message_dict["type"][0])
+        assert not model.objects.filter(related=record).exists()

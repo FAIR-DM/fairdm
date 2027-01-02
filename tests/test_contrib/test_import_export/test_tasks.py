@@ -210,9 +210,10 @@ class TestDiscardStale:
     ]
 
     def old(self, job, days=31):
-        """Make the job's upload older by a number of days."""
+        """Make the job's upload and its check older by a number of days."""
+        then = timezone.now() - timedelta(days=days)
         ImportJob.objects.filter(pk=job.pk).update(
-            created=timezone.now() - timedelta(days=days)
+            created=then, checked_at=then if job.checked_at else None
         )
         job.refresh_from_db()
         return job
@@ -248,6 +249,17 @@ class TestDiscardStale:
         job.refresh_from_db()
         assert job.status == Status.CHECKED
         assert job.file
+
+    def test_a_job_checked_recently_is_left_alone_however_old_its_upload(self):
+        job = self.old(ImportJobFactory(with_file=True), days=40)
+        ImportJob.objects.filter(pk=job.pk).update(
+            checked_at=timezone.now() - timedelta(days=5)
+        )
+
+        tasks.discard_stale_jobs()
+
+        job.refresh_from_db()
+        assert job.status == Status.CHECKED
 
     def test_a_job_with_a_result_or_at_work_is_left_alone(self):
         jobs = [self.old(ImportJobFactory(status=status)) for status in self.KEPT]

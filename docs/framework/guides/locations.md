@@ -97,7 +97,7 @@ Core 15,C-15,,,,
 
 A file without the four columns leaves every place as it was, and a file with some of them changes only those. An empty cell clears the value, and clearing a point clears the elevation and uncertainty with it, so a file that empties both coordinates of a record that holds either must carry those columns too. A row the input would refuse is a problem of the check, with the input's own message, and the file is not imported:
 
-```python
+```json
 {"column": "location", "message": "Enter both coordinates, or neither."}
 ```
 

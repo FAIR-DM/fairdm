@@ -71,7 +71,7 @@ Only the owner and managers see the **Organization record** checklist on the org
 The website and the other links are kept as one list, with the website first. If you clear **Website** and save, the first of your other links becomes the website the next time you open the form.
 :::
 
-## Keep its place in step with ROR
+## Keep its place matching ROR
 
 An organization that has a ROR ID takes its city, country and point on the map from ROR's record, and the portal checks ROR every week. While you manage it, a small symbol beside the place on its page says whether the place still follows ROR. Point at the symbol to read it in a few words. Visitors and members don't see it.
 

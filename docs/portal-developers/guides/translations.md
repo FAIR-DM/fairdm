@@ -32,7 +32,7 @@ msgstr "Vorhaben"
 The `msgid` is the English text exactly as FairDM marks it, found in `fairdm/locale/de/LC_MESSAGES/django.po`. Compile the file, then restart the portal:
 
 ```bash
-python manage.py compilemessages
+docker compose exec django python manage.py compilemessages
 ```
 
 ## Translating your own text
@@ -40,7 +40,7 @@ python manage.py compilemessages
 The same catalogue holds the text your own apps mark for translation. Collect it from the portal's root, which adds your strings to the file without touching FairDM's:
 
 ```bash
-python manage.py makemessages --locale de --ignore ".venv/*"
+docker compose exec django python manage.py makemessages --locale de --ignore ".venv/*"
 ```
 
 Translate the new entries in `project/locale/de/LC_MESSAGES/django.po` and compile again. Both commands need GNU gettext on the machine, which Linux distributions package as `gettext` and macOS offers through Homebrew.

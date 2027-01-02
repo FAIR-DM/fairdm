@@ -85,6 +85,31 @@ class TestManagerRefusesABareMeasurement:
                 name="Direct", dataset=dataset, sample=sample
             )
 
+    def test_bulk_create_refuses_a_bare_measurement(self, dataset, sample):
+        with pytest.raises(ValidationError):
+            Measurement.all_objects.bulk_create(
+                [Measurement(name="Direct", dataset=dataset, sample=sample)]
+            )
+
+        assert not Measurement.all_objects.filter(name="Direct").exists()
+
+    def test_bulk_create_refuses_a_typed_base_row_unless_the_child_rows_follow(
+        self, dataset, sample
+    ):
+        from django.contrib.contenttypes.models import ContentType
+
+        from demo.models import ExampleMeasurement
+
+        example = ContentType.objects.get_for_model(ExampleMeasurement)
+        row = Measurement(
+            name="Typed", dataset=dataset, sample=sample, polymorphic_ctype=example
+        )
+
+        with pytest.raises(ValidationError):
+            Measurement.all_objects.bulk_create([row])
+
+        assert not Measurement.all_objects.filter(name="Typed").exists()
+
     def test_direct_save_refuses_a_bare_measurement(self, dataset, sample):
         measurement = Measurement(name="Direct", dataset=dataset, sample=sample)
 

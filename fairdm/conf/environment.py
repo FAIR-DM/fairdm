@@ -9,6 +9,10 @@ from environ import Env
 #: checked as production.
 NON_PRODUCTION_ENVIRONMENTS = frozenset({"development"})
 
+#: The portal name an unset ``DJANGO_SITE_NAME`` gives. Production refuses it
+#: (fairdm.E007).
+PLACEHOLDER_SITE_NAME = "FairDM Demo"
+
 env = Env(
     FAIRDM_INVITATION_ONLY_SIGNUP=(bool, False),
     FAIRDM_DISCOVER_SCHEMAS=(bool, True),
@@ -23,7 +27,7 @@ env = Env(
     # An unset domain stays empty so ALLOWED_HOSTS composes to [] rather than [""].
     DJANGO_SITE_DOMAIN=(str, ""),
     DJANGO_SITE_ID=(int, 1),
-    DJANGO_SITE_NAME=(str, "FairDM Demo"),
+    DJANGO_SITE_NAME=(str, PLACEHOLDER_SITE_NAME),
     DJANGO_TIME_ZONE=(str, "UTC"),
     DJANGO_ROOT_URLCONF=(str, "config.urls"),
     DJANGO_SECURE_HSTS_SECONDS=(int, 60),

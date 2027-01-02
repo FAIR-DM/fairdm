@@ -52,7 +52,7 @@ The reply ends `'fairdm_example_schema'] (addons)` for a portal that installed t
 
 A discovered package is held to the same rules as a named one. A package that cannot be imported is logged and skipped, and a setup module that cannot be found or raises is skipped in `development` and stops every other environment, as [When an addon fails](addons.md#when-an-addon-fails) sets out.
 
-## What an addon may rely on
+## What an addon relies on
 
 An addon can import anything in FairDM, but only a short list of modules and names is promised to keep working between releases. The list is `ADDON_CONTRACT` in `fairdm.conf.contract`, and it is the whole contract. The names are the ones the guides and the loans addon use:
 
