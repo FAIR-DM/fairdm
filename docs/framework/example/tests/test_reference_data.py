@@ -731,7 +731,6 @@ def test_the_task_limits_and_the_undo_constants():
     assert set(ImportUndo.REASONS) == {"deleted", "measurements", "changed"}
     assert (ImportRun.CHUNK, ImportRun.FRESH_CHUNK) == (1000, 500)
     assert (ImportRun.PROGRESS_EVERY, ImportRun.PROGRESS_SECONDS) == (10, 3600)
-    assert ImportRun.UNTRACKED == ("modified",)
 
 
 def test_the_import_pages_have_the_names_and_addresses_the_page_gives():

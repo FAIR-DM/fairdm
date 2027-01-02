@@ -90,7 +90,7 @@ Each sample type inherits these from `Sample`.
 
 ## Descriptions, dates and identifiers
 
-`SampleDescription`, `SampleDate` and `SampleIdentifier` link to a sample by `related` and are reached as `descriptions`, `dates` and `identifiers`. A sample has at most one row of each type. `type` is a `ConceptField` limited to the sample collection of its vocabulary, and holds the concept's address. `full_clean()` refuses a `type` outside the collection, but a plain `objects.create()` does not call it. The types, by identifier, in the order their collections list them:
+`SampleDescription`, `SampleDate` and `SampleIdentifier` link to a sample by `related` and are reached as `descriptions`, `dates` and `identifiers`. A sample has at most one row of each type. `type` is a `ConceptField` limited to the sample collection of its vocabulary, and holds the concept's address. Saving a row with a `type` outside the collection raises a `ValidationError`, even through `objects.create()`. The types, by identifier, in the order their collections list them:
 
 | Rows | Types | `value` |
 |---|---|---|

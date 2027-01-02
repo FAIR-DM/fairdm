@@ -29,11 +29,11 @@ from fairdm.core.dataset.models import Dataset
 from fairdm.core.sample.models import SampleRelation
 from fairdm.core.vocabularies import DESCRIPTION_TYPES
 from fairdm.factories import (
+    DatasetDescriptionFactory,
     DatasetFactory,
     OrganizationFactory,
     PersonFactory,
     ProjectFactory,
-    SampleDescriptionFactory,
 )
 from fairdm.portal_roles import PortalRoles
 from fairdm.registry import registry
@@ -361,18 +361,20 @@ class TestTemplateExamples:
     def test_a_summary_is_plain_text_and_absent_without_an_abstract(
         self, portal_templates
     ):
-        sample = SedimentSampleFactory()
+        dataset = DatasetFactory()
         assert (
-            render_to_string("portal/abstract_summary.html", {"sample": sample}).strip()
+            render_to_string(
+                "portal/abstract_summary.html", {"dataset": dataset}
+            ).strip()
             == ""
         )
-        SampleDescriptionFactory(
-            related=sample,
+        DatasetDescriptionFactory(
+            related=dataset,
             type_id=f"{DESCRIPTION_TYPES}/abstract",
             value="## Background\n\nA core of **fine** silt.",
         )
 
-        html = render_to_string("portal/abstract_summary.html", {"sample": sample})
+        html = render_to_string("portal/abstract_summary.html", {"dataset": dataset})
 
         assert html.strip() == "<p>Background — A core of fine silt.</p>"
 

@@ -445,15 +445,14 @@ class TestDescriptionsDatesAndIdentifiers:
                 value="Again.",
             )
 
-    def test_full_clean_refuses_a_type_outside_the_collection_but_create_does_not(
-        self, core
-    ):
+    def test_full_clean_and_create_refuse_a_type_outside_the_collection(self, core):
         outside = f"{DESCRIPTION_TYPES}/abstract"
         row = SampleDescription(related=core, type_id=outside, value="An abstract.")
 
         with pytest.raises(ValidationError):
             row.full_clean()
-        SampleDescription.objects.create(related=core, type_id=outside, value="x")
+        with pytest.raises(ValidationError):
+            SampleDescription.objects.create(related=core, type_id=outside, value="x")
 
 
 @pytest.mark.django_db
