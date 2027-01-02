@@ -117,13 +117,6 @@ DJANGO_ADMIN_URL=staff/
 - **What it does**: The portal's name when no name has been saved on the portal identity in the administration interface. It heads the hero on the home page, prefixes email subjects, names the sender of email and is passed to templates as `config.site_name`.
 - **Accepts**: Any string.
 
-### `WSGI_APPLICATION`
-
-- **Type**: `str` or `None`
-- **Default**: `None`
-- **What it does**: Django's setting for the WSGI application object. FairDM leaves it for the portal to set. The [container images](container-images.md) start gunicorn with the `WSGI_APP` variable and do not read this setting.
-- **Accepts**: The dotted path of a WSGI callable, such as `"config.wsgi.application"`.
-
 ## Apps, middleware and templates
 
 These settings choose the apps Django loads, the middleware every request passes through and the template engine. The sediment portal names its app in the call that builds its settings:
@@ -326,13 +319,6 @@ These settings choose the languages, the time zone and where fixtures are found.
 - **What it does**: Turns Django's translation system on.
 - **Accepts**: `True` or `False`.
 
-### `USE_L10N`
-
-- **Type**: `bool`
-- **Default**: `True`
-- **What it does**: FairDM sets it. Django 6 does not read it, because it always localises formats.
-- **Accepts**: `True` or `False`, with no effect.
-
 ### `USE_TZ`
 
 - **Type**: `bool`
@@ -390,13 +376,6 @@ DJANGO_ALLOWED_HOSTS=www.cores.example.org
 - **Default**: Production: `False`, from `DJANGO_DEBUG`. Development: `True`, whatever `DJANGO_DEBUG` says.
 - **What it does**: Turns Django's debug pages on. A production portal with `DEBUG` on stops with `fairdm.E005`.
 - **Accepts**: `True` or `False`.
-
-### `INTERNAL_IPS`
-
-- **Type**: `list[str]`
-- **Default**: For each address of the machine, the same address with its last number replaced by `1`
-- **What it does**: The addresses that see debug-only tools.
-- **Accepts**: A list of IP addresses.
 
 ### `SECRET_KEY`
 
@@ -1267,8 +1246,8 @@ An image address that names a scheme keeps it only when the scheme is in [`ALLOW
 
 - **Type**: `list[type]`
 - **Default**: Not set by FairDM. Read as the value of `IMPORT_EXPORT_FORMATS` when absent.
-- **What it does**: The formats the export pages offer. Only formats that can export are offered.
-- **Accepts**: A list of django-import-export format classes. FairDM reads it when `fairdm.contrib.import_export.utils` is first imported.
+- **What it does**: django-import-export's own setting, for the export formats of an administration page built on its mixins. FairDM's export pages do not read it: they always offer CSV, Excel, OpenDocument, tab-separated text and JSON.
+- **Accepts**: A list of django-import-export format classes.
 
 ### `FAIRDM_ALLOWED_IDENTIFIERS`
 
@@ -1329,7 +1308,7 @@ An image address that names a scheme keeps it only when the scheme is in [`ALLOW
 ### `IMPORT_FORMATS`
 
 - **Type**: `list[type]`
-- **Default**: CSV, TSV, XLS, XLSX and ODS
+- **Default**: CSV, TSV, XLSX and ODS
 - **What it does**: The formats FairDM accepts for import. Only formats that can import are offered.
 - **Accepts**: A list of django-import-export format classes.
 
@@ -1783,7 +1762,7 @@ BACKUP_KEEP=8
 
 - **Type**: `str`
 - **Default**: `"FairDM Demo"`
-- **What it does**: Sets [`SITE_NAME`](#site_name).
+- **What it does**: Sets [`SITE_NAME`](#site_name). A production portal refuses to start while it is the default ([`fairdm.E007`](../../administrators/reference/configuration-checks.md#fairdme007)).
 - **Accepts**: Any string.
 
 ### `DJANGO_SUPERUSER_EMAIL`
