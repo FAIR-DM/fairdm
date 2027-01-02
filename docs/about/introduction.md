@@ -48,7 +48,7 @@ core as every other portal.
 
 ## Status
 
-The current release is 0.9.0, from December 2026. FairDM is in use, but until version 1.0 a
-release can still change how a portal is built, and the parts still being built are marked
+FairDM is released on PyPI, and the [changelog](../changelog.md) lists every release. It is in
+use, but until version 1.0 a release can still change how a portal is built, and the parts still being built are marked
 *[planned]* throughout these pages. FairDM is free to use under the MIT licence and is developed
 at the GFZ Helmholtz Centre for Geosciences in Potsdam.

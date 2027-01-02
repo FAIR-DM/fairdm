@@ -83,8 +83,8 @@ published decision records.
 
 ## Status and direction
 
-FairDM's current release is 0.9.0, from December 2026. Before version 1.0, a release can still
-change how a portal is built. Version 1.0 will follow
+FairDM is released on PyPI, and the [changelog](../changelog.md) lists every release. Before
+version 1.0, a release can still change how a portal is built. Version 1.0 will follow
 once every goal the [roadmap](../ROADMAP.md) marks as expected has been met, and from then on, a
 change that could break a portal will only arrive in a new major version
 {cite:p}`preston2013semver`.
