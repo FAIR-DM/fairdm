@@ -61,7 +61,7 @@ A researcher records their own results on a specimen another group collected. Th
 
 ### US-5 — A user on a dataset's team adds a measurement from the portal's pages — **delivered**
 
-Delivered in PULL_URL_HERE
+Delivered in https://github.com/FAIR-DM/fairdm/pull/1100
 
 Issue: https://github.com/FAIR-DM/fairdm/issues/897
 
