@@ -225,5 +225,24 @@ class TestPersonListSort:
             ]
             assert ordered == expected
 
+    def test_with_no_sort_chosen_people_are_listed_by_name(self, client, people):
+        assert self.listed(client) == ["Alpha", "Bravo", "Charlie"]
+
+    def test_people_of_one_name_are_ordered_by_primary_key_with_no_sort_chosen(
+        self, client
+    ):
+        from fairdm.factories import PersonFactory
+
+        twins = [PersonFactory(name="Sam Twin") for _ in range(3)]
+
+        response = client.get(reverse("people-list"))
+
+        ordered = [
+            person.pk
+            for person in response.context["object_list"]
+            if person.name == "Sam Twin"
+        ]
+        assert ordered == sorted(person.pk for person in twins)
+
     def test_an_unknown_sort_leaves_the_default_order(self, client, people):
-        assert self.listed(client, o="password") == self.listed(client)
+        assert self.listed(client, o="password") == ["Alpha", "Bravo", "Charlie"]
