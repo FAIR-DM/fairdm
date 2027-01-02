@@ -56,9 +56,9 @@ dependencies = [
     'redis>=4.5.2,<9.0.0',
     'whitenoise (>=6.4.0,<7.0.0)',
     'dj-control-room[redis,cache,celery]>=1.8.1,<2',
-    'django-controlled-vocabularies (>=0.4.1,<0.5.0)',
+    'django-controlled-vocabularies (>=0.4.1)',
     'shortuuid (>=1.0.13,<2.0.0)',
-    'django-literature[ui] (>=0.6.0,<0.7.0)',
+    'django-literature[ui] (>=0.6.0)',
     'django-ordered-model (>=3.7.4,<4.0.0)',
     'django-taggit>=6.1.0,<8.0.0',
     'django-waffle (>=5.0.0,<6.0.0)',
@@ -73,7 +73,7 @@ dependencies = [
     'nh3 (>=0.3.7,<0.4.0)',
     'pymdown-extensions>=11.0.2,<13.0.0',
     'django-polymorphic (>=4.11.7,<5.0.0)',
-    'django-content-license (>=0.4.0,<0.5.0)',
+    'django-content-license (>=0.4.0)',
     'django-hijack (>=3.7.4,<4.0.0)',
     'openpyxl (>=3.1,<4.0)',
     'odfpy (>=1.4.1,<2.0.0)',
@@ -85,23 +85,23 @@ dependencies = [
     "drf-orjson-renderer (>=1.7.5,<2.0.0)",
     "django-cors-headers (>=4.7.0,<5.0.0)",
     "uncertainties (>=3.2.3,<4.0.0)",
-    "django-flex-menus (>=0.4.7,<0.5)",
-    "django-mvp (>=0.52.0,<0.55.0)",
-    "django-mvp-charts (>=0.3.7,<0.4.0)",
-    "django-mvp-tables (>=0.4.0,<0.5.0)",
+    "django-flex-menus (>=0.4.7)",
+    "django-mvp (>=0.52.0)",
+    "django-mvp-charts (>=0.3.7)",
+    "django-mvp-tables (>=0.4.0)",
     # The landing page is built from its page blocks (fairdm/templates/fairdm/landing.html).
-    "daisy-cotton-ext (>=0.5.0,<0.6.0)",
+    "daisy-cotton-ext (>=0.5.0)",
     "pyecharts (>=2.1.0,<3.0.0)",
-    "django-mvp-accounts[api] (>=0.6.3,<0.7.0)",
-    "django-mvp-compliance (>=0.6.5,<0.7.0)",
-    "django-mvp-community[activity] (>=0.2.2,<0.4.0)",
+    "django-mvp-accounts[api] (>=0.6.3)",
+    "django-mvp-compliance (>=0.6.5)",
+    "django-mvp-community[activity] (>=0.2.2)",
     "django-activity-stream (>=2.0,<3.0)",
-    "django-mvp-forms (>=0.12.0,<0.13)",
-    "django-object-preferences (>=0.3.1,<0.4.0)",
+    "django-mvp-forms (>=0.12.0)",
+    "django-object-preferences (>=0.3.1)",
     # Imported directly (fairdm/contrib/collections/tables.py,
     # fairdm/contributors/models.py) and registered as a template
     # builtin, so it is declared here rather than relied on transitively.
-    "django-easy-icons (>=0.7.0,<0.8)",
+    "django-easy-icons (>=0.7.0)",
     # Imported directly rather than reached through another package: pint via
     # fairdm/templatetags/fairdm.py, partial_dates via fairdm/db/fields.py and
     # fairdm/forms/, requests via fairdm/contributors/tasks.py.
@@ -112,7 +112,7 @@ dependencies = [
     "pillow>=11.0,<14.0",
     "django-tomselect>=2026.6.2,<2027",
     "python-gnupg>=0.5.7,<0.6",
-    "django-partial-dates (>=0.1.0,<0.2.0)",
+    "django-partial-dates (>=0.1.0)",
 ]
 
 [project.urls]
