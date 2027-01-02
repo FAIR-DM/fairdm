@@ -34,6 +34,7 @@ COMPOSE_FILE=compose.production.yaml
 PORTAL_IMAGE=ghcr.io/<owner>/sediments
 PORTAL_IMAGE_TAG=main
 DJANGO_SITE_DOMAIN=cores.example.org
+DJANGO_SITE_NAME=Sediment Cores
 DJANGO_SECRET_KEY=<at least 50 random characters>
 NUM_PROXIES=1
 POSTGRES_PASSWORD=<a long random password>
