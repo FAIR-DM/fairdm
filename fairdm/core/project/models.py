@@ -2,7 +2,6 @@
 
 from controlled_vocabularies.fields import ConceptField
 from django.core.exceptions import ValidationError
-from django.db.models import Count, Q
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from model_utils import FieldTracker
@@ -17,10 +16,11 @@ from ..abstract import (
     AbstractDate,
     AbstractDescription,
     AbstractIdentifier,
+    CheckedIdentifierSave,
     VisibleModel,
+    VocabularyGuardedSave,
 )
 from ..choices import ProjectStatus
-from ..managers import RecordQuerySet, ReleasedRecordsManager
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
     DATE_TYPES,
@@ -29,73 +29,8 @@ from ..vocabularies import (
     PROJECT_END,
     PROJECT_START,
 )
+from .managers import ProjectManager, ProjectQuerySet
 from .validators import validate_funding
-
-
-class ProjectQuerySet(RecordQuerySet):
-    """QuerySet for projects, with helpers that load related records in a bounded number of queries."""
-
-    every_record_permissions = ("project.view_project",)
-
-    def released(self) -> "ProjectQuerySet":
-        """Return the public projects, which anyone may open.
-
-        Returns:
-            The public projects.
-        """
-        return self.filter(visibility=Visibility.PUBLIC)
-
-    def with_contributors(self) -> "ProjectQuerySet":
-        """Prefetch the contributions and the contributors behind them.
-
-        Callers go on to name the person or organisation behind each credit, and
-        ``Contributor`` is polymorphic, so resolving them lazily costs two queries per credit.
-
-        Returns:
-            The queryset with the prefetch applied.
-        """
-        return self.prefetch_related("contributors__contributor")
-
-    def with_metadata(self) -> "ProjectQuerySet":
-        """Load the owner, descriptions, dates, identifiers, contributions and keywords.
-
-        Returns:
-            The queryset with the related records loaded.
-        """
-        return (
-            super()
-            .with_metadata()
-            .select_related("owner")
-            .prefetch_related("contributors", "keywords")
-        )
-
-    def with_list_data(self) -> "ProjectQuerySet":
-        """Load everything a project card draws, and annotate ``dataset_count``.
-
-        The count covers public datasets only. An annotation aggregates over a join and never
-        consults a manager, so the exclusion of private datasets is written into the aggregate.
-
-        Returns:
-            The queryset with the related records and count loaded.
-        """
-        return (
-            self.select_related("owner")
-            .prefetch_related("keywords", "descriptions")
-            .annotate(
-                dataset_count=Count(
-                    "datasets",
-                    filter=~Q(datasets__visibility=Visibility.PRIVATE),
-                    distinct=True,
-                )
-            )
-        )
-
-
-class ProjectManager(
-    ReleasedRecordsManager,
-    models.Manager.from_queryset(ProjectQuerySet),  # type: ignore[misc]
-):
-    """The default manager for ``Project``, which excludes private projects."""
 
 
 class Project(VisibleModel):
@@ -229,7 +164,7 @@ class Project(VisibleModel):
         ]
 
 
-class ProjectDescription(AbstractDescription):
+class ProjectDescription(VocabularyGuardedSave, AbstractDescription):
     """Typed prose about a project, at most one description per type."""
 
     type = ConceptField(
@@ -273,7 +208,7 @@ class ProjectDescription(AbstractDescription):
                 )
 
 
-class ProjectDate(AbstractDate):
+class ProjectDate(VocabularyGuardedSave, AbstractDate):
     """Typed date on a project, at most one per type, with the end no earlier than the start."""
 
     type = ConceptField(
@@ -301,7 +236,9 @@ class ProjectDate(AbstractDate):
         verbose_name_plural = _("project dates")
 
 
-class ProjectIdentifier(AbstractIdentifier):
+class ProjectIdentifier(
+    VocabularyGuardedSave, CheckedIdentifierSave, AbstractIdentifier
+):
     """Typed external identifier naming a project outside the portal."""
 
     type = ConceptField(

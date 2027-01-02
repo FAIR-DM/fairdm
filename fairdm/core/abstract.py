@@ -5,6 +5,7 @@ from html import unescape
 from typing import Any
 
 from controlled_vocabularies.fields import MultiConceptField
+from controlled_vocabularies.models import Record
 from django.contrib.contenttypes.fields import GenericRelation
 from django.contrib.gis.db.models import PointField
 from django.core.exceptions import ValidationError
@@ -14,7 +15,7 @@ from django.db.models import Manager, Model, QuerySet
 from django.urls import NoReverseMatch, reverse
 from django.utils.functional import Promise, cached_property
 from django.utils.html import strip_tags
-from django.utils.text import Truncator
+from django.utils.text import Truncator, capfirst
 from django.utils.translation import gettext_lazy as _
 from easy_thumbnails.fields import ThumbnailerImageField
 from partial_dates import Relation
@@ -413,6 +414,25 @@ class BasePolymorphicModel(  # type: ignore[misc]
         abstract = True
 
 
+BASE_RECORD_ERROR = _(
+    "Cannot create base %(name)s instances directly. Please use a specific %(kind)s "
+    "type subclass."
+)
+
+
+def base_record_error(model):
+    """Return the error for saving a bare ``Sample`` or ``Measurement`` row.
+
+    Args:
+        model: The base model, ``Sample`` or ``Measurement``.
+
+    Returns:
+        A ``ValidationError`` naming the model.
+    """
+    name = model.__name__
+    return ValidationError(BASE_RECORD_ERROR % {"name": name, "kind": name.lower()})
+
+
 class GenericModelQuerySet(QuerySet):
     """QuerySet for GenericModel subclasses that provides vocabulary-based ordering."""
 
@@ -508,8 +528,60 @@ class GenericModel(Model):
 DESCRIPTION_MAX_LENGTH = 20000
 
 
+class VocabularyGuardedSave:
+    """Refuse a ``type`` outside the record's own collection, even on a direct save.
+
+    A concept field checks its collection only in ``full_clean()``, which a manager's
+    ``create()``, an import and a bare ``save()`` never call. Every typed row of a project,
+    dataset, sample and measurement carries this mixin, before its abstract base.
+    """
+
+    def save(self, *args, **kwargs):
+        """Refuse a ``type`` that is not in the collection, then save."""
+        restriction = self._meta.get_field("type").get_limit_choices_to()
+        if not Record.objects.filter(restriction, uri=self.type_id).exists():
+            record = self._meta.get_field("related").related_model._meta.verbose_name
+            raise ValidationError(
+                {
+                    "type": _("'%(type)s' is not a valid %(record)s %(noun)s type.")
+                    % {
+                        "type": self.type_id,
+                        "record": capfirst(record),
+                        "noun": self.VOCABULARY_NOUN,
+                    }
+                }
+            )
+        super().save(*args, **kwargs)
+
+
+class CheckedIdentifierSave:
+    """Normalise a record's identifier and refuse one already in use, however it is saved.
+
+    An import, the API and a script save without calling ``clean()``. The identifiers of
+    projects, datasets, samples and measurements carry this mixin, before their abstract
+    base.
+    """
+
+    def save(self, *args, **kwargs):
+        """Normalise the value, refuse it when another identifier has it, then save.
+
+        Raises:
+            ValidationError: Another identifier, of any kind of record, has this value.
+        """
+        if self.type_id and self.value:
+            self.value = normalise_identifier(self.type_id, self.value)
+        self.refuse_value_in_use()
+        super().save(*args, **kwargs)
+
+
 class AbstractDescription(GenericModel):
-    """Abstract base for a typed free-text description of a record."""
+    """Abstract base for a typed free-text description of a record.
+
+    Attributes:
+        VOCABULARY_NOUN: The noun in "'x' is not a valid Sample <noun> type."
+    """
+
+    VOCABULARY_NOUN = _("description")
 
     value = models.TextField(
         _("description"),
@@ -536,7 +608,12 @@ class AbstractDate(GenericModel):
     A subclass that names a start type and an end type also refuses an end that precedes
     the start. It sets ``START_TYPE``, ``END_TYPE`` and ``END_BEFORE_START_MESSAGE``, a
     message with ``%(start)s`` and ``%(end)s`` placeholders for the two dates.
+
+    Attributes:
+        VOCABULARY_NOUN: The noun in "'x' is not a valid Sample <noun> type."
     """
+
+    VOCABULARY_NOUN = _("date")
 
     START_TYPE: str | None = None
     END_TYPE: str | None = None
@@ -606,8 +683,14 @@ class AbstractIdentifier(GenericModel):
     abstract, each concrete subclass (dataset, project, sample, measurement) gets its own
     index, so the same value could otherwise name two different kinds of record at once.
     ``clean()`` closes that gap by checking the value against every concrete subclass, not
-    only the one being validated.
+    only the one being validated. The identifiers of records also run the check on
+    ``save()`` (``CheckedIdentifierSave``).
+
+    Attributes:
+        VOCABULARY_NOUN: The noun in "'x' is not a valid Sample <noun> type."
     """
+
+    VOCABULARY_NOUN = _("identifier")
 
     value = models.CharField(
         _("identifier"),
@@ -642,6 +725,10 @@ class AbstractIdentifier(GenericModel):
             except ValidationError as error:
                 raise ValidationError({"value": error}) from error
         super().clean()
+        self.refuse_value_in_use()
+
+    def refuse_value_in_use(self):
+        """Raise if any identifier of any kind of record already has this value."""
         if not self.value:
             return
         for model in AbstractIdentifier.__subclasses__():

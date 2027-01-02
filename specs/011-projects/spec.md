@@ -246,7 +246,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 
 ## Code
 
-- `fairdm/core/project/models.py` (`Project`, `ProjectQuerySet`, `ProjectDescription`, `ProjectDate`, `ProjectIdentifier`, `ProjectManager`), `fairdm/core/project/validators.py` (`validate_funding`), `fairdm/core/choices.py` (`ProjectStatus`)
+- `fairdm/core/project/models.py` (`Project`, `ProjectDescription`, `ProjectDate`, `ProjectIdentifier`), `fairdm/core/project/managers.py` (`ProjectQuerySet`, `ProjectManager`), `fairdm/core/project/validators.py` (`validate_funding`), `fairdm/core/choices.py` (`ProjectStatus`)
 - `fairdm/core/project/views.py` (`ProjectListView`, `ProjectCreateView`), `fairdm/core/project/urls.py`, `fairdm/core/project/forms.py` (`ProjectForm`, `ProjectCreateForm`), `fairdm/core/project/filters.py` (`ProjectFilter`)
 - `fairdm/core/project/plugins.py` (`Overview`, `DatasetList`), `fairdm/core/project/templates/project/project_detail.html`, `project/project_card.html`, `cotton/project/card.html`
 - `fairdm/core/project/admin.py` (`ProjectAdmin`), `fairdm/core/project/transforms.py` (`to_datacite`)

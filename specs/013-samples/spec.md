@@ -222,7 +222,7 @@ Delivered before this spec was written; described from the code in https://githu
 
 ### Provenance
 
-- `SampleRelation` links a `source` sample to a `target` sample with a `type`. The one type is `child_of`: the source is a subsample of the target. A relation to itself, and the reverse of an existing one, are refused in `clean()` and in `save()`; the same link twice is refused by the `(source, target, type)` constraint. A relation is deleted with either sample.
+- `SampleRelation` links a `source` sample to a `target` sample with a `type`. The one type is `child_of`: the source is a subsample of the target. A relation to itself, the reverse of an existing one, and one that closes a loop through any number of samples are refused in `clean()` and in `save()`; the same link twice is refused by the `(source, target, type)` constraint. A relation is deleted with either sample.
 - `get_children()` and `get_parents()` read direct links; `get_descendants(depth=None)` and `get_ancestors(depth=None)` delegate to `SampleQuerySet.get_descendants(sample, max_depth)` and `get_ancestors(sample, max_depth)`, the one implementation of the walk. `get_related_samples()` and `get_all_relationships()` read links in either direction.
 - Links are made in the administration interface, an import (FS-018) or the API (FS-020). No portal page edits them.
 
@@ -284,7 +284,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 
 ## Code
 
-- `fairdm/core/sample/models.py` (`Sample`, `SampleRelation`, `block_base_sample_creation`), `fairdm/core/sample/managers.py` (`SampleQuerySet`), `fairdm/core/managers.py` (`RecordVisibilityMixin`), `fairdm/core/vocabularies.py` (`SAMPLE_STATUS`, `SAMPLE_STATUS_DESTROYED`, `SAMPLE_STATUS_UNKNOWN`)
+- `fairdm/core/sample/models.py` (`Sample`, `SampleRelation`), `fairdm/core/dataset/receivers.py` (`refuse_base_record`), `fairdm/core/sample/managers.py` (`SampleQuerySet`), `fairdm/core/managers.py` (`RecordVisibilityMixin`), `fairdm/core/vocabularies.py` (`SAMPLE_STATUS`, `SAMPLE_STATUS_DESTROYED`, `SAMPLE_STATUS_UNKNOWN`)
 - `fairdm/core/sample/admin.py` (`SampleParentAdmin`, `SampleChildAdmin`, `DatasetListFilter`, the inlines)
 - `fairdm/core/sample/plugins.py` (`Overview`, `OverviewRedirect`), `fairdm/core/sample/templates/sample/sample_overview.html`, `fairdm/core/sample/urls.py`, `fairdm/core/plugins.py` (`TypedOverviewPlugin`)
 - `fairdm/core/sample/filters.py` (`SampleFilterMixin`, `SampleFilter`)

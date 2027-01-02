@@ -85,6 +85,14 @@ class TestManagerRefusesABareMeasurement:
                 name="Direct", dataset=dataset, sample=sample
             )
 
+    def test_bulk_create_refuses_a_bare_measurement(self, dataset, sample):
+        with pytest.raises(ValidationError):
+            Measurement.all_objects.bulk_create(
+                [Measurement(name="Direct", dataset=dataset, sample=sample)]
+            )
+
+        assert not Measurement.all_objects.filter(name="Direct").exists()
+
     def test_direct_save_refuses_a_bare_measurement(self, dataset, sample):
         measurement = Measurement(name="Direct", dataset=dataset, sample=sample)
 

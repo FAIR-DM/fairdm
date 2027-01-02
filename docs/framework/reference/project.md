@@ -148,16 +148,16 @@ The project answers what stage it is in and where it lies with these.
 
 ## Queryset methods
 
-### {py:class}`Project.objects <fairdm.core.project.models.ProjectManager>`
+### {py:class}`Project.objects <fairdm.core.project.managers.ProjectManager>`
 
 - **What it does**: Is the default manager, built on {py:class}`~fairdm.core.managers.ReleasedRecordsManager`, which leaves out what `released()` leaves out.
 - **Returns**: Every public project.
 
-### {py:class}`Project.all_objects <fairdm.core.project.models.ProjectQuerySet>`
+### {py:class}`Project.all_objects <fairdm.core.project.managers.ProjectQuerySet>`
 
 - **Returns**: Every project. Call `visible_to()` and the other methods below on it, because no method widens a queryset the default manager has narrowed.
 
-### {py:meth}`~fairdm.core.project.models.ProjectQuerySet.released`
+### {py:meth}`~fairdm.core.project.managers.ProjectQuerySet.released`
 
 - **Signature**: `released()`
 - **Returns**: The public projects, which anyone may open.
@@ -236,7 +236,7 @@ A project that holds a published dataset cannot be deleted, because the dataset 
 
 ### {py:class}`~fairdm.core.dataset.models.PublishedDatasetProtect`
 
-- **What it does**: Is raised through the deletion of the project by the dataset's own rule, {py:func}`~fairdm.core.dataset.models.prevent_published_dataset_deletion`, as [Dataset](dataset.md#deleting-a-dataset) describes.
+- **What it does**: Is raised through the deletion of the project by the dataset's own rule, {py:func}`~fairdm.core.dataset.receivers.prevent_published_dataset_deletion`, as [Dataset](dataset.md#deleting-a-dataset) describes.
 - **Raises**: {py:class}`~fairdm.core.dataset.models.PublishedDatasetProtect`, whose `dataset` is the published dataset.
 
 ```{literalinclude} ../example/reference/project.py

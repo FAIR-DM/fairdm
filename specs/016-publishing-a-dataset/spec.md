@@ -188,7 +188,7 @@ Full reasoning, rejected alternatives and history: [decisions.md](decisions.md).
 
 ## Code
 
-- `fairdm/core/dataset/models.py` (`Dataset.published`, `Dataset.data_is_public`, `DatasetQuerySet.published`), `fairdm/core/dataset/migrations/0012_dataset_published_alter_dataset_name.py`
+- `fairdm/core/dataset/models.py` (`Dataset.published`, `Dataset.data_is_public`), `fairdm/core/dataset/managers.py` (`DatasetQuerySet.published`), `fairdm/core/dataset/migrations/0012_dataset_published_alter_dataset_name.py`
 - `fairdm/core/managers.py` (`RecordVisibilityMixin.published`, `released_to_everyone`)
 - `fairdm/core/dataset/admin.py` (`DatasetAdmin`), `fairdm/core/dataset/forms.py` (`DatasetForm`, `DatasetCreateForm`), `fairdm/api/serializers.py` (`DatasetSerializer`)
 - `fairdm/core/dataset/templates/dataset/dataset_detail.html` (Publish beneath the checklist)

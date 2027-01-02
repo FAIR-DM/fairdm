@@ -183,6 +183,23 @@ class TestBaseSampleRefused:
         with pytest.raises(ValidationError):
             sample.save()
 
+    def test_bulk_create_refuses_a_bare_sample(self, dataset):
+        with pytest.raises(ValidationError):
+            Sample.all_objects.bulk_create([Sample(name="Direct", dataset=dataset)])
+
+        assert not Sample.all_objects.filter(name="Direct").exists()
+
+    def test_bulk_create_accepts_a_base_row_typed_as_a_registered_type(self, dataset):
+        from django.contrib.contenttypes.models import ContentType
+
+        rock = ContentType.objects.get_for_model(RockSample)
+
+        Sample.all_objects.bulk_create(
+            [Sample(name="Typed", dataset=dataset, polymorphic_ctype=rock)]
+        )
+
+        assert Sample.all_objects.filter(name="Typed").exists()
+
     def test_fixture_loading_refuses_a_bare_sample(self, dataset):
         from django.core import serializers
 
@@ -710,6 +727,20 @@ class TestIGSNNormalisation:
             clashing.full_clean()
 
         assert "value" in exc_info.value.error_dict
+
+
+@pytest.mark.django_db
+class TestSampleRelationMessage:
+    def test_the_reverse_link_message_names_both_samples(self, dataset):
+        parent = RockSampleFactory(dataset=dataset, name="Parent core")
+        child = RockSampleFactory(dataset=dataset, name="Child core")
+        SampleRelation.objects.create(source=child, target=parent, type="child_of")
+
+        with pytest.raises(ValidationError) as exc_info:
+            SampleRelation(source=parent, target=child, type="child_of").clean()
+
+        message = exc_info.value.messages[0]
+        assert "Child core already has child_of relationship to Parent core" in message
 
 
 @pytest.mark.django_db

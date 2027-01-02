@@ -3,10 +3,8 @@
 from typing import NamedTuple
 
 from controlled_vocabularies.fields import ConceptField
-from controlled_vocabularies.models import Record
 from django.contrib.gis import geos
-from django.db.models.signals import pre_delete
-from django.utils.functional import Promise, classproperty
+from django.utils.functional import classproperty
 from django.utils.translation import gettext_lazy as _
 from pint.errors import DimensionalityError
 from shortuuid.django_fields import ShortUUIDField
@@ -22,9 +20,11 @@ from ..abstract import (
     AbstractDescription,
     AbstractIdentifier,
     BasePolymorphicModel,
+    CheckedIdentifierSave,
     LocatedModel,
+    VocabularyGuardedSave,
+    base_record_error,
 )
-from ..dataset.models import prevent_published_record_deletion
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
     DATE_TYPES,
@@ -131,18 +131,12 @@ class Measurement(  # type: ignore[misc]
     def clean(self):
         """Refuse a bare ``Measurement``, and a change of dataset that leaves nobody to manage it."""
         super().clean()
-        from django.core.exceptions import ValidationError
-
         from fairdm.contributors.access import RecordAccess
 
         RecordAccess(self).refuse_move_without_manager("dataset")
 
         if self.__class__ == Measurement:
-            raise ValidationError(
-                _(
-                    "Cannot create base Measurement instances directly. Please use a specific measurement type subclass."
-                )
-            )
+            raise base_record_error(Measurement)
 
     @classproperty
     def type_of(self):
@@ -229,38 +223,9 @@ class Measurement(  # type: ignore[misc]
         return reverse("measurement:overview", kwargs={"uuid": self.uuid})
 
 
-class VocabularyGuardedSave:
-    """Refuse a ``type`` outside the record's own collection, even on a direct save.
-
-    A concept field checks its collection only in ``full_clean()``, which a manager's
-    ``create()`` and a bare ``save()`` never call. Subclasses set ``VOCABULARY_NOUN`` for the
-    error message.
-
-    Attributes:
-        VOCABULARY_NOUN: The noun in "'x' is not a valid Measurement <noun> type."
-    """
-
-    VOCABULARY_NOUN: str | Promise = ""
-
-    def save(self, *args, **kwargs):
-        """Refuse a ``type`` that is not in the collection, then save."""
-        from django.core.exceptions import ValidationError
-
-        restriction = self._meta.get_field("type").get_limit_choices_to()
-        if not Record.objects.filter(restriction, uri=self.type_id).exists():
-            raise ValidationError(
-                {
-                    "type": _("'%(type)s' is not a valid Measurement %(noun)s type.")
-                    % {"type": self.type_id, "noun": self.VOCABULARY_NOUN}
-                }
-            )
-        super().save(*args, **kwargs)
-
-
 class MeasurementDescription(VocabularyGuardedSave, AbstractDescription):
     """Typed free-text description of a measurement."""
 
-    VOCABULARY_NOUN = _("description")
     type = ConceptField(
         vocabulary=DESCRIPTION_TYPES,
         collection=f"{DESCRIPTION_TYPES}/measurement",
@@ -281,7 +246,6 @@ class MeasurementDescription(VocabularyGuardedSave, AbstractDescription):
 class MeasurementDate(VocabularyGuardedSave, AbstractDate):
     """Typed date on a measurement."""
 
-    VOCABULARY_NOUN = _("date")
     type = ConceptField(
         vocabulary=DATE_TYPES,
         collection=f"{DATE_TYPES}/measurement",
@@ -297,14 +261,15 @@ class MeasurementDate(VocabularyGuardedSave, AbstractDate):
     )
 
 
-class MeasurementIdentifier(VocabularyGuardedSave, AbstractIdentifier):
+class MeasurementIdentifier(
+    VocabularyGuardedSave, CheckedIdentifierSave, AbstractIdentifier
+):
     """Typed external identifier of a measurement.
 
     Drawn from the measurement identifier collection rather than the unscoped vocabulary, so a
     member added for another record type (such as IGSN for samples) cannot leak in here.
     """
 
-    VOCABULARY_NOUN = _("identifier")
     type = ConceptField(
         vocabulary=IDENTIFIER_TYPES,
         collection=f"{IDENTIFIER_TYPES}/measurement",
@@ -318,10 +283,3 @@ class MeasurementIdentifier(VocabularyGuardedSave, AbstractIdentifier):
         help_text=_("The measurement this identifier belongs to."),
         on_delete=models.CASCADE,
     )
-
-
-pre_delete.connect(
-    prevent_published_record_deletion,
-    sender=Measurement,
-    dispatch_uid="fairdm.prevent_published_measurement_deletion",
-)

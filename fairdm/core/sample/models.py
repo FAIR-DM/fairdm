@@ -3,8 +3,6 @@
 from controlled_vocabularies.fields import ConceptField
 from django.core.exceptions import ValidationError
 from django.db import models as django_models
-from django.db.models.signals import pre_delete, pre_save
-from django.dispatch import receiver
 from django.utils.functional import classproperty
 from django.utils.translation import gettext_lazy as _
 from shortuuid.django_fields import ShortUUIDField
@@ -20,9 +18,11 @@ from ..abstract import (
     AbstractDescription,
     AbstractIdentifier,
     BasePolymorphicModel,
+    CheckedIdentifierSave,
     LocatedModel,
+    VocabularyGuardedSave,
+    base_record_error,
 )
-from ..dataset.models import prevent_published_record_deletion
 from ..vocabularies import (
     CONTRIBUTOR_ROLES,
     DATE_TYPES,
@@ -32,10 +32,6 @@ from ..vocabularies import (
     SAMPLE_STATUS_UNKNOWN,
 )
 from .managers import SampleManager, SampleQuerySet
-
-BASE_SAMPLE_ERROR = _(
-    "Cannot create base Sample instances directly. Please use a specific sample type subclass."
-)
 
 
 # PolymorphicModel and BaseModel both define prefetch_manager; mypy flags the clash, as
@@ -130,7 +126,7 @@ class Sample(  # type: ignore[misc]
         # Forms and the admin call full_clean() before save(), so a bare Sample becomes a
         # validation error there rather than the server error the pre_save guard raises.
         if self.__class__ == Sample:
-            raise ValidationError(BASE_SAMPLE_ERROR)
+            raise base_record_error(Sample)
 
     def get_absolute_url(self):
         """Return the URL of the sample's overview page."""
@@ -238,27 +234,7 @@ class Sample(  # type: ignore[misc]
         return Sample
 
 
-@receiver(pre_save, sender=Sample)
-def block_base_sample_creation(sender, instance, **kwargs):
-    """Refuse to save a bare ``Sample`` row, by any route.
-
-    Scoped to ``sender=Sample`` because a subclass instance sends its own class, so this never
-    fires for a registered sample type. ``pre_save`` also covers fixture loading, and it cannot
-    fire on the framework's own read path, where django-polymorphic never saves base instances.
-    ``Sample.clean()`` stays alongside so forms and the admin raise a validation error instead.
-
-    Args:
-        sender: The model class being saved.
-        instance: The instance being saved.
-        **kwargs: Additional signal arguments.
-
-    Raises:
-        ValidationError: Always, since a bare ``Sample`` cannot be saved.
-    """
-    raise ValidationError(BASE_SAMPLE_ERROR)
-
-
-class SampleDescription(AbstractDescription):
+class SampleDescription(VocabularyGuardedSave, AbstractDescription):
     """Typed free-text description of a sample."""
 
     type = ConceptField(
@@ -276,7 +252,7 @@ class SampleDescription(AbstractDescription):
     )
 
 
-class SampleDate(AbstractDate):
+class SampleDate(VocabularyGuardedSave, AbstractDate):
     """Typed date on a sample."""
 
     type = ConceptField(
@@ -294,7 +270,9 @@ class SampleDate(AbstractDate):
     )
 
 
-class SampleIdentifier(AbstractIdentifier):
+class SampleIdentifier(
+    VocabularyGuardedSave, CheckedIdentifierSave, AbstractIdentifier
+):
     """Typed external identifier of a sample, from the sample identifier collection (IGSN and DOI)."""
 
     type = ConceptField(
@@ -388,9 +366,10 @@ class SampleRelation(models.Model):
             ):
                 raise ValidationError(
                     _(
-                        f"Circular relationship detected: {self.target} already "
-                        f"has {self.type} relationship to {self.source}"
+                        "Circular relationship detected: %(target)s already has "
+                        "%(type)s relationship to %(source)s"
                     )
+                    % {"target": self.target, "type": self.type, "source": self.source}
                 )
             if (
                 self.type == "child_of"
@@ -410,15 +389,8 @@ class SampleRelation(models.Model):
         self._refuse_self_reference_and_loop()
 
     def save(self, *args, **kwargs):
-        """Refuse a self-reference or a two-step loop even when saved directly."""
+        """Refuse a self-reference or a loop of any length even when saved directly."""
         # `objects.create()` and a bare `.save()` skip `clean()`. Duplicate links are left to the
         # `unique_together` constraint.
         self._refuse_self_reference_and_loop()
         super().save(*args, **kwargs)
-
-
-pre_delete.connect(
-    prevent_published_record_deletion,
-    sender=Sample,
-    dispatch_uid="fairdm.prevent_published_sample_deletion",
-)
